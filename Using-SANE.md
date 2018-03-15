@@ -5,7 +5,7 @@ This page describes how to enable Network Scanning using a USB scanner or multi-
 
 ## Requirements
 
-[SANE supported scanner](http://sane-project.org/cgi-bin/driver.pl?manu=Epson&bus=any)
+Make sure you've got [SANE supported scanner](http://sane-project.org/cgi-bin/driver.pl?manu=Epson&bus=any).
 
 
 ## Installation
