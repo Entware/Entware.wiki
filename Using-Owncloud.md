@@ -14,27 +14,27 @@
 ```
 opkg install \
 bzip2 \
-php5-cgi \
+php7-cgi \
 lighttpd-mod-fastcgi \
 lighttpd-mod-access \
-php5-mod-ctype \
-php5-mod-curl \
-php5-mod-dom \
-php5-mod-fileinfo \
-php5-mod-gd \
-php5-mod-hash \
-php5-mod-iconv \
-php5-mod-json \
-php5-mod-mbstring \
-php5-mod-pdo \
-php5-mod-pdo-sqlite \
-php5-mod-session \
-php5-mod-simplexml \
-php5-mod-sqlite3 \
-php5-mod-xml \
-php5-mod-xmlwriter \
-php5-mod-xmlreader \
-php5-mod-zip
+php7-mod-ctype \
+php7-mod-curl \
+php7-mod-dom \
+php7-mod-fileinfo \
+php7-mod-gd \
+php7-mod-hash \
+php7-mod-iconv \
+php7-mod-json \
+php7-mod-mbstring \
+php7-mod-pdo \
+php7-mod-pdo-sqlite \
+php7-mod-session \
+php7-mod-simplexml \
+php7-mod-sqlite3 \
+php7-mod-xml \
+php7-mod-xmlwriter \
+php7-mod-xmlreader \
+php7-mod-zip
 ```
 * Download and unpack ownCloud files:
 ```
