@@ -1,6 +1,6 @@
 ## Introduction
 
-If some of Entware-ng daemons uses GMT time instead of local time, you may fix it by following this manual.
+If some of Entware daemons uses GMT time instead of local time, you may fix it by following this manual.
 
 
 ## Requirements

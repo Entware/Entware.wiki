@@ -1,23 +1,23 @@
-For the case where Entware-ng doesn't have the package on board that you wish to use, and your freely asked request for a new package gets declined, you have the option to create an Entware-ng package yourself.
+For the case where Entware doesn't have the package on board that you wish to use, and your freely asked request for a new package gets declined, you have the option to create an Entware package yourself.
 
 # Prerequisites
 
 ### Meet OpenWrt dependencies
-First setup an environment that meets [OpenWrt buildroot](https://wiki.openwrt.org/about/toolchain) dependencies as can be read in [OpenWrt build system installation](https://wiki.openwrt.org/doc/howto/buildroot.exigence). This is because Entware-ng is a modified OpenWrt environment.
+First setup an environment that meets [OpenWrt buildroot](https://wiki.openwrt.org/about/toolchain) dependencies as can be read in [OpenWrt build system installation](https://wiki.openwrt.org/doc/howto/buildroot.exigence). This is because Entware is a modified OpenWrt environment.
 
-### Setup Entware-ng
-Then setup Entware-ng by cloning its repository:
+### Setup Entware
+Then setup Entware by cloning its repository:
 
-    $ git clone https://github.com/Entware-ng/Entware-ng.git
+    $ git clone https://github.com/Entware/Entware.git
     $ cd Entware-ng
 
 ### Setup the configuration for the target device
 By copying a ready-made file name `.config` from folder `configs`. In this example the target is an [Asus RT-N56U](https://www.asus.com/Networking/RTN56U/). The RT-N56U contains as processor a Ralink RT3883/RT3662 SoC (`# cat /proc/cpuinfo | grep system\ type`). SoC means System on Chip. That Ralink is a cpu of model `MIPS 74Kc` (`# cat /proc/cpuinfo | grep cpu\ model`). Such a MIPS 74Kc processor requires the bytes to be in little endian (`el`) order, and doesn't contain a floating point unit (FPU), that is why floating point operations need to be done in software (`sf`). This all means you can use a ready made configuration file that is located in the `configs` folder with the name `mipselsf`:
 
-`$ cp configs/mipselsf.config .config`
+`$ cp configs/mipsel-3.4.config .config`
 
 ### Prepare build environement
-The full execution op OpenWRT Buildroot environment a.k.a. rebuild repo a.k.a. `make` in folder ./Entware-ng is not necessary. You only need:
+The full execution op OpenWRT Buildroot environment a.k.a. rebuild repo a.k.a. `make` in folder ./Entware is not necessary. You only need:
 
     $ make tools/install
     $ make toolchain/install
@@ -30,7 +30,7 @@ Now you should be ready to compile an individual package. For starters you can t
 
     $ make package/usbreset/compile
 
-When everything succeeds your package ends up in a subfolder of the Entware-ng "bin" folder. For this mipselsf based example, you should find the .ipk file at bin/mipselsf-uClibc/packages:
+When everything succeeds your package ends up in a subfolder of the Entware "bin" folder. For this mipselsf based example, you should find the .ipk file at bin/mipselsf-uClibc/packages:
 
     $ ls bin/mipselsf-uClibc/packages | grep usbreset
     usbreset_4_mipselsf.ipk
@@ -39,7 +39,7 @@ When you see the ..._mipselsf.ipk output, your first package is successfully bui
 
 # Create your own package
 ## Create Makefile
-For starters read [OpenWrt creating a package](https://wiki.openwrt.org/doc/howto/build.a.package) and as a reference there is [OpenWrt creating packages](https://wiki.openwrt.org/doc/devel/packages). Hint: use one of the Makefiles that is already in the Entware-ng or OpenWrt repository, and modify that file to your needs.
+For starters read [OpenWrt creating a package](https://wiki.openwrt.org/doc/howto/build.a.package) and as a reference there is [OpenWrt creating packages](https://wiki.openwrt.org/doc/devel/packages). Hint: use one of the Makefiles that is already in the Entware or OpenWrt repository, and modify that file to your needs.
 
 ## Enable package in the build configuration
 Next step, is that you also instruct your configuration (`.config` file) to Make the desired package. 
@@ -55,12 +55,12 @@ And immediately (not build the package at all) return to your command prompt.
 
 Or in the more verbose `make package/xxxxx/compile V=s` output this "mistake" will look like:
 
-    make[1]: Entering directory `/Volumes/Case-sensitive/Entware-ng'
-    make[2]: Entering directory `/Volumes/Case-sensitive/Entware-ng/package/libs/toolchain'
-    make[2]: Leaving directory `/Volumes/Case-sensitive/Entware-ng/package/libs/toolchain'
-    make[2]: Entering directory `/Volumes/Case-sensitive/Entware-ng/package/SECTION/subfolder/my_package_name'
-    make[2]: Leaving directory `/Volumes/Case-sensitive/Entware-ng/package/SECTION/subfolder/my_package_name'
-    make[1]: Leaving directory `/Volumes/Case-sensitive/Entware-ng'
+    make[1]: Entering directory `/Volumes/Case-sensitive/Entware'
+    make[2]: Entering directory `/Volumes/Case-sensitive/Entware/package/libs/toolchain'
+    make[2]: Leaving directory `/Volumes/Case-sensitive/Entware/package/libs/toolchain'
+    make[2]: Entering directory `/Volumes/Case-sensitive/Entware/package/SECTION/subfolder/my_package_name'
+    make[2]: Leaving directory `/Volumes/Case-sensitive/Entware/package/SECTION/subfolder/my_package_name'
+    make[1]: Leaving directory `/Volumes/Case-sensitive/Entware'
 
 ### Enable your package in .config
 A command line interactive tool that lists the new options is `$ make oldconfig`. This will list all .config options and ask a question for each newly added package. Choose `[m]` for each package you might wish to build. In case there are no new options to configure, the output will be `# configuration written to .config`.
@@ -82,8 +82,8 @@ A step-by-step example for the package `ucspi-tcp`. This shows the configuration
 ## Create startup script (optional)
 You might want to start your package automatically when the router starts. For this purpose the router does execute scripts located in the folder '/opt/etc/init.d/'. 
 
-### Entware-ng init system
-Here is a point where Entware-ng and its predecessor Entware are different from OpenWrt. OpenWrt as well as Entware both use an 'init.d' folder (where init is short for initialization) containing scripts. Though the OpenWrt init scripts are not compatible with Entware. [OpenWrt uses "rc.common"](https://wiki.openwrt.org/doc/techref/initscripts) where on the contrary [Entware uses "rc.func"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.func) as a wrapper to provide its main and default functionality. "Rc.func" does not check the script prior to execution as is done by OpenWrt's rc.common. [Entware also uses "rc.unslung"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.unslung) as the helper script to start and stop all `/opt/etc/init.d/` scripts. To be more precise, rc.unslung will process all executable files that start with a capital `S` and will do that in sorted order. Except for stopping, restarting and killing, then the executable `S*` init script files will be processed in reverse sorted order.
+### Entware init system
+Here is a point where Entware and its predecessor Entware are different from OpenWrt. OpenWrt as well as Entware both use an 'init.d' folder (where init is short for initialization) containing scripts. Though the OpenWrt init scripts are not compatible with Entware. [OpenWrt uses "rc.common"](https://wiki.openwrt.org/doc/techref/initscripts) where on the contrary [Entware uses "rc.func"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.func) as a wrapper to provide its main and default functionality. "Rc.func" does not check the script prior to execution as is done by OpenWrt's rc.common. [Entware also uses "rc.unslung"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.unslung) as the helper script to start and stop all `/opt/etc/init.d/` scripts. To be more precise, rc.unslung will process all executable files that start with a capital `S` and will do that in sorted order. Except for stopping, restarting and killing, then the executable `S*` init script files will be processed in reverse sorted order.
 
 ### rc.func
 Learn yourself bash scripting and [have a look inside rc.func](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.func) to understand its functionality. By this rc.func template, the available commands for any init script are as follows: 
@@ -99,8 +99,8 @@ All these arguments can be passed to the script when run. For example, to restar
 
     # /opt/etc/init.d/my_init_script restart
 
-### Entware-ng init script
-An example Entware init script, [S15upsd init from the nut package](https://github.com/Entware-ng/entware-packages/blob/master/net/nut/files/S15upsd), looks like this:
+### Entware init script
+An example Entware init script, [S15upsd init from the nut package](https://github.com/Entware/entware-packages/blob/master/net/nut/files/S15upsd), looks like this:
 
     #!/bin/sh
     

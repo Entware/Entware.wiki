@@ -2,17 +2,17 @@
 
 This is software repository for embedded devices like routers or network attached storages. About 1800 packages are available at moment of writing this article. 
 
-Feel free to ask new packages [here](https://github.com/Entware-ng/Entware-ng/issues), if your request will be supported by one or more users, it will be added to repo. Be ready to provide a feedback about package you asked before.
+Feel free to ask new packages [here](https://github.com/Entware/Entware/issues), if your request will be supported by one or more users, it will be added to repo. Be ready to provide a feedback about package you asked before.
 
 
 ## History
 
-It was founded as [Entware project](https://github.com/Entware/entware/) to offer an alternative to very outdated [Optware](https://en.wikipedia.org/wiki/Optware) packages. Within five years of development a several Entware forks was born to run on NASes, PCs and new ARM routers. Now x86, x64, MIPS, ARMv5 and ARMv7 forks are merged into Entware-ng. It's maintained by the same team as Entware before.
+It was founded as [Entware project](https://github.com/Entware/entware/) to offer an alternative to very outdated [Optware](https://en.wikipedia.org/wiki/Optware) packages. Within five years of development a several Entware forks was born to run on NASes, PCs and new ARM routers. Now x86, x64, MIPS, ARMv5 and ARMv7 forks are merged into Entware. It's maintained by the same team as Entware before.
 
 
 ## Installation 
 
-See `Install on...` from right column to find out how to use Entware-ng on your device. If you are using some unlisted device, make sure the few very basic requirements are met:
+See `Install on...` from right column to find out how to use Entware on your device. If you are using some unlisted device, make sure the few very basic requirements are met:
 
 * ARMv5, ARMv7, MIPSEL, x86 or x64 platform,
 * rewritable `/opt` folder (as a part of rootfs or external drive),
@@ -24,11 +24,11 @@ See `Upgrade from...` from right column if you've got working Entware, Entware-a
 
 ## Using repo
 
-Entware-ng uses OPKG package manager, detailed help can be found [here](https://wiki.openwrt.org/doc/techref/opkg). Lets find transmission packages and install it's Web UI with dependencies, just for example:
+Entware uses OPKG package manager, detailed help can be found [here](https://wiki.openwrt.org/doc/techref/opkg). Lets find transmission packages and install it's Web UI with dependencies, just for example:
 ```
 # opkg update
 Downloading http://pkg.entware.net/binaries/mipsel/Packages.gz.
-Updated list of available packages in /opt/var/opkg-lists/entware-ng.
+Updated list of available packages in /opt/var/opkg-lists/Entware.
 
 # opkg list transmission*
 transmission-cli - 2.84-4 - CLI utilities for transmission.
@@ -65,7 +65,7 @@ Unfortunately, `opkg` is too simple to track down `minidlna` dependencies has be
 
 ## Internals
 
-Entware-ng uses OpenWrt buildroot to compile packages. Some of packages came from OpenWrt, others are unique. We sync our sources with OpenWrt feeds and update our own packages approx. once per month, catching bugs and adding some enhancements all other time.
+Entware uses OpenWrt buildroot to compile packages. Some of packages came from OpenWrt, others are unique. We sync our sources with OpenWrt feeds and update our own packages approx. once per month, catching bugs and adding some enhancements all other time.
 
 Some information about toolchains:
 * MIPS feed uses GCC 4.8.5, uClibc-ng 1.0.16 and kernel 2.6.22.19 slightly modified in [wl500g project](https://github.com/wl500g/wl500g),
@@ -80,7 +80,7 @@ Every binary from the repo uses no library from outside the `/opt` folder. No ke
 
 ## Contacts
 
-There is no any central forum for Entware-ng users, different devices are discussed in separate threads:
+There is no any central forum for Entware users, different devices are discussed in separate threads:
 
 * asuswrt-merlin and asuswrt - http://www.snbforums.com/forums/asus-wireless.37
 * TomatoUSB - http://www.linksysinfo.org/index.php?forums/tomato-firmware.33

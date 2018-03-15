@@ -1,6 +1,6 @@
 ## Introduction
 
-This how to describes installing Entware-ng for the Tomato open-source router firmware. Originally posted [here](https://gist.github.com/dferg/833aade513965d78b43d).
+This how to describes installing Entware for the Tomato open-source router firmware. Originally posted [here](https://gist.github.com/dferg/833aade513965d78b43d).
 
 ## Requirements
 
@@ -8,11 +8,11 @@ This how to describes installing Entware-ng for the Tomato open-source router fi
 * USB-capable router running TomatoUSB.
 
 
-## Install Entware-ng
+## Install Entware
 
 Pick a USB stick that you can dedicate to your router since it will be completely erased by the following process.
 
-### Configure the GUI for Entware-ng
+### Configure the GUI for Entware
 
 In the web GUI, go to the "USB and NAS->USB Support" section and tick the following options:
 

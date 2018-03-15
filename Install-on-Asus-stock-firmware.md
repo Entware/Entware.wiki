@@ -29,7 +29,7 @@ nvram commit
 reboot
 ```
 
-## Deploying Entware-ng
+## Deploying Entware
 
 After reboot, Open telnet/ssh console and type following command.
 * On ARM devices (RT-AC68U, RT-AC56U, RT-AC87U, RT-AC3200, RT-AC88U, RT-AC3100, RT-AC5300, e.t.c):

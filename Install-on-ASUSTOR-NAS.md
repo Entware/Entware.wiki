@@ -1,6 +1,6 @@
 ## Introduction
 
-There is [apk package](http://forum.asustor.com/viewtopic.php?f=42&t=6710), which installs Entware-ng on ASUSTOR devices. This package will autodetect NAS platform and deploy appropriate Entware binaries. Following platforms are supported:
+There is [apk package](http://forum.asustor.com/viewtopic.php?f=42&t=6710), which installs Entware on ASUSTOR devices. This package will autodetect NAS platform and deploy appropriate Entware binaries. Following platforms are supported:
 
 * armhf,
 * x86-32,

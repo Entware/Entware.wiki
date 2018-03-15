@@ -7,7 +7,7 @@ Entware-arm installation was checked on Tronsmart CX-919 TV stick with Finless R
 
 * Cortex-A7 (or higher) based device with rooted Android firmware,
 * Busybox and SSHDroid applications for command line access,
-* `/etc/init.d` scripts support to start Entware-ng services automatically after boot (optional).
+* `/etc/init.d` scripts support to start Entware services automatically after boot (optional).
 
 
 ## Installation
@@ -37,7 +37,7 @@ You may add `/opt/bin` and `/opt/sbin` to the `PATH` variable to make a console 
 ```
 This changes will take effect on next SSH login.
 
-You may run Entware-ng services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
+You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
 ```
 #!/system/bin/sh
 
@@ -57,7 +57,7 @@ sleep 2
 ```
 
 
-## Using Entware-ng
+## Using Entware
 
 Log-on to SSH console, configure and install desired packages:
 ```

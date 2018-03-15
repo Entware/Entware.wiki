@@ -1,6 +1,6 @@
 ## Introduction
 
-Entware-ng can be installed using QPKG system. Please remove Optware if it is currently installed. Entware cannot be used simultaneously with Optware.
+Entware can be installed using QPKG system. Please remove Optware if it is currently installed. Entware cannot be used simultaneously with Optware.
 
 Download [this package](http://pkg.entware.net/binaries/other/Entware-ng_0.97.qpkg), then start App Center in the QNAP admin interface.  Press the button labeled "Install Manually" (currently near the top-right corner of the window) and follow the instructions to install the package.
 

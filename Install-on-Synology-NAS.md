@@ -2,18 +2,18 @@
 
 [ARM & intel based devices](http://forum.synology.com/wiki/index.php/What_kind_of_CPU_does_my_NAS_have) are supported. DSM version must be 3.2 or higher. Use armv5 installer for Marvell Kirkwood mv6282 cpu, you can use armv7 installer for newer ARM cpu's. Although armv7 repo was compiled with cortex-a9 optimization it was successfully tested on  Marvell Armada XP based NAS. 
 
-## Deploying Entware-ng
+## Deploying Entware
 
 **1**. Create a folder on your hdd (outside rootfs)
 ```
-mkdir -p /volume1/@entware-ng/opt
+mkdir -p /volume1/@Entware/opt
 ```
 Make sure that `/opt` folder is empty (Optware is not installed), we will **remove** `/opt` folder with its contents at this step.
 
 **2**. Remove `/opt` and create a symlink
 ```
 rm -rf /opt
-ln -sf /volume1/@entware-ng/opt /opt
+ln -sf /volume1/@Entware/opt /opt
 ```
 
 **3**. Run install script 
@@ -41,7 +41,7 @@ wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | /bin/s
 
 **4**. Edit `/etc/rc.local` file with a text editor and insert following strings
 ```
-/bin/ln -sf /volume1/@entware-ng/opt /opt
+/bin/ln -sf /volume1/@Entware/opt /opt
 /opt/etc/init.d/rc.unslung start
 ```
 at the end of this file, but before 'exit 0'. The last line ensures that Entware services will be started at boot.
@@ -60,7 +60,7 @@ Example:
 case $1 in
     start)
     mkdir -p /opt
-    mount -o bind /volume1/@entware-ng/opt /opt
+    mount -o bind /volume1/@Entware/opt /opt
     /opt/etc/init.d/rc.unslung start
     ;;
     stop)
@@ -73,7 +73,7 @@ esac
 #!/bin/sh
 
 mkdir -p /opt
-mount -o bind /volume1/@entware-ng/opt /opt
+mount -o bind /volume1/@Entware/opt /opt
 /opt/etc/init.d/rc.unslung start
 ```
 
@@ -83,7 +83,7 @@ mount -o bind /volume1/@entware-ng/opt /opt
 ```
 It will add `/opt/bin` and `/opt/sbin` to the PATH variable for interactive login.
 
-Remark! According to https://github.com/Entware-ng/Entware-ng/issues/353 in DSM 6.0 `/etc/profile` should be modified.
+Remark! According to https://github.com/Entware/Entware/issues/353 in DSM 6.0 `/etc/profile` should be modified.
 
 **6**. Reboot your NAS.
 
@@ -94,13 +94,13 @@ You can use `mount -o bind` instead of creating symlinks. In this case execute t
 
 ```
 mkdir -p /opt
-mount -o bind /volume1/@entware-ng/opt /opt
+mount -o bind /volume1/@Entware/opt /opt
 ```
 and insert the following lines to `/etc/rc.local` or your scheduled task from step 4:
 ```
 mkdir -p /opt
-mount -o bind /volume1/@entware-ng/opt /opt
+mount -o bind /volume1/@Entware/opt /opt
 /opt/etc/init.d/rc.unslung start
 ```
 
-Firmware update erases `/opt` folder. You should deploy Entware-ng outside of rootfs and create symlink to `/opt` or use `mount -o bind`. After firmware update you may need to edit `/etc/rc.local` and `/root/.profile` files once more.
+Firmware update erases `/opt` folder. You should deploy Entware outside of rootfs and create symlink to `/opt` or use `mount -o bind`. After firmware update you may need to edit `/etc/rc.local` and `/root/.profile` files once more.

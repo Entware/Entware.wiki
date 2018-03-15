@@ -5,7 +5,7 @@ This guide will help you setup advertisement filtering (similar to [Adblock Plus
 
 ## Prerequisites
 
-This is optional. If you wish to configure router as transparent proxy, you need to bind static IP to chosen devices and add iptables rule, see [Acting as transparent proxy](https://github.com/Entware-ng/Entware-ng/wiki/Using-AdBlock--filters#acting-as-transparent-proxy) for details.
+This is optional. If you wish to configure router as transparent proxy, you need to bind static IP to chosen devices and add iptables rule, see [Acting as transparent proxy](https://github.com/Entware/Entware/wiki/Using-AdBlock--filters#acting-as-transparent-proxy) for details.
 
 
 ## Installation

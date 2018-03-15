@@ -2,7 +2,7 @@ Make sure that there are at least 7 GB of free disk space. You need approx. 32 G
 
 ### Install Dependencies
 
-Entware-ng uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), please [install its dependencies](http://wiki.openwrt.org/doc/howto/buildroot.exigence#install_procedure_on_linux) first. Also, there a some package-specific dependencies:
+Entware uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), please [install its dependencies](http://wiki.openwrt.org/doc/howto/buildroot.exigence#install_procedure_on_linux) first. Also, there a some package-specific dependencies:
 
 | Package | Dependencies |
 |---------|--------------|
@@ -13,8 +13,8 @@ Entware-ng uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), p
 ### Clone repo
 
 ```
-git clone https://github.com/Entware-ng/Entware-ng.git
-cd Entware-ng
+git clone https://github.com/Entware/Entware.git
+cd Entware
 ```
 
 ### Update package feeds
