@@ -27,7 +27,7 @@ make package/symlinks
 
 ...by copying buildroot config file from `configs` folder. Example below uses MIPS platform config:
 ```
-cp configs/mipselsf.config .config
+cp cp configs/mipsel-3.4.config .config
 ```
 
 ### Rebuild repo
