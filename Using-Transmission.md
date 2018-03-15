@@ -51,7 +51,7 @@ Everything is now configured.  You can manually start it immediately (it will au
 ```
 Access it through 
 ```
-http://<Your device IP>:9091/transmission 
+http://<Your device IP>:9091/
 ```
 
 ## Adding more trackers
