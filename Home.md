@@ -1,6 +1,6 @@
 ## Welcome!
 
-This is software repository for embedded devices like routers or network attached storages. [About 2000 packages](http://bin.entware.net/armv7sf-k3.2/Packages.html) are available at moment of writing this article. 
+This is software repository for embedded devices like routers or network attached storages. [2000+ packages](http://bin.entware.net/armv7sf-k3.2/Packages.html) are available at moment of writing this article. 
 
 Feel free to ask new packages [here](https://github.com/Entware/Entware/issues), if your request will be supported by one or more users, it will be added to repo. Be ready to provide a feedback about package you asked before.
 
@@ -19,8 +19,7 @@ See `Install on...` from right column to find out how to use Entware on your dev
 * ability to run `/opt/etc/init.d/rc.unslung start` after boot and `/opt/etc/init.d/rc.unslung stop` before shutdown.
 * (optional) ability to run `/opt/etc/profile` for interactive ssh/telnet session.
 
-See `Upgrade from...` from right column if you've got working Entware-ng, Entware-3x installation.
-
+See `Upgrade from...` from right column if you've got working Entware-ng/-3x installation.
 
 ## Using repo
 
@@ -83,5 +82,6 @@ There is no any central forum for Entware users, different devices are discussed
 * QNAP - http://forum.qnap.com/viewforum.php?f=351 (registration needed)
 * Synology - http://forum.synology.com/enu/viewtopic.php?f=40&t=95346
 * Russian discussion - http://forums.zyxmon.org/viewforum.php?f=5
+* Telegram channel - https://t.me/Entware
 
 
