@@ -7,7 +7,12 @@ Entware uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), plea
 | Package | Dependencies |
 |---------|--------------|
 | nethack | flex         |
-|         |              |
+
+On Debian 9 Stretch or newer you should install openssl 1.0.x first:
+```
+sudo apt remove libssl-dev
+sudo apt install libssl1.0-dev
+```
 
 
 ### Clone repo
