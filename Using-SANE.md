@@ -57,7 +57,7 @@ Type: `scanimage --test`, your device should start testing and display status.
 
 ## On The Client Side (Windows):
 
-* Download SaneTwain [http://sanetwain.ozuzo.net] (http://sanetwain.ozuzo.net)
+* Download [SaneTwain](http://sanetwain.ozuzo.net)
 * On start-up put the router's ip/host
 
 
