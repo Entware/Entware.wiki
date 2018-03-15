@@ -3,11 +3,6 @@
 Deluge is a BitTorrent client written in Python. It is free, open source software and aims to be a lightweight, secure, feature-rich client. 
 
 
-## Prerequisites
-
-You can use it on ARM or X86 devices only. It crashes on MIPS with `seg.fault` message. 
-
-
 ## Installation
 
 Install Deluge:
