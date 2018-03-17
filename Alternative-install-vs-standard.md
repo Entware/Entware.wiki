@@ -4,7 +4,7 @@ In many cases one can select the appropriate script to install entware. In stand
 
 **NOTE1** To take full benefits of alternative installation it is recommended to install Entware version of ssh server (dropbear or openssh-server) and use it on nonstandard port. Alternative installation in this case fixes console screen blinking for arm QNAP NASes for example.
 
-**NOTE2** Entware busybox version can in some rare cases interfear with firmware, because busybox applets in firmware and entware may compiled with different options. Bysubox from Entware can be also installed for standard (generic) installations. It has many applets that are usually missing in firmware.
+**NOTE2** Entware busybox version can in some rare cases interfear with firmware, because busybox applets in firmware and entware may be compiled with different options. Busybox from Entware can be also installed for standard (generic) installations. It has many applets that are usually missing in firmware.
 
 **NOTE3** Technical differences between standard and alternative installations is simple. In standard case `/opt/etc/passwd` is a symlink to `/etc/passwd` file. In alternative case it is a separate file that belongs to entware. This rule also applies to group, shadow and some other files.
 
