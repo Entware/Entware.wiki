@@ -12,4 +12,5 @@ This package will autodetect NAS platform and deploy appropriate Entware binarie
 * x86-64.
 
 More details on installation are here - https://forum.qnap.com/viewtopic.php?f=351&t=139781
+
 **NOTE** Current armv7 architecture users running Entware-ng, or any user currently running Entware-3x, can switch to Entware by running `opkg update; opkg upgrade` twice. Qnap owners using Entware-ng (armv5, x64) can upgrade to the new Entware using unofficial instructions published in this topic. This will not change package name in AppCenter.
