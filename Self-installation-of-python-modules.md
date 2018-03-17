@@ -4,7 +4,7 @@ To install python modules that have C extensions install gcc as described in [[U
 
 ## Using pip
 
-Install python-pip package `opkg install python-pip` and run `pip install --upgrade pip setuptools`.
+Install python-pip package `opkg install python-pip` and run `pip install --upgrade pip setuptools`. Install python3-pip for python3 `opkg install python3-pip` and run `pip3 install --upgrade pip setuptools`.
 
 If your home directory point to ram (tmpfs), create a directory on your storage. pip creates big caches and will fill you ram quickly. To install a python module simply run `HOME=<storage directory> python pip install <module-name>`:
 
