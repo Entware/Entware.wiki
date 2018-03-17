@@ -54,7 +54,7 @@ or use the flags from /opt/bin/gcc_env.sh manually when building binaries:
 gcc $CFLAGS $LDFLAGS helloworld.c -o helloworld
 ```
 
-NOTE! in the latest gcc package environment variables are applied automatically. It is not necessary in many cases to explicitly specify them.
+**NOTE!** Environment variables are applied automatically in the latest gcc package. It is not necessary in many cases to explicitly specify them.
 
 # Example
 
