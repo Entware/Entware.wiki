@@ -8,31 +8,31 @@ In many cases one can select the appropriate script to install entware. In stand
 
 **NOTE3** Technical differences between standard and alternative installations is simple. In standard case `/opt/etc/passwd` is a symlink to `/etc/passwd` file. In alternative case it is a separate file that belongs to entware. This rule also applies to group, shadow and some other files.
 
-**NOTE4** Script to install entware
+**NOTE4** Scripts to install entware
 * aarch64 (kernel >= 3.10)
 * generic or standard install script - http://bin.entware.net/aarch64-k3.10/installer/generic.sh
 * alternative - http://bin.entware.net/aarch64-k3.10/installer/alternative.sh
 
-armv5 (kernel >= 3.2)
-generic - http://bin.entware.net/armv5sf-k3.2/installer/generic.sh
-alternative - http://bin.entware.net/armv5sf-k3.2/installer/alternative.sh
+* armv5 (kernel >= 3.2)
+* generic - http://bin.entware.net/armv5sf-k3.2/installer/generic.sh
+* alternative - http://bin.entware.net/armv5sf-k3.2/installer/alternative.sh
 
-armv7 (kernel >= 3.2)
-generic  - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh
-alternative - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh
+* armv7 (kernel >= 3.2)
+* generic  - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh
+* alternative - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh
 
-armv7 (kernel >= 2.6.36)
-generic - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh
-alternative - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh
+* armv7 (kernel >= 2.6.36)
+* generic - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh
+* alternative - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh
 
-mips (kernel >= 3.4)
-generic - http://bin.entware.net/mipssf-k3.4/installer/generic.sh
-alternative - http://bin.entware.net/mipssf-k3.4/installer/alternative.sh
+* mips (kernel >= 3.4)
+* generic - http://bin.entware.net/mipssf-k3.4/installer/generic.sh
+* alternative - http://bin.entware.net/mipssf-k3.4/installer/alternative.sh
 
-mipsel (kernel >= 3.4)
-generic - http://bin.entware.net/mipselsf-k3.4/installer/generic.sh
-alternative - http://bin.entware.net/mipselsf-k3.4/installer/alternative.sh
+* mipsel (kernel >= 3.4)
+* generic - http://bin.entware.net/mipselsf-k3.4/installer/generic.sh
+* alternative - http://bin.entware.net/mipselsf-k3.4/installer/alternative.sh
 
-x64 (kernel >= 3.2)
-generic - http://bin.entware.net/x64-k3.2/installer/generic.sh
-alternative - http://bin.entware.net/x64-k3.2/installer/alternative.sh
+* x64 (kernel >= 3.2)
+* generic - http://bin.entware.net/x64-k3.2/installer/generic.sh
+* alternative - http://bin.entware.net/x64-k3.2/installer/alternative.sh
