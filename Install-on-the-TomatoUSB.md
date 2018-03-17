@@ -85,11 +85,10 @@ Mount the newly created partition as /opt. The installer in the next step will n
 After reboot, Open telnet/ssh console and type following command.
 * On ARM devices:
 ```
-wget -O - http://pkg.entware.net/binaries/armv7/installer/entware_install.sh | sh
+wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh
 ```
-* On MIPS devices:
+* MIPS devices: not supported by Entware, mips kernel (2.6.22) is to old
 ```
-wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | sh
 ``` 
 
 ## Verify the installation
