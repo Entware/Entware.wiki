@@ -14,7 +14,7 @@ It was founded as an alternative to very outdated [Optware](https://en.wikipedia
 
 See `Install on...` from right column to find out how to use Entware on your device. If you are using some unlisted device, make sure the few very basic requirements are met:
 
-* ARMv5, ARMv7, MIPSEL, x86 or x64 platform.
+* ARMv5, ARMv7, ARMv8(aarch64), MIPS, MIPSEL and x64 platform.
 * rewritable `/opt` folder (as a part of rootfs or external drive).
 * ability to run `/opt/etc/init.d/rc.unslung start` after boot and `/opt/etc/init.d/rc.unslung stop` before shutdown.
 * (optional) ability to run `/opt/etc/profile` for interactive ssh/telnet session.
