@@ -1,6 +1,6 @@
 ## Introduction
 
-[ARM & intel based devices](http://forum.synology.com/wiki/index.php/What_kind_of_CPU_does_my_NAS_have) are supported. DSM version must be 3.2 or higher. Use armv5 installer for Marvell Kirkwood mv6282 cpu, you can use armv7 installer for newer ARM cpu's. Although armv7 repo was compiled with cortex-a9 optimization it was successfully tested on  Marvell Armada XP based NAS. 
+[ARM & intel based devices](https://www.synology.com/en-global/knowledgebase/DSM/tutorial/General/What_kind_of_CPU_does_my_NAS_have) are supported. DSM version must be 3.2 or higher. Use armv5 installer for Marvell Kirkwood mv6282 cpu, you can use armv7 installer for newer ARM cpu's. Although armv7 repo was compiled with cortex-a9 optimization it was successfully tested on  Marvell Armada XP based NAS. 
 
 ## Deploying Entware
 
@@ -18,25 +18,21 @@ ln -sf /volume1/@Entware/opt /opt
 
 **3**. Run install script 
 
-* for armv5
+* for armv8 (aarch64) - Realtek RTD129x
 ```
-wget -O - http://pkg.entware.net/binaries/armv5/installer/entware_install.sh | /bin/sh
+wget -O - http://bin.entware.net/aarch64-k3.10/installer/generic.sh | /bin/sh
+```
+* for armv5 
+```
+wget -O - http://bin.entware.net/armv5sf-k3.2/installer/generic.sh | /bin/sh
 ```
 * for armv7
 ```
-wget -O - http://pkg.entware.net/binaries/armv7/installer/entware_install.sh | /bin/sh
+wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | /bin/sh
 ```
-* for x86-32
+* for x64
 ```
-wget -O - http://pkg.entware.net/binaries/x86-32/installer/entware_install.sh | /bin/sh
-```
-* for x86-64
-```
-wget -O - http://pkg.entware.net/binaries/x86-64/installer/entware_install.sh | /bin/sh
-```
-* for MIPS
-```
-wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | /bin/sh
+wget -O - http://bin.entware.net/x64-k3.2/installer/generic.sh | /bin/sh
 ```
 
 **4**. Edit `/etc/rc.local` file with a text editor and insert following strings
@@ -83,7 +79,7 @@ mount -o bind /volume1/@Entware/opt /opt
 ```
 It will add `/opt/bin` and `/opt/sbin` to the PATH variable for interactive login.
 
-Remark! According to https://github.com/Entware/Entware/issues/353 in DSM 6.0 `/etc/profile` should be modified.
+Remark! According to https://github.com/Entware/Entware-ng/issues/353 in DSM 6.0 `/etc/profile` should be modified.
 
 **6**. Reboot your NAS.
 
