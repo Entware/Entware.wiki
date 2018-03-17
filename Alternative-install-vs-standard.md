@@ -10,7 +10,9 @@ In many cases one can select the appropriate script to install entware. In stand
 
 **NOTE4** Script to install entware
 aarch64 (kernel >= 3.10)
+
 generic or standard install script - http://bin.entware.net/aarch64-k3.10/installer/generic.sh
+
 alternative - http://bin.entware.net/aarch64-k3.10/installer/alternative.sh
 
 armv5 (kernel >= 3.2)
