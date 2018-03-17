@@ -54,6 +54,8 @@ or use the flags from /opt/bin/gcc_env.sh manually when building binaries:
 gcc $CFLAGS $LDFLAGS helloworld.c -o helloworld
 ```
 
+NOTE! in the latest gcc package environment variables are applied automatically. It is not necessary in many cases to explicitly specify them.
+
 # Example
 
 Let's use GCC to build `screen` binary. `screen` depends on `libncurses`, so install it first with `opkg install libncurses`. Suppose we have unpacked screen sources in the current directory.
