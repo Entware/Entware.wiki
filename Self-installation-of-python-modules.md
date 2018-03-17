@@ -1,6 +1,6 @@
 ## Prerequisites
 
-To install python modules that have C extensions install gcc as described in [[Using-gcc-(native-compilation)|Using-gcc-(native-compilation)]]. You do not need to assign any special environment variables by running `/opt/bin/gcc_env.sh`, all needed flags will be used automatically by python. If your Python module has C extension that depends on some library, install this library with opkg before python module building.
+To install python modules that have C extensions install gcc as described in [[Using-GCC-for-native-compilation|Using-GCC-for-native-compilation]]. You do not need to assign any special environment variables by running `/opt/bin/gcc_env.sh`, all needed flags will be used automatically by python. If your Python module has C extension that depends on some library, install this library with opkg before python module building.
 
 ## Using pip
 
