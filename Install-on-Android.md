@@ -25,7 +25,7 @@ It's safer to keep read-only access to rootfs, so `/opt` folder will be mounted 
 mkdir /mnt/external_sd/entware.arm
 mount -o bind /mnt/external_sd/entware.arm /opt
 ```
-Run installation script:
+Run one of the installation scripts:
 ```
 wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
 ```
