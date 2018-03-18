@@ -27,8 +27,21 @@ mount -o bind /mnt/external_sd/entware.arm /opt
 ```
 Run installation script:
 ```
+wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
+```
+(for armv7 devices, Linux kernel not older than 3.2)
+
+```
+wget -O - http://bin.entware.net/aarch64-k3.10/installer/alternative.sh | sh
+```
+(for aarch64 devices, the Linux kernel not older than 3.10)
+
+```
 wget -O - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh | sh
 ```
+(for old kernels)
+
+
 You may add `/opt/bin` and `/opt/sbin` to the `PATH` variable to make a console session more comfortable (optional). Make `/data/data/berserker.android.apps.sshdroid/home/.profile` file with the following contents:
 ```
 #!/system/bin/sh
