@@ -39,7 +39,7 @@ wget -O - http://bin.entware.net/aarch64-k3.10/installer/alternative.sh | sh
 ```
 wget -O - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh | sh
 ```
-(for old kernels)
+(for old kernels).
 
 
 You may add `/opt/bin` and `/opt/sbin` to the `PATH` variable to make a console session more comfortable (optional). Make `/data/data/berserker.android.apps.sshdroid/home/.profile` file with the following contents:
