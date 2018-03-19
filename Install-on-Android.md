@@ -73,7 +73,14 @@ chcon u:object_r:system_file:s0 /data/local/etc
 for i in $(ls /system/etc); do ln -s /system/etc/$i /data/local/etc/$i; done
 ln -s /opt/etc/resolv.conf /data/local/etc/resolv.conf
 ```
-3. Recompile the libc-package to use /opt/etc/resolv.conf directly.
+3. Recompile the libc-package with /opt/etc/resolv.conf-support. I myself use a recompiled package after the global "bash-patch":
+```
+find -type f -name \*.h -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
+find -type f -name \*.c -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
+find -type f -name \*.h -exec sed -i -r 's/\/opt\/opt\//\/opt\//g' {} \;
+find -type f -name \*.c -exec sed -i -r 's/\/opt\/opt\//\/opt\//g' {} \;
+```
+in the libc-source directory (after applying default Entware patches).
 
 You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
 ```
