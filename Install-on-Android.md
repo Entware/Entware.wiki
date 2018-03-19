@@ -65,7 +65,7 @@ Note that some Entware binaries will not work without a correct /etc/resolv.conf
 nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
-2. Replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is the directory containing symlinks to both /system/etc/* and /opt/etc/*:
+2. Replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is a directory containing symlinks to both /system/etc/* and /opt/etc/*:
 ```
 mkdir /data/local/etc
 chmod 755 /data/local/etc
