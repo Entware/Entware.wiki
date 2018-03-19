@@ -44,15 +44,10 @@ wget -O - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh | sh
 ```
 (for old kernels).
 
-
-You may add `/opt/bin` and `/opt/sbin` to the `PATH` variable to make a console session more comfortable (optional). Make `/data/data/berserker.android.apps.sshdroid/home/.profile` file with the following contents:
+Then you can install dropbear SSH-server:
 ```
-#!/system/bin/sh
-
-. /opt/etc/profile
+/opt/bin/opkg install dropbear
 ```
-This changes will take effect on next SSH login.
-
 You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
 ```
 #!/system/bin/sh
