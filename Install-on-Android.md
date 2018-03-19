@@ -60,7 +60,7 @@ Retype password:
 passwd: password for root changed by root
 ```
 Note that some Entware binaries will not work without a correct /etc/resolv.conf file (Android does not support it). The possible workarounds:
-1. as by default /etc is a symlink to /system/etc, we can remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services:
+1. as by default /etc is a symlink to /system/etc, we need remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services:
 ```
 nameserver 8.8.8.8
 nameserver 8.8.4.4
@@ -82,10 +82,11 @@ find -type f -name \*.c -exec sed -i -r 's/\/opt\/opt\//\/opt\//g' {} \;
 ```
 in the libc-source directory (after applying default Entware patches).
 
-You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
+To run Entware services automatically after reboot provide an execution of the following script on startup:
 ```
 #!/system/bin/sh
-
+unset LD_PRELOAD
+unset LD_LIBRARY_PATH
 sleep 3
 /system/bin/mount -o rw,remount /
 sleep 1
