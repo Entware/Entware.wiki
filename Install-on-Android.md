@@ -44,9 +44,21 @@ wget -O - http://bin.entware.net/armv7sf-k2.6/installer/alternative.sh | sh
 ```
 (for old kernels).
 
-Then you can install dropbear SSH-server:
+Then you can install and run dropbear SSH-server:
 ```
+unset LD_LIBRARY_PATH
+unset LD_PRELOAD
 /opt/bin/opkg install dropbear
+/opt/sbin/dropbear -p 22 -a
+```
+To connect to the SSH-server use the default password 12345 for the user root. The password can be changed via the command:
+setup the password for root 
+```
+/opt/bin/passwd
+Changing password for root
+New password:
+Retype password:
+passwd: password for root changed by root
 ```
 You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
 ```
