@@ -64,12 +64,13 @@ Note that some Entware binaries will not work without a correct /etc/resolv.conf
 `nameserver 8.8.8.8
 nameserver 8.8.4.4`
 2. Replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is the directory containing symlinks to both /system/etc/* and /opt/etc/*:
-`~ # mkdir /data/local/etc
+```
+~ # mkdir /data/local/etc
 ~ # chmod 755 /data/local/etc
 ~ # chcon u:object_r:system_file:s0 /data/local/etc
 ~ # for i in $(ls /system/etc); do ln -s /system/etc/$i /data/local/etc/$i; done
 ~ # ln -s /opt/etc/resolv.conf /data/local/etc/resolv.conf
-`
+```
 3. Recompile the libc-package to use /opt/etc/resolv.conf directly.
 
 You may run Entware services automatically after reboot if custom firmware supports `/etc/init.d` scripts (this is optional too). Put the following contents to `/etc/init.d/100-Entware.sh` file:
