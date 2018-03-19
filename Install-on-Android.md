@@ -62,12 +62,12 @@ Retype password:
 passwd: password for root changed by root
 ```
 Note that some Entware binaries will not work correctly without an /etc/resolv.conf file (Android does not support it). The possible workarounds:
-1. As by default /etc is a symlink to /system/etc, we need remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services:
+1. as by default /etc is a symlink to /system/etc, we need remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services:
 ```
 nameserver 8.8.8.8
 nameserver 8.8.4.4
 ```
-2. Replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is a directory containing symlinks to both /system/etc/* and /opt/etc/*:
+2. or, replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is a directory containing symlinks to both /system/etc/* and /opt/etc/*:
 ```
 mkdir /data/local/etc
 chmod 755 /data/local/etc
@@ -75,7 +75,7 @@ chcon u:object_r:system_file:s0 /data/local/etc
 for i in $(ls /system/etc); do ln -s /system/etc/$i /data/local/etc/$i; done
 ln -s /opt/etc/resolv.conf /data/local/etc/resolv.conf
 ```
-3. Recompile the libc-package with /opt/etc/resolv.conf-support. I myself do the global "bash-patch":
+3. or, recompile the libc-package with /opt/etc/resolv.conf-support. I myself do the global "bash-patch":
 ```
 find -type f -name \*.h -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
 find -type f -name \*.c -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
