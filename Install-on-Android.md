@@ -61,7 +61,7 @@ New password:
 Retype password:
 passwd: password for root changed by root
 ```
-Note that some Entware binaries will not work correctly without an /etc/resolv.conf file (Android does not support it). The possible workarounds:
+Note that some Entware binaries will work incorrectly without an /etc/resolv.conf file (Android does not support it). The possible workarounds:
 1. as by default /etc is a symlink to /system/etc, we need remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services:
 ```
 nameserver 8.8.8.8
