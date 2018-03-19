@@ -61,8 +61,10 @@ passwd: password for root changed by root
 ```
 Note that some Entware binaries will not work without a correct /etc/resolv.conf file (Android does not support it). The possible workarounds:
 1. as by default /etc is a symlink to /system/etc, we can remount /system read-write and create a symlink /system/etc/resolv.conf to /opt/etc/resolv.conf. The latter is a file with your favorite DNS-services
-```nameserver 8.8.8.8
-nameserver 8.8.4.4```
+```
+nameserver 8.8.8.8
+nameserver 8.8.4.4
+```
 2. Replace (on startup) the symlink /etc->/system/etc by the the symlink /etc->/data/local/etc, where /data/local/etc is the directory containing symlinks to both /system/etc/* and /opt/etc/*:
 ```
 ~ # mkdir /data/local/etc
