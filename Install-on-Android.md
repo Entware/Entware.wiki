@@ -6,8 +6,9 @@ Entware-arm installation was checked on Tronsmart CX-919 TV stick with Finless R
 ## Requirements
 
 * Cortex-A7 (or higher) based device with rooted Android firmware,
-* Busybox and SSHDroid applications for command line access,
-* `/etc/init.d` scripts support to start Entware services automatically after boot (optional).
+* Busybox binary with WORKING wget applet,
+* adb shell for command line root access (optional), or alternatives: Android Terminal Emulator, third-party SSH servers, etc.
+* `init.d/su.d` scripts support to start Entware services automatically after boot (optional), or an Android application doing this (e.g., Tasker).
 
 
 ## Installation
