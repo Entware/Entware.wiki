@@ -73,7 +73,7 @@ chcon u:object_r:system_file:s0 /data/local/etc
 for i in $(ls /system/etc); do ln -s /system/etc/$i /data/local/etc/$i; done
 ln -s /opt/etc/resolv.conf /data/local/etc/resolv.conf
 ```
-3. Recompile the libc-package with /opt/etc/resolv.conf-support. I myself use a recompiled package after the global "bash-patch":
+3. Recompile the libc-package with /opt/etc/resolv.conf-support. I myself do the global "bash-patch":
 ```
 find -type f -name \*.h -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
 find -type f -name \*.c -exec sed -i -r 's/\/etc\//\/opt\/etc\//g' {} \;
