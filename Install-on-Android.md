@@ -51,8 +51,7 @@ unset LD_PRELOAD
 /opt/bin/opkg install dropbear
 /opt/sbin/dropbear -p 22 -a
 ```
-To connect to the SSH-server use the default password 12345 for the user root. The password can be changed via the command:
-setup the password for root 
+To connect to the SSH-server use 12345 as the default password for the user root. The password can be changed via the command:
 ```
 /opt/bin/passwd
 Changing password for root
