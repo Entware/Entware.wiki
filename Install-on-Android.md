@@ -28,7 +28,7 @@ It's safer to keep read-only access to rootfs, so `/opt` folder will be mounted 
 mkdir /mnt/external_sd/entware.arm
 mount -o bind /mnt/external_sd/entware.arm /opt
 ```
-Alternatively, you can bind /opt to a new subdirectory in /data.
+(Alternatively, you can bind /opt to a new subdirectory in /data).
 
 Run one of the installation scripts:
 ```
