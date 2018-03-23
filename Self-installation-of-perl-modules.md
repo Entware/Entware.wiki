@@ -2,7 +2,7 @@
 
 Before you start to install perl modules please install
 
-1. gcc - follow instructions here: [[Using-gcc-(native-compilation)|Using-gcc-(native-compilation)]]. You do not need to assign any special environment variables by running `/opt/bin/gcc_env.sh`, all needed flags will be used automatically by perl.
+1. gcc - follow instructions here: [[Using-GCC-for-native-compilation|Using-GCC-for-native-compilation]]. You do not need to assign any special environment variables by running `/opt/bin/gcc_env.sh`, all needed flags will be used automatically by perl.
 
 2. All perlbase modules. Use the command `opkg list | grep perlbase- | sed 's/ - .*//' | xargs opkg install`
 
