@@ -59,7 +59,7 @@ Enter 'h' for help.
 cpan[1]> 
 ```
 
-First install HTTP::Date by entering `install HTTP::Date`. It is needed for other installations. After this you can install other modules. All dependent modules will be installed. All C extensions compiled, tests will be run. For example `install DBD::SQLite` runs 3000+ tests that takes some time:
+First install `Test2::Util` and `HTTP::Date` by entering `install Test2::Util` and `install HTTP::Date`. It may be needed for other installations. After this you can install other modules. All dependent modules will be installed. All C extensions compiled, tests will be run. For example `install DBD::SQLite` runs 3000+ tests that takes some time:
 
 ```
 install DBD::SQLite
