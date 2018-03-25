@@ -32,7 +32,7 @@ reboot
 ## Deploying Entware
 
 First check your kernel version with `uname -r`. If your kernel is 3.2 or higher and your architecture is arm (RT-AC58U) use armv7sf-k3.2 repo, if your kernel is 2.6.36 (Asus Broadcom routers) use armv7sf-k2.6 repo. If you have mipsel router vith 2.6.22 kernel you can use only Entware-ng repo. 
-After reboot, Open telnet/ssh console and type following command.
+After reboot, open telnet/ssh console and type following command.
 * Standard install on  ARM 2.6.36 devices (RT-AC68U, RT-AC56U, RT-AC87U, RT-AC3200, RT-AC88U, RT-AC3100, RT-AC5300, e.t.c):
 ```
 wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh
