@@ -36,6 +36,8 @@ php7-mod-xmlwriter \
 php7-mod-xmlreader \
 php7-mod-zip
 ```
+For owncloud 10.0.7,need install php7-openssl and php7-mod-intl.
+
 * Download and unpack ownCloud files:
 ```
 wget -O - http://download.owncloud.org/community/owncloud-8.2.1.tar.bz2 | \
@@ -81,6 +83,11 @@ memory_limit = 32M
 ## Using Owncloud
 
 Open `http://<ip address of device>:81/owncloud` and create new account. You can access your files via Web interface or [Desktop/Mobile clients](https://owncloud.org/install/#install-clients).
+## Upgrade Owncloud
+If use the occ upgrade,we should chang the first line of /opt/share/www/owncloud/occ to #!/usr/bin/env php-cli
+
+* https://doc.owncloud.org/server/10.0/admin_manual/maintenance/upgrade.html
+* https://docs.nextcloud.com/server/10/admin_manual/maintenance/manual_upgrade.html  
 
 
 ## Links
