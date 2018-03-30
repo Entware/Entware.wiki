@@ -10,7 +10,7 @@ opkg install wget ca-certificates
 ```
 Open `/opt/etc/opkg.conf` with your favorite text editor and replace `http://bin.entware.net/…` address by  `https://bin.entware.net/…`.
 
-## Using HTTPS for opkg
+## Using opkg
 
 Now `opkg` should secure connection to repo:
 
