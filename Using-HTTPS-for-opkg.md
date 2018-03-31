@@ -5,6 +5,7 @@ This feature can be useful for users, who concern downloading binaries via HTTP 
 
 ## Installation
 
+`opkg` package manager uses `wget` to fetch packages from repo, so you need full-blown `wget` with HTTPS support:
 ```
 opkg install wget ca-certificates
 ```
