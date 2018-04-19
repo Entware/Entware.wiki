@@ -81,7 +81,7 @@ There is no any central forum for Entware users, different devices are discussed
 * wl500g - http://wl500g.info/forum.php
 * QNAP - http://forum.qnap.com/viewforum.php?f=351 (registration needed)
 * Synology - http://forum.synology.com/enu/viewtopic.php?f=40&t=95346
-* WD MyCloud - https://github.com/WDCommunity/wdpksrc/tree/master/wdpk/entware
+* WD MyCloud - (forum)[https://community.wd.com/t/package-entware-the-ultimate-repo-with-about-2000-packages/213711] and (repo)[https://github.com/WDCommunity/wdpksrc/tree/master/wdpk/entware]
 * Russian discussion - http://forums.zyxmon.org/viewforum.php?f=5
 * Telegram channel - https://t.me/Entware
 
