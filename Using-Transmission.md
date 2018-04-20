@@ -94,10 +94,13 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 ```
 #!/bin/sh
 # Get transmission credentials
-auth='--auth=username:password'
+AUTH='--auth=username:password'
+TRACKERS="/tmp/trackers.txt"
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
-LIVE_TRACKERS_LIST_CMD='curl -s https://newtrackon.com/api/stable | sed '/^\s$/d''
-ids="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]')"
+LIVE_TRACKERS_LIST_CMD="curl -s https://newtrackon.com/api/stable -o $TRACKERS"
+ids="$($TRANSMISSION_REMOTE $AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]*')"
+
+$LIVE_TRACKERS_LIST_CMD | sed -i '/^$/d' $TRACKERS
 
 add_trackers () {
 
@@ -106,16 +109,18 @@ if [ $# -ne 1 ]; then
     exit 1
 fi
 
-$LIVE_TRACKERS_LIST_CMD | while read TRACKER
+cat $TRACKERS | while read TRACKER
 do
-    $TRANSMISSION_REMOTE $auth --torrent $ids --tracker-add $TRACKER
-    echo "Updated torrent $ids"
+    $TRANSMISSION_REMOTE $AUTH --torrent $ids --tracker-add $TRACKER 2>&1 >/dev/null
+    echo "added $TRACKER"
 done
 }
 
 for id in $ids ; do
     echo "Processing torrent #$id..."
     add_trackers $ids
+    echo "Updated torrent $ids added $(cat $TRACKERS | wc -l) trackers."
+    rm $TRACKERS
 done
 ```
 
