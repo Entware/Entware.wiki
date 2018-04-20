@@ -98,7 +98,7 @@ AUTH='--auth=username:password'
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
 LIVE_TRACKERS_LIST_CMD="curl -s https://newtrackon.com/api/stable -o /tmp/trackers.txt"
 TRACKERS="/tmp/trackers.txt"
-IDS="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped|ipMagnet' | awk '{ print $1 }' | grep -o '[0-9]*')"
+IDS="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]*')"
 NAME="$($TRANSMISSION_REMOTE $auth --torrent $IDS --info | grep Name | awk '{ print $2 }')"
 
 $LIVE_TRACKERS_LIST_CMD
