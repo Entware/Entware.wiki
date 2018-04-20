@@ -129,5 +129,5 @@ Check syslog after adding new torrent too see what trackers was added.
 
 ## Links
 
-* Trasmission project - http://www.transmissionbt.com/
+* Transmission project - http://www.transmissionbt.com/
 * How-To for asuswrt-merlin by @TeHashX - https://www.asuswrt.eu/transmission-on-asuswrt-routers-through-entware
