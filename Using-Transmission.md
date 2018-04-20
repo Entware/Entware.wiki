@@ -88,6 +88,37 @@ for tracker in $(wget -qO - ${base_url}/${announce_list}) ; do
   transmission-remote -t $TR_TORRENT_HASH -td ${tracker}
 done
 ```
+
+an alternative to torrent2.eu since their implementation of cloudflare is to use newtrack.org instead
+
+```
+#!/bin/sh
+# Get transmission credentials
+auth='--auth=username:password'
+TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
+LIVE_TRACKERS_LIST_CMD='curl -s https://newtrackon.com/api/stable | sed '/^\s$/d''
+ids="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]')"
+
+add_trackers () {
+
+if [ $# -ne 1 ]; then
+    echo "No more torrents to add"
+    exit 1
+fi
+
+$LIVE_TRACKERS_LIST_CMD | while read TRACKER
+do
+    $TRANSMISSION_REMOTE $auth --torrent $ids --tracker-add $TRACKER
+    echo "Updated torrent $ids"
+done
+}
+
+for id in $ids ; do
+    echo "Processing torrent #$id..."
+    add_trackers $ids
+done
+```
+
 Make it executable and start transmission again:
 ```
 chmod +x /opt/etc/transmission/tr_added.sh
