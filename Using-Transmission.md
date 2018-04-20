@@ -95,14 +95,18 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 #!/bin/sh
 # Get transmission credentials
 AUTH='--auth=username:password'
-TRACKERS="/tmp/trackers.txt"
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
-LIVE_TRACKERS_LIST_CMD="curl -s https://newtrackon.com/api/stable -o $TRACKERS"
-ids="$($TRANSMISSION_REMOTE $AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]*')"
+LIVE_TRACKERS_LIST_CMD="curl -s https://newtrackon.com/api/stable -o /tmp/trackers.txt"
+TRACKERS="/tmp/trackers.txt"
+IDS="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped|ipMagnet' | awk '{ print $1 }' | grep -o '[0-9]*')"
+NAME="$($TRANSMISSION_REMOTE $auth --torrent $IDS --info | grep Name | awk '{ print $2 }')"
 
-$LIVE_TRACKERS_LIST_CMD | sed -i '/^$/d' $TRACKERS
+$LIVE_TRACKERS_LIST_CMD
+
+sed -i '/^$/d' $TRACKERS
 
 add_trackers () {
+
 
 if [ $# -ne 1 ]; then
     echo "No more torrents to add"
@@ -111,15 +115,15 @@ fi
 
 cat $TRACKERS | while read TRACKER
 do
-    $TRANSMISSION_REMOTE $AUTH --torrent $ids --tracker-add $TRACKER 2>&1 >/dev/null
+    $TRANSMISSION_REMOTE $auth --torrent $IDS --tracker-add $TRACKER 2>&1 >/dev/null
     echo "added $TRACKER"
 done
 }
 
-for id in $ids ; do
+for id in $IDS ; do
     echo "Processing torrent #$id..."
-    add_trackers $ids
-    echo "Updated torrent $ids added $(cat $TRACKERS | wc -l) trackers."
+    add_trackers $id
+    logger -t "Updated $NAME with $(cat $TRACKERS | wc -l) additional trackers."
     rm $TRACKERS
 done
 ```
