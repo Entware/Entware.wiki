@@ -65,7 +65,7 @@ Add following strings to `/opt/etc/transmission/settings.json`:
 "script-torrent-added-filename": "/opt/etc/transmission/tr_added.sh",
 ```
 Make new script `/opt/etc/transmission/tr_added.sh` with this content:
-```
+``` sh
 #!/bin/sh
 
 base_url='https://torrentz2.eu'
@@ -91,7 +91,7 @@ done
 
 an alternative to torrent2.eu since their implementation of cloudflare is to use newtrack.org instead
 
-```
+``` sh
 #!/bin/sh
 # Get transmission credentials
 AUTH='--auth=username:password'
