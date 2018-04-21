@@ -93,39 +93,33 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 
 ``` sh
 #!/bin/sh
-# Get transmission credentials
-AUTH='--auth=username:password'
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
-LIVE_TRACKERS_LIST_CMD="curl -s https://newtrackon.com/api/stable -o /tmp/trackers.txt"
-TRACKERS="/tmp/trackers.txt"
-IDS="$($TRANSMISSION_REMOTE $auth --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -o '[0-9]*')"
-NAME="$($TRANSMISSION_REMOTE $auth --torrent $IDS --info | grep Name | awk '{ print $2 }')"
+AUTH="username:password"
+ID="$($TRANSMISSION_REMOTE --auth=$AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$')"
+NAME="$($TRANSMISSION_REMOTE --auth=$AUTH --torrent $ID --info | grep Name | awk '{ print $2 }')"
+TRACKERLIST="/tmp/trackers.list"
+TRACKERS="$(curl -# https://newtrackon.com/api/stable -o $TRACKERLIST | sed -i '/^$/d' $TRACKERLIST)"
 
-$LIVE_TRACKERS_LIST_CMD
-
-sed -i '/^$/d' $TRACKERS
-
-add_trackers () {
-
-
-if [ $# -ne 1 ]; then
-    echo "No more torrents to add"
-    exit 1
-fi
-
-cat $TRACKERS | while read TRACKER
-do
-    $TRANSMISSION_REMOTE $auth --torrent $IDS --tracker-add $TRACKER 2>&1 >/dev/null
-    echo "added $TRACKER"
-done
+get_trackerlist () {
+$TRACKERS; if [ ! -f $TRACKERLIST ]; then get_trackerlist; fi
 }
 
-for id in $IDS ; do
-    echo "Processing torrent #$id..."
-    add_trackers $id
-    logger -t "Updated $NAME with $(cat $TRACKERS | wc -l) additional trackers."
-    rm $TRACKERS
-done
+add_trackers () {
+cat $TRACKERLIST | while read TRACKER; do $TRANSMISSION_REMOTE --auth=$AUTH --torrent $ID --tracker-add $TRACKER; logger -t "added $TRACKER"; done
+}
+
+id_torrent () {
+for id in $ID ; do add_trackers $id; logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."; done
+}
+
+cleanup () {
+rm $TRACKERLIST; if [ -f $TRACKERLIST ]; then cleanup; fi
+}
+
+get_trackerlist
+id_torrent
+add_trackers
+cleanup
 ```
 
 Make it executable and start transmission again:
