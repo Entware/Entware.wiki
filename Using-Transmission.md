@@ -115,7 +115,7 @@ logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."
 }
 
 id_torrent () {
-$ID > $IDLIST; for TORRENT in $(cat $IDLIST); do check_name $TORRENT; add_trackers $line; done
+$ID > $IDLIST; for TORRENT in $(cat $IDLIST); do check_name $TORRENT; add_trackers $TORRENT; done
 }
 
 cleanup () {
