@@ -94,31 +94,36 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 ``` sh
 #!/bin/sh
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
+ADDTRACKER="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --tracker-add $TRACKER"
 AUTH="username:password"
-ID="$($TRANSMISSION_REMOTE --auth=$AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$')"
-NAME="$($TRANSMISSION_REMOTE --auth=$AUTH --torrent $ID --info | grep Name | awk '{ print $2 }')"
+ID="$TRANSMISSION_REMOTE --auth=$AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$'"
+IDLIST="/tmp/id.list"
+NAME="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --info | grep Name | awk '{ print $2 }'"
 TRACKERLIST="/tmp/trackers.list"
-TRACKERS="$(curl -# https://newtrackon.com/api/stable -o $TRACKERLIST | sed -i '/^$/d' $TRACKERLIST)"
+TRACKERS="curl -# https://newtrackon.com/api/stable -o $TRACKERLIST"
 
 get_trackerlist () {
-$TRACKERS; if [ ! -f $TRACKERLIST ]; then get_trackerlist; fi
+$TRACKERS; sed -i '/^$/d' $TRACKERLIST; if [ ! -f $TRACKERLIST ]; then get_trackerlist; fi
 }
 
 add_trackers () {
-cat $TRACKERLIST | while read TRACKER; do $TRANSMISSION_REMOTE --auth=$AUTH --torrent $ID --tracker-add $TRACKER; logger -t "added $TRACKER"; done
+cat $TRACKERLIST | while read TRACKER; do $ADDTRACKER; logger -t "added $TRACKER"; done
+}
+
+check_name () {
+logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."
 }
 
 id_torrent () {
-for id in $ID ; do add_trackers $id; logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."; done
+$ID > $IDLIST; for TORRENT in $(cat $IDLIST); do check_name $TORRENT; add_trackers $line; done
 }
 
 cleanup () {
-rm $TRACKERLIST; if [ -f $TRACKERLIST ]; then cleanup; fi
+rm $TRACKERLIST; if [ -f $TRACKERLIST ]; then cleanup; fi; rm $IDLIST; if [ -f $IDLIST ]; then cleanup; fi
 }
 
 get_trackerlist
 id_torrent
-add_trackers
 cleanup
 ```
 
