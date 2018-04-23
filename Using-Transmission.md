@@ -96,30 +96,31 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
 ADDTRACKER="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --tracker-add $TRACKER"
 AUTH="username:password"
-ID="$TRANSMISSION_REMOTE --auth=$AUTH --list | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$'"
+ID="$TRANSMISSION_REMOTE --auth=$AUTH --list"
 IDLIST="/tmp/id.list"
 NAME="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --info | grep Name | awk '{ print $2 }'"
 TRACKERLIST="/tmp/trackers.list"
 TRACKERS="curl -# https://newtrackon.com/api/stable -o $TRACKERLIST"
 
 get_trackerlist () {
-$TRACKERS; sed -i '/^$/d' $TRACKERLIST; if [ ! -f $TRACKERLIST ]; then get_trackerlist; fi
+    $TRACKERS; sed -i '/^$/d' $TRACKERLIST; if [ ! -f $TRACKERLIST ]; then get_trackerlist; fi
 }
 
 add_trackers () {
-cat $TRACKERLIST | while read TRACKER; do $ADDTRACKER; logger -t "added $TRACKER"; done
+    cat $TRACKERLIST | while read TRACKER; do $ADDTRACKER; logger -t "added $TRACKER"; done
 }
 
 check_name () {
-logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."
+    logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."
 }
 
 id_torrent () {
-$ID > $IDLIST; for TORRENT in $(cat $IDLIST); do check_name $TORRENT; add_trackers $TORRENT; done
+    $ID | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$'> $IDLIST
+    for TORRENT in $(cat $IDLIST); do add_trackers $TORRENT; check_name $TORRENT; done
 }
 
 cleanup () {
-rm $TRACKERLIST; if [ -f $TRACKERLIST ]; then cleanup; fi; rm $IDLIST; if [ -f $IDLIST ]; then cleanup; fi
+    rm $TRACKERLIST; if [ -f $TRACKERLIST ]; then cleanup; fi; rm $IDLIST; if [ -f $IDLIST ]; then cleanup; fi
 }
 
 get_trackerlist
