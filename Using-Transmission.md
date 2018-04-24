@@ -113,7 +113,7 @@ check_name () {
 }
 
 id_torrent () {
-    $ID | grep -vE 'Seeding|Stopped|ipMagnet' | sed -e '1d;$d;s/^ *//' | cut --only-delimited --delimiter=' ' --fields=1 | grep -oE '[0-9]{1,3}'> $IDLIST
+    $ID | grep -vE 'Seeding|Stopped' | sed -e '1d;$d;s/^ *//' | cut --only-delimited --delimiter=' ' --fields=1 | grep -oE '[0-9]{1,3}'> $IDLIST
     for TORRENT in $(cat $IDLIST); do add_trackers $TORRENT; check_name $TORRENT; done
 }
 
