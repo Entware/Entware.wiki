@@ -105,11 +105,11 @@ get_trackerlist () {
 }
 
 add_trackers () {
-    cat $TRACKERLIST | while read TRACKER; do TRANSMISSION_REMOTE --auth=$AUTH --torrent $TORRENT --tracker-add $TRACKER; echo "added $TRACKER"; done
+    cat $TRACKERLIST | while read TRACKER; do TRANSMISSION_REMOTE --auth=$AUTH --torrent $TORRENT --tracker-add $TRACKER; logger -t "added $TRACKER"; done
 }
 
 check_name () {
-    echo "Updated $($TRANSMISSION_REMOTE --auth=$AUTH --torrent "$(echo $TORRENT)" --info | grep Name | awk '{ print $2 }') with $(cat $TRACKERLIST | wc -l) additional trackers."
+    logger -t "Updated $($TRANSMISSION_REMOTE --auth=$AUTH --torrent "$(echo $TORRENT)" --info | grep Name | awk '{ print $2 }') with $(cat $TRACKERLIST | wc -l) additional trackers."
 }
 
 id_torrent () {
