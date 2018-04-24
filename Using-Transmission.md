@@ -94,11 +94,9 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 ``` sh
 #!/bin/sh
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
-ADDTRACKER="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --tracker-add $TRACKER"
 AUTH='username:password'
 ID="$TRANSMISSION_REMOTE --auth=$AUTH --list"
 IDLIST="/tmp/id.list"
-NAME="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --info | grep Name | awk '{ print $2 }'"
 TRACKERLIST="/tmp/trackers.list"
 TRACKERS="curl -# https://newtrackon.com/api/stable -o $TRACKERLIST"
 
@@ -107,15 +105,15 @@ get_trackerlist () {
 }
 
 add_trackers () {
-    cat $TRACKERLIST | while read TRACKER; do $ADDTRACKER; logger -t "added $TRACKER"; done
+    cat $TRACKERLIST | while read TRACKER; do TRANSMISSION_REMOTE --auth=$AUTH --torrent $TORRENT --tracker-add $TRACKER; echo "added $TRACKER"; done
 }
 
 check_name () {
-    logger -t "Updated $NAME with $(cat $TRACKERLIST | wc -l) additional trackers."
+    echo "Updated $($TRANSMISSION_REMOTE --auth=$AUTH --torrent "$(echo $TORRENT)" --info | grep Name | awk '{ print $2 }') with $(cat $TRACKERLIST | wc -l) additional trackers."
 }
 
 id_torrent () {
-    $ID | grep -vE 'Seeding|Stopped' | sed -e '1d;$d;s/^ *//' | cut --only-delimited --delimiter=' ' --fields=1 | grep -oE '[0-9]{1,3}'> $IDLIST
+    $ID | grep -vE 'Seeding|Stopped|ipMagnet' | sed -e '1d;$d;s/^ *//' | cut --only-delimited --delimiter=' ' --fields=1 | grep -oE '[0-9]{1,3}'> $IDLIST
     for TORRENT in $(cat $IDLIST); do add_trackers $TORRENT; check_name $TORRENT; done
 }
 
