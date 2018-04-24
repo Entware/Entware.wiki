@@ -95,7 +95,7 @@ an alternative to torrent2.eu since their implementation of cloudflare is to use
 #!/bin/sh
 TRANSMISSION_REMOTE='/opt/bin/transmission-remote'
 ADDTRACKER="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --tracker-add $TRACKER"
-AUTH="username:password"
+AUTH='username:password'
 ID="$TRANSMISSION_REMOTE --auth=$AUTH --list"
 IDLIST="/tmp/id.list"
 NAME="$TRANSMISSION_REMOTE --auth=$AUTH --torrent "$1" --info | grep Name | awk '{ print $2 }'"
@@ -115,7 +115,7 @@ check_name () {
 }
 
 id_torrent () {
-    $ID | grep -vE 'Seeding|Stopped' | awk '{ print $1 }' | grep -oE '^[0-9]{1,3}$'> $IDLIST
+    $ID | grep -vE 'Seeding|Stopped' | sed -e '1d;$d;s/^ *//' | cut --only-delimited --delimiter=' ' --fields=1 | grep -oE '[0-9]{1,3}'> $IDLIST
     for TORRENT in $(cat $IDLIST); do add_trackers $TORRENT; check_name $TORRENT; done
 }
 
