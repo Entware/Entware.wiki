@@ -136,6 +136,33 @@ As a workaround, if you have a domain with a letter U/u in it, you can change th
 >
 >`for line in $(<"${DOMAINS_TXT}" tr -d '\r' | _sed -e 's/^[[:space:]]*//g' -e 's/[[:space:]]*$//g' -e 's/[[:space:]]+/ /g' | (grep -vE '^(#|$)' || true)); do`
 
+
+Also, other issues encountered, for example those upgrading to the latest asus firmwares in 2018, many of the scripts "checks" to ensure items are installed will fail due to new version incompatibilities. However the script still works fine if these checks are bypassed.
+
+Bypass can be accomplished by commenting out almost all of the following lines as indicated below starting at line 30:
+
+```
+# Check for script dependencies
+check_dependencies() {
+  # just execute some dummy and/or version commands to see if required tools exist and are actually usable
+  # openssl version > /dev/null 2>&1 || _exiterr "This script requires an openssl binary."
+  # _sed "" < /dev/null > /dev/null 2>&1 || _exiterr "This script requires sed with support for extended (modern) regular expressions."
+  # command -v grep > /dev/null 2>&1 || _exiterr "This script requires grep."
+  # _mktemp -u > /dev/null 2>&1 || _exiterr "This script requires mktemp."
+  # diff -v > /dev/null || _exiterr "This script requires diff."
+
+  # curl returns with an error code in some ancient versions so we have to catch that
+  # set +e
+  # curl -V > /dev/null 2>&1
+  # retcode="$?"
+  # set -e
+  # if [[ ! "${retcode}" = "0" ]] && [[ ! "${retcode}" = "2" ]]; then
+  #   _exiterr "This script requires curl."
+  # fi
+  echo "Bypassing Version Checks..."
+}
+```
+
 ## Links
 
 * Let's encrypt project - https://letsencrypt.org/
