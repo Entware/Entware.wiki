@@ -14,4 +14,4 @@ uname -m
 ```
 For "old" x86_32 ... please use Entware-ng provide here : https://forum.asustor.com/viewtopic.php?f=156&t=6710&start=70#p20803
 
-If you have used the update procedure from Entware-ng (link just here before) you don't need to install the new APKG
+If you have used (for supported platforms) the update procedure from Entware-ng to Entware (link just here before) you don't need to install the new APKG.
