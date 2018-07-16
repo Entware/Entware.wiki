@@ -2,18 +2,21 @@
 
 [ARM & intel based devices](https://www.synology.com/en-global/knowledgebase/DSM/tutorial/General/What_kind_of_CPU_does_my_NAS_have) are supported. DSM version must be 3.2 or higher. Use armv5 installer for Marvell Kirkwood mv6282 cpu, you can use armv7 installer for newer ARM cpu's. Although armv7 repo was compiled with cortex-a9 optimization it was successfully tested on  Marvell Armada XP based NAS. Use aarch64 installer for Realtek RTD129x CPU (64 bit arm).
 
+Guide tested on Synology DS1618+ w/ DSM 6.2-23739 Update 1.
+
 ## Deploying Entware
 
 **1**. Create a folder on your hdd (outside rootfs)
 ```
 mkdir -p /volume1/@Entware/opt
 ```
-Make sure that `/opt` folder is empty (Optware is not installed), we will **remove** `/opt` folder with its contents at this step.
 
-**2**. Remove `/opt` and create a symlink
+**2**. Remove `/opt` and mount optware folder
+
+Make sure that `/opt` folder is empty (Optware is not installed), we will **remove** `/opt` folder with its contents at this step.
 ```
 rm -rf /opt
-ln -sf /volume1/@Entware/opt /opt
+mount -o bind "/volume1/@Entware/opt" /opt
 ```
 
 **3**. Run install script 
@@ -35,68 +38,59 @@ wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | /bin/sh
 wget -O - http://bin.entware.net/x64-k3.2/installer/generic.sh | /bin/sh
 ```
 
-**4**. Edit `/etc/rc.local` file with a text editor and insert following strings
-```
-/bin/ln -sf /volume1/@Entware/opt /opt
-/opt/etc/init.d/rc.unslung start
-```
-at the end of this file, but before 'exit 0'. The last line ensures that Entware services will be started at boot.
+**4**. Create Autostart Task
 
-Note: As of DSM 6.0, `/etc/rc.local` is no longer executed as part of the boot process (see [this thread](https://forum.synology.com/enu/viewtopic.php?t=116174)). Instead you have two options. 
+Create a triggered user-defined task in Task Scheduler.
+- Goto: DSM > Control Panel > Task Scheduler
+- Create > Triggered Task > User Defined Script
+	- General
+		- Task: Entware
+		- User: root
+		- Event: Boot-up
+		- Pretask: none
+   - Task Settings
+	   - Run Command: (see bellow)
 
-(1) Documented in the [Synology DSM6.0 3rd-Party Package Developer Guide](https://developer.synology.com/download/developer-guide.pdf), custom startup scripts should be placed in [/usr/local/etc/rc.d](https://developer.synology.com/download/developer-guide.pdf#page=95) (alt [image capture](http://i.imgur.com/FXeL084.png)).
-
-Example:
-`$>sudo vi /usr/local/etc/rc.d/entware-startup.sh`
-
-**entware-startup.sh**
 ```
 #!/bin/sh
 
-case $1 in
-    start)
-    mkdir -p /opt
-    mount -o bind /volume1/@Entware/opt /opt
-    /opt/etc/init.d/rc.unslung start
-    ;;
-    stop)
-    ;;
-esac
-```
-
-(2) Alternatively, make an executable script and use the Task Scheduler to create a triggered task that runs on boot. The script would contain:
-```
-#!/bin/sh
-
+# Mount/Start Entware
 mkdir -p /opt
-mount -o bind /volume1/@Entware/opt /opt
+mount -o bind "/volume1/@Entware/opt" /opt
 /opt/etc/init.d/rc.unslung start
-```
 
-**5**. Add the following line in the end of `/root/.profile` file
-```
+# Add Entware Profile in Global Profile
+if grep  -qF  '/opt/etc/profile' /etc/profile; then
+	echo "Confirmed: Entware Profile in Global Profile"
+else
+	echo "Adding: Entware Profile in Global Profile"
+# http://www.guguncube.com/2140/unix-set-a-multi-line-text-to-a-string-variable-or-file-in-bash
+cat >> /etc/profile <<"EOF"
+
+# Load Entware Profile
 . /opt/etc/profile
-```
-It will add `/opt/bin` and `/opt/sbin` to the PATH variable for interactive login.
+EOF
+fi
 
-Remark! According to https://github.com/Entware/Entware-ng/issues/353 in DSM 6.0 `/etc/profile` should be modified.
+# Update Entware List
+/opt/bin/opkg update
+```
 
 **6**. Reboot your NAS.
 
+---------
 
 ## Tips
 
-You can use `mount -o bind` instead of creating symlinks. In this case execute the following commands on step 2:
-
-```
-mkdir -p /opt
-mount -o bind /volume1/@Entware/opt /opt
-```
-and insert the following lines to `/etc/rc.local` or your scheduled task from step 4:
-```
-mkdir -p /opt
-mount -o bind /volume1/@Entware/opt /opt
-/opt/etc/init.d/rc.unslung start
-```
-
-Firmware update erases `/opt` folder. You should deploy Entware outside of rootfs and create symlink to `/opt` or use `mount -o bind`. After firmware update you may need to edit `/etc/rc.local` and `/root/.profile` files once more.
+- Firmware update erases `/opt` folder. You should deploy Entware outside of rootfs and create symlink to `/opt` or use `mount -o bind`. After firmware update you may need to edit `/etc/rc.local` and `/root/.profile` files once more.
+- You can create task that start after Entware has loaded. 
+	- Create > Triggered Task > User Defined Script
+		- General
+			- Task: Entware - iperf3 Server
+			- User: root
+			- Event: Boot-up
+			- Pretask: **Entware** (name of the other entware task)
+	   - Task Settings
+		   - Run Command: (see bellow)
+			   - `# Run ( /opt/bin/iperf3 -s -D -p 5201 ) as GUEST user.`
+			   - `sudo -H -u guest bash -c 'echo "I am $USER, with uid $UID"; /opt/bin/iperf3 -s -D -p 5201'`
