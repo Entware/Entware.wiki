@@ -64,7 +64,6 @@ if grep  -qF  '/opt/etc/profile' /etc/profile; then
 	echo "Confirmed: Entware Profile in Global Profile"
 else
 	echo "Adding: Entware Profile in Global Profile"
-# http://www.guguncube.com/2140/unix-set-a-multi-line-text-to-a-string-variable-or-file-in-bash
 cat >> /etc/profile <<"EOF"
 
 # Load Entware Profile
