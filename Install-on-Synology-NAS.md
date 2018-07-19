@@ -16,6 +16,7 @@ mkdir -p /volume1/@Entware/opt
 Make sure that `/opt` folder is empty (Optware is not installed), we will **remove** `/opt` folder with its contents at this step.
 ```
 rm -rf /opt
+mkdir /opt
 mount -o bind "/volume1/@Entware/opt" /opt
 ```
 
