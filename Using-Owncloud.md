@@ -43,7 +43,7 @@ php7-mod-zip
 wget -O - http://download.owncloud.org/community/owncloud-8.2.1.tar.bz2 | \
 bzip2 -cd | tar -xvC /opt/share/www/
 ```
-* Add following strings at the end of `/opt/etc/lighttpd/conf.d/owncloud.conf`:
+* Add following strings at the end of `/opt/etc/lighttpd/lighttpd.conf`:
 ```
 server.port = 81
 
