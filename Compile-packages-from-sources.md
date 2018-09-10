@@ -30,7 +30,7 @@ make package/symlinks
 
 ### Pick up one of supported platform
 
-...by copying buildroot config file from `configs` folder. Example below uses MIPS platform config:
+...by copying buildroot config file from `configs` folder. Example below uses MIPSEL platform config:
 ```
 cp configs/mipsel-3.4.config .config
 ```
