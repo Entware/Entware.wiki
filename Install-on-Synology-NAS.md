@@ -20,7 +20,7 @@ mkdir /opt
 mount -o bind "/volume1/@Entware/opt" /opt
 ```
 
-**3**. Run install script 
+**3**. Run install script depending on the processor (uname -m to know)
 
 * for armv8 (aarch64) - Realtek RTD129x
 ```
