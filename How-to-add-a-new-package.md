@@ -9,7 +9,7 @@ First setup an environment that meets [OpenWrt buildroot](https://wiki.openwrt.o
 Then setup Entware by cloning its repository:
 
     $ git clone https://github.com/Entware/Entware.git
-    $ cd Entware-ng
+    $ cd Entware
 
 ### Setup the configuration for the target device
 By copying a ready-made file name `.config` from folder `configs`. In this example the target is an [Asus RT-N56U](https://www.asus.com/Networking/RTN56U/). The RT-N56U contains as processor a Ralink RT3883/RT3662 SoC (`# cat /proc/cpuinfo | grep system\ type`). SoC means System on Chip. That Ralink is a cpu of model `MIPS 74Kc` (`# cat /proc/cpuinfo | grep cpu\ model`). Such a MIPS 74Kc processor requires the bytes to be in little endian (`el`) order, and doesn't contain a floating point unit (FPU), that is why floating point operations need to be done in software (`sf`). This all means you can use a ready made configuration file that is located in the `configs` folder with the name `mipselsf`:
