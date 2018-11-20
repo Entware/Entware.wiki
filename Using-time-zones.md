@@ -15,7 +15,7 @@ opkg install zoneinfo-europe
 ```
 Create `/opt/etc/localtime` symlink to chosen time zone:
 ```
-ln -sf /opt/share/zoneinfo/Europe/Moscow  /opt/etc/localtime 
+ln -sf /opt/share/zoneinfo/Europe/Moscow /opt/etc/localtime 
 ```
 
 ## Links
