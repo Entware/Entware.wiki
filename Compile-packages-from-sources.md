@@ -71,7 +71,7 @@ make[3] -C feeds/rtndev/telegram-cli host-compile
 make[3] -C feeds/rtndev/totd compile
 make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
 ```
-You can follow the advice and run 'make -j1 V=s' to see what happened. But you will have to wait a lot until the build system get through all the already built packages. It's much more convenient to proceed directly to the package that failed:
+You can follow the advice and run 'make -j1 V=s' to see what happened. But you'll have to wait a lot until the build system gets through all the already built packages. It's much more convenient to proceed directly to the package that failed:
 ```
 $ make package/feeds/rtndev/totd/compile -j1 V=s
 ```
