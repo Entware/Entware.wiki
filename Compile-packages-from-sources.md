@@ -64,7 +64,17 @@ make toolchain/install
 make target/compile
 make package/compile
 ```
-This can also be used in case you don't need to build all packages. Replace the last command with the command to build the package you need.
+This can also be used in case you don't need to build all packages. Replace the last command with the command to build the package you need. You have to modify it a little. Say, you're getting a error during compilation of a package:
+```
+...
+make[3] -C feeds/rtndev/telegram-cli host-compile
+make[3] -C feeds/rtndev/totd compile
+make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+```
+You can follow the advice and run 'make -j1 V=s' to see what happened. But you will have to wait a lot until the build system get through all the already built packages. It's much more convenient to proceed directly to the package that failed:
+```
+$ make package/feeds/rtndev/totd/compile -j1 V=s
+```
 
 ### Error in tools or toolchain
 In case there is an error in the tools/install or toolchain/install phase, and you change your configuration, remember to run a `make dirclean` instead of `make clean`. To clean only one specific part you can run a `make toolchain/uClibc/headers/clean` for example.
