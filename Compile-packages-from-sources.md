@@ -75,6 +75,7 @@ You can follow the advice and run 'make -j1 V=s' to see what happened. But you'l
 ```
 $ make package/feeds/rtndev/totd/compile -j1 V=s
 ```
+Sometimes you have to omit the package section, e.g. 'make[3] -C feeds/packages/utils/ttyd compile' -> 'make package/feeds/packages/ttyd/compile'. You can run 'make printdb >log.txt' and then search the exact target name of the package you're interested in.
 
 ### Error in tools or toolchain
 In case there is an error in the tools/install or toolchain/install phase, and you change your configuration, remember to run a `make dirclean` instead of `make clean`. To clean only one specific part you can run a `make toolchain/uClibc/headers/clean` for example.
