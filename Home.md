@@ -61,6 +61,26 @@ Unfortunately, `opkg` is too simple to track down `minidlna` dependencies has be
 # opkg --autoremove remove minidlna
 # opkg install minidlna
 ```
+Also, some new packages can provide the same content as installed one:
+```
+~ # opkg upgrade
+Installing libiconv-full2 (1.11.1-4) to root...
+Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
+Collected errors:
+ * check_data_file_clashes: Package libiconv-full2 wants to install file /opt/lib/libiconv.so.2
+        But that file is already provided by package  * libiconv-full
+ * check_data_file_clashes: Package libiconv-full2 wants to install file /opt/lib/libiconv.so.2.4.0
+        But that file is already provided by package  * libiconv-full
+```
+Remove it manually and run `opkg upgrade` again:
+```
+~ # opkg --force-depends remove libiconv-full
+Removing package libiconv-full from root...
+~ # opkg upgrade
+Installing libiconv-full2 (1.11.1-4) to root...
+Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
+Configuring libiconv-full2.
+```
 
 ## Internals
 
