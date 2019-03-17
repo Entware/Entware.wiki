@@ -30,12 +30,7 @@ mount -o bind /mnt/external_sd/entware.arm /opt
 ```
 (Alternatively, you can bind /opt to a new subdirectory in /data, or mount a loopback device with an associated ext2-image).
 
-Unset default Android linker options
-```
-unset LD_LIBRARY_PATH
-unset LD_PRELOAD
-```
-and run one of the installation scripts:
+Run one of the installation scripts:
 ```
 wget -O - http://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
 ```
