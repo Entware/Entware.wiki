@@ -86,7 +86,7 @@ You might want to start your package automatically when the router starts. For t
 Here is a point where Entware and its predecessor Entware are different from OpenWrt. OpenWrt as well as Entware both use an 'init.d' folder (where init is short for initialization) containing scripts. Though the OpenWrt init scripts are not compatible with Entware. [OpenWrt uses "rc.common"](https://wiki.openwrt.org/doc/techref/initscripts) where on the contrary [Entware uses "rc.func"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.func) as a wrapper to provide its main and default functionality. "Rc.func" does not check the script prior to execution as is done by OpenWrt's rc.common. [Entware also uses "rc.unslung"](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.unslung) as the helper script to start and stop all `/opt/etc/init.d/` scripts. To be more precise, rc.unslung will process all executable files that start with a capital `S` and will do that in sorted order. Except for stopping, restarting and killing, then the executable `S*` init script files will be processed in reverse sorted order.
 
 ### rc.func
-Learn yourself bash scripting and [have a look inside rc.func](https://github.com/Entware/rtndev/blob/master/uclibc-opt/files/rc.func) to understand its functionality. By this rc.func template, the available commands for any init script are as follows: 
+Learn yourself bash scripting and [have a look inside rc.func](https://github.com/Entware/rtndev/blob/master/entware-opt/files/rc.func) to understand its functionality. By this rc.func template, the available commands for any init script are as follows: 
 
     start         Start the service
     stop          Stop the service
