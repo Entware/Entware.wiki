@@ -1,6 +1,6 @@
 ## Introduction
 
-You can use Entware on [Oleg's firmware](https://github.com/wl500g/wl500g). Please note, Asus WL-500gp v1 and older routers are not supported as long as it's based on MIPS R1 CPUs: ASUS WL-500gP, WL-500gPv2, WL-500W, WL-500gX, WL-520gU, WL-550gE, WL-330gE, WL-320gE, WL-320gP.
+You can use either [Entware-backports](https://github.com/maurerr/Entware-backports) or legacy Entware-ng (deprecated) on [Oleg's firmware](https://github.com/wl500g/wl500g). Please note, Asus WL-500gp v1 and older routers are not supported as long as it's based on MIPS R1 CPUs: ASUS WL-500gP, WL-500gPv2, WL-500W, WL-500gX, WL-520gU, WL-550gE, WL-330gE, WL-320gE, WL-320gP.
 
 ASUS RT-N16, RT-N15U, RT-N12, RT-N12B1, RT-N10, RT-N10U, RT-N10UB1 meets Entware-ng requirements.
 
@@ -29,7 +29,11 @@ chmod +x /usr/local/sbin/*
 flashfs save && flashfs commit && flashfs enable && reboot
 ```
 
-## Deploying Entware-ng
+* Deplaying [Entware-backports](https://github.com/maurerr/Entware-backports)
+
+Refer [README.md](https://github.com/maurerr/Entware-backports/blob/master/README.md) for instructions.
+
+* Deploying Entware-ng
 
 After reboot, Open telnet/ssh console and type:
 ```
