@@ -15,6 +15,7 @@
 opkg install \
 bzip2 \
 php7-cgi \
+php7-cli \
 lighttpd-mod-fastcgi \
 lighttpd-mod-access \
 php7-mod-ctype \
@@ -34,15 +35,18 @@ php7-mod-sqlite3 \
 php7-mod-xml \
 php7-mod-xmlwriter \
 php7-mod-xmlreader \
+php7-mod-openssl \
+php7-mod-intl \
 php7-mod-zip
 ```
-   For owncloud 10.0.7,need install php7-openssl and php7-mod-intl.
 
-* Download and unpack ownCloud files:
+* Download and unpack ownCloud files. Alternatively, get the Nextcloud server package.
 ```
-wget -O - http://download.owncloud.org/community/owncloud-8.2.1.tar.bz2 | \
+wget -O - http://download.owncloud.org/community/owncloud-10.2.1.tar.bz2 | \
 bzip2 -cd | tar -xvC /opt/share/www/
 ```
+
+
 * Add following strings at the end of `/opt/etc/lighttpd/lighttpd.conf`:
 ```
 server.port = 81
@@ -69,6 +73,9 @@ $HTTP["url"] =~ "^/owncloud($|/)" {
   dir-listing.activate = "disable"
 }
 ```
+
+Alternatively, you can setup HTTPS with LetsEncrypt based on these instructions: https://redmine.lighttpd.net/projects/lighttpd/wiki/HowToSimpleSSL.
+
 * Edit `/opt/etc/php.ini`:
 ```
 upload_max_filesize = 100M
@@ -83,13 +90,23 @@ memory_limit = 32M
 ## Using Owncloud
 
 Open `http://<ip address of device>:81/owncloud` and create new account. You can access your files via Web interface or [Desktop/Mobile clients](https://owncloud.org/install/#install-clients).
+
+### Using the `occ` Command
+
+ownCloud’s occ command (ownCloud console) is ownCloud’s command-line interface. You can perform many common server operations with occ, such as installing and upgrading ownCloud, managing users and groups, encryption, passwords, LDAP setting, and more.
+
+It's located at `/opt/share/www/owncloud/occ`. For Entware, you need to change the first line to
+```
+#!/usr/bin/env php-cli
+```
+
 ## Upgrade Owncloud
-   If use the occ upgrade,we should chang the first line of /opt/share/www/owncloud/occ to '#!/usr/bin/env php-cli'  
-   For upgrade,we maybe put the data dir in the non-owncloud dir.
+
+Move your data and config out of the owncloud directory before upgrading.
+For more info, see
 
 * https://doc.owncloud.org/server/10.0/admin_manual/maintenance/upgrade.html
 * https://docs.nextcloud.com/server/10/admin_manual/maintenance/manual_upgrade.html  
-
 
 ## Links
 
