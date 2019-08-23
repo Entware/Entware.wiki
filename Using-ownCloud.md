@@ -155,9 +155,13 @@ cd /opt/share && git clone https://github.com/lukas2511/dehydrated && cd dehydra
 ./dehydrated --register --accept-terms
 sed -i "s#grep DNS:.*DNS:#grep Issuer: | _sed 's/Issuer:#" dehydrated
 ```
-Run it and you should be good to go.
+Generate new certs and register them with LetsEncrypt.
 ```
 ./dehydrated -d www.example.com -t tls-alpn-01 --out /opt/etc/lighttpd/certs --alpn /opt/etc/lighttpd/dehydrated/tls-alpn-01 -c -x
+```
+Restart the webserver to load the new certificates.
+```
+/opt/etc/init.d/start/S80lighttpd start
 ```
 
 ### Redis cache
