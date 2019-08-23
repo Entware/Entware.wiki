@@ -161,7 +161,7 @@ Generate new certs and register them with LetsEncrypt.
 ```
 Restart the webserver to load the new certificates.
 ```
-/opt/etc/init.d/start/S80lighttpd start
+/opt/etc/init.d/start/S80lighttpd restart
 ```
 
 ### Redis cache
