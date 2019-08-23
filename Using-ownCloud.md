@@ -184,6 +184,21 @@ Restart the webserver to load the new certificates.
 /opt/etc/init.d/start/S80lighttpd restart
 ```
 
+### MySQL database
+```
+opkg install mariadb-server \
+             mariadb-client \
+             php7-mod-pdo-mysql 
+
+mysql_install_db --force
+/opt/etc/init.d/S70mysqld restart
+```
+Create nextcloud user / database in mysql
+
+... to be continued ...
+
+Connect to MySQL datastore at 127.0.0.1:3306 (don't use localhost!)
+
 ### Redis cache
 First install redis and start the redis server.
 ```
