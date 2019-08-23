@@ -66,6 +66,7 @@ fastcgi.server = (
      )
  )
 
+server.modules += ("mod_setenv") 
 $HTTP["url"] =~ "^/(own|next)cloud($|/)" {
   # Hardening
   # - Directories    
