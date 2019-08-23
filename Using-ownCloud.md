@@ -74,8 +74,6 @@ $HTTP["url"] =~ "^/owncloud($|/)" {
 }
 ```
 
-Alternatively, you can setup HTTPS with LetsEncrypt based on these instructions: https://redmine.lighttpd.net/projects/lighttpd/wiki/HowToSimpleSSL.
-
 * Edit `/opt/etc/php.ini`:
 ```
 upload_max_filesize = 100M
@@ -107,6 +105,31 @@ For more info, see
 
 * https://doc.owncloud.org/server/10.0/admin_manual/maintenance/upgrade.html
 * https://docs.nextcloud.com/server/10/admin_manual/maintenance/manual_upgrade.html  
+
+## Setup SSL
+Instead of using port 81, you can setup HTTPS on port 443 with LetsEncrypt based on these instructions: https://redmine.lighttpd.net/projects/lighttpd/wiki/HowToSimpleSSL.
+
+## Advanced: improving performance
+
+### Redis cache
+Install redis and start the redis server.
+```
+opkg install redis php7-pecl-redis
+/opt/etc/init.d/S70redis start
+```
+Add this snippet to `/opt/share/www/owncloud/config/config.php`
+```
+  'memcache.locking' => '\OC\Memcache\Redis',
+  'memcache.local' => '\OC\Memcache\Redis',
+  'redis' => [
+    'host' => 'localhost',
+    'port' => '6379',
+  ],
+```
+After browsing around a bit in ownCloud, verify that the redis cache is in use with
+```
+redis-cli keys "*"
+```
 
 ## Links
 
