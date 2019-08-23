@@ -18,6 +18,7 @@ php7-cgi \
 php7-cli \
 lighttpd-mod-fastcgi \
 lighttpd-mod-access \
+lighttpd-mod-setenv \
 php7-mod-ctype \
 php7-mod-curl \
 php7-mod-dom \
@@ -65,13 +66,31 @@ fastcgi.server = (
      )
  )
 
-$HTTP["url"] =~ "^/owncloud/data/" {
-  url.access-deny = ("")
-}
-
-$HTTP["url"] =~ "^/owncloud($|/)" {
-  dir-listing.activate = "disable"
-}
+$HTTP["url"] =~ "^/(own|next)cloud($|/)" {
+  # Hardening
+  # - Directories    
+  $HTTP["url"] =~ "^/(own|next)cloud/(build|tests|config|lib|3rdparty|templates|data)($|/)"
+    url.access-deny = ("")
+  }                                                       
+  # - Files
+  $HTTP["url"] =~ "^/(own|next)cloud/(\.|autotest|occ|issue|indie|db_|console)" {
+    url.access-deny = ("") 
+  }                                             
+  # - Directory listing
+  dir-listing.active = "disable"
+  # - Cache control and security headers for static resources  
+  $HTTP["url"] =~ "^/(own|next)cloud/\.(css|js|woff2?|svg|gif)$" {
+    setenv.add-response-header += (   
+      "Cache-Control" => "public, max-age=15778463",
+      "X-Content-Type-Options" => "nosniff", 
+      "X-XSS-Protection" => "1; mode=block", 
+      "X-Robots-Tag" => "none",  
+      "X-Download-Options" => "noopen", 
+      "X-Permitted-Cross-Domain-Policies" => "none",
+      "Referrer-Policy" => "no-referrer",   
+    )
+  }  
+}    
 ```
 
 * Edit `/opt/etc/php.ini`:
