@@ -106,13 +106,62 @@ For more info, see
 * https://doc.owncloud.org/server/10.0/admin_manual/maintenance/upgrade.html
 * https://docs.nextcloud.com/server/10/admin_manual/maintenance/manual_upgrade.html  
 
-## Setup SSL
+## Advanced topics
+### Setup SSL
 Instead of using port 81, you can setup HTTPS on port 443 with LetsEncrypt based on these instructions: https://redmine.lighttpd.net/projects/lighttpd/wiki/HowToSimpleSSL.
 
-## Advanced: improving performance
+Install the relevant php7 module
+```
+opkg install php7-mod-openssl 
+```
+Add this to /opt/etc/lighttpd/lighttpd.conf
+```
+server.modules += ("mod_openssl")
+$SERVER["socket"] == "0.0.0.0:443" {
+    ssl.engine = "enable"
+    ssl.acme-tls-1 = "/opt/etc/lighttpd/dehydrated/tls-alpn-01"
+    ssl.openssl.ssl-conf-cmd = ("Protocol" => "-ALL, TLSv1.2, TLSv1.3") # (recommended to a
+    ssl.privkey= "/opt/etc/lighttpd/certs/seysball.mooo.com/privkey.pem"
+    ssl.pemfile= "/opt/etc/lighttpd/certs/seysball.mooo.com/cert.pem"
+    ssl.ca-file= "/opt/etc/lighttpd/certs/seysball.mooo.com/chain.pem"
+}
+```
+Edit the hostname in the snippet below, then run it to generate a temporary certificate.
+```
+#!/opt/bin/bash
+certdir=/opt/etc/lighttpd/certs
+hostname=www.example.com
+mkdir -p $certdir/$hostname && openssl req -new -x509 -keyout $certdir/$hostname/privkey.pem -out $certdir/$hostname/cert.pem -days 365 -nodes -config <(cat <<-EOF
+[ req ]
+distinguished_name = dn
+prompt = no
+[ dn ]
+CN = $hostname
+[ req_ext ]
+subjectAltName = @san
+[ san ]
+DNS = $hostname
+EOF
+) && cp $certdir/$hostname/cert.pem $certdir/$hostname/chain.pem
+```
+Then start the web server. If it was already running, use restart instead.
+```
+/opt/etc/init.d/start/S80lighttpd start
+```
+Download [dehydrated](https://github.com/lukas2511/dehydrated). I had to patch it slightly as there's no DNS section in the temporary certificate, so I wouldn't accept the temporary cert.
+```
+mkdir -p /opt/etc/lighttpd/dehydrated/tls-alpn-01
+cd /opt/share && git clone https://github.com/lukas2511/dehydrated && cd dehydrated
+./dehydrated --register --accept-terms
+sed -i "s#grep DNS:.*DNS:#grep Issuer: | _sed 's/Issuer:#" dehydrated
+```
+Run it and you should be good to go.
+```
+./dehydrated -d www.example.com -t tls-alpn-01 --out /opt/etc/lighttpd/certs --alpn /opt/etc/lighttpd/dehydrated/tls-alpn-01 -c -x
+```
 
 ### Redis cache
-Install redis and start the redis server.
+First install redis and start the redis server.
 ```
 opkg install redis php7-pecl-redis
 /opt/etc/init.d/S70redis start
