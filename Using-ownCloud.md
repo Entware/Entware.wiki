@@ -114,16 +114,16 @@ Install the relevant php7 module
 ```
 opkg install php7-mod-openssl 
 ```
-Add this to /opt/etc/lighttpd/lighttpd.conf
+Add this to /opt/etc/lighttpd/lighttpd.conf with the desired hostname.
 ```
 server.modules += ("mod_openssl")
 $SERVER["socket"] == "0.0.0.0:443" {
     ssl.engine = "enable"
     ssl.acme-tls-1 = "/opt/etc/lighttpd/dehydrated/tls-alpn-01"
     ssl.openssl.ssl-conf-cmd = ("Protocol" => "-ALL, TLSv1.2, TLSv1.3") # (recommended to a
-    ssl.privkey= "/opt/etc/lighttpd/certs/seysball.mooo.com/privkey.pem"
-    ssl.pemfile= "/opt/etc/lighttpd/certs/seysball.mooo.com/cert.pem"
-    ssl.ca-file= "/opt/etc/lighttpd/certs/seysball.mooo.com/chain.pem"
+    ssl.privkey= "/opt/etc/lighttpd/certs/www.example.com/privkey.pem"
+    ssl.pemfile= "/opt/etc/lighttpd/certs/www.example.com/cert.pem"
+    ssl.ca-file= "/opt/etc/lighttpd/certs/www.example.com/chain.pem"
 }
 ```
 Edit the hostname in the snippet below, then run it to generate a temporary certificate.
