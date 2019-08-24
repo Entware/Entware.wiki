@@ -136,7 +136,7 @@ Instead of using port 81, you can setup HTTPS on port 443 with LetsEncrypt based
 
 Install the relevant php7 module
 ```
-opkg install php7-mod-openssl 
+opkg install php7-mod-openssl openssl
 ```
 Add this to /opt/etc/lighttpd/lighttpd.conf with the desired hostname.
 ```
