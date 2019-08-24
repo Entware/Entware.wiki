@@ -10,7 +10,7 @@
 
 ## Installation
 
-* Install necessary packages:
+* Install these packages:
 ```
 opkg install \
 bzip2 \
