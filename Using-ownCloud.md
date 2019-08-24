@@ -80,7 +80,8 @@ $HTTP["url"] =~ "^/(own|next)cloud($|/)" {
   }                                             
   # - Directory listing
   dir-listing.active = "disable"
-  # - Cache control and security headers for static resources  
+  # - Cache control and security headers for static resources
+  #   Consider adding jpg in the regex below to cache thumbnails as well
   $HTTP["url"] =~ "^/(own|next)cloud/\.(css|js|woff2?|svg|gif)$" {
     # Enable browser cache
     expire.url = ( "" => "access plus 365 days")
