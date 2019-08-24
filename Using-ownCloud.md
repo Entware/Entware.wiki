@@ -227,3 +227,4 @@ redis-cli keys "*"
 
 * ownCloud project page - https://owncloud.org/
 * ownCloud on asuswrt-merlin - http://www.snbforums.com/threads/how-to-owncloud-on-router.10403/
+* lighttpd-nextcloud-config - https://help.nextcloud.com/t/lighttpd-nextcloud-config/23110/11
