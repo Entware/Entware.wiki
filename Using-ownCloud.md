@@ -29,6 +29,7 @@ php7-mod-hash \
 php7-mod-iconv \
 php7-mod-json \
 php7-mod-mbstring \
+php7-mod-pcntl \
 php7-mod-pdo \
 php7-mod-pdo-sqlite \
 php7-mod-session \
