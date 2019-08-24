@@ -18,6 +18,7 @@ php7-cgi \
 php7-cli \
 lighttpd-mod-fastcgi \
 lighttpd-mod-access \
+lighttpd-mod-expire \
 lighttpd-mod-setenv \
 php7-mod-ctype \
 php7-mod-curl \
@@ -81,6 +82,9 @@ $HTTP["url"] =~ "^/(own|next)cloud($|/)" {
   dir-listing.active = "disable"
   # - Cache control and security headers for static resources  
   $HTTP["url"] =~ "^/(own|next)cloud/\.(css|js|woff2?|svg|gif)$" {
+    # Enable browser cache
+    expire.url = ( "" => "access plus 365 days")
+    # Security headers
     setenv.add-response-header += (   
       "Cache-Control" => "public, max-age=15778463",
       "X-Content-Type-Options" => "nosniff", 
