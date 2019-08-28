@@ -225,6 +225,9 @@ After browsing around a bit in ownCloud, verify that the redis cache is in use w
 redis-cli keys "*"
 ```
 
+### Issues
+If this tutorial doesn't work for you, make a [ticket](https://github.com/Entware/Entware/issues) and refer to me (`@stefaang`). I'll have look when I'm in a good mood. For ownCloud/NextCloud specific issues, go to the corresponding issue trackers.
+
 ## Links
 
 * ownCloud project page - https://owncloud.org/
