@@ -205,6 +205,37 @@ Create nextcloud user / database in mysql
 
 Connect to MySQL datastore at 127.0.0.1:3306 (don't use localhost!)
 
+### Compression
+Compress texty assets to gain speed over slower connections and save bandwidth in general.
+```
+opkg install lighttpd-mod-compress gzip
+mkdir -p /opt/var/cache/compress
+```
+Set the cache dir in `/opt/etc/lighttpd/conf.d/30-compress.conf`
+```
+compress.cache-dir = "/opt/var/cache/compress"
+```
+Then add this to the lighttpd config for owncloud
+```                                                                                                                                                                                                     
+$HTTP["url"] =~ "^/(own|next)cloud($|/)" {
+  # Compress cache-dir
+  compress.cache-dir = "/opt/var/cache/compress"
+  compress.allowed-encodings = ("bzip2", "gzip", "deflate")
+  compress.filetype = ( "application/atom+xml", "application/javascript", "application/json", "application/ld+json", "application/manifest+json" )
+  compress.filetype += ( "application/rss+xml", "application/vnd.geo+json", "application/vnd.ms-fontobject", "application/x-font-ttf" )
+  compress.filetype += ( "application/x-web-app-manifest+json", "application/xhtml+xml", "application/xml", "font/opentype", "image/bmp" )
+  compress.filetype += ( "image/svg+xml", "image/x-icon", "text/cache-manifest", "text/css", "text/plain", "text/vcard", "text/vnd.rim.location.xloc" )
+  compress.filetype += ( "text/vtt", "text/x-component", "text/x-cross-domain-policy" )
+  ...
+```
+Restart the webserver to enable compression.
+```
+/opt/etc/init.d/start/S80lighttpd restart
+```
+Verify it works by browsing around and check that compressed files are generated in the cache dir.
+```
+find /opt/var/cache
+```
 ### Redis cache
 First install redis and start the redis server.
 ```
