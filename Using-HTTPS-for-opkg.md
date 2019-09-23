@@ -13,6 +13,29 @@ Open `/opt/etc/opkg.conf` with your favorite text editor and replace `http://bin
 
 ## Using opkg
 
+The system PATH variable may need to be reordered, This is because, for many systems, the paths to Entware binaries may be at the end of the PATH variable. Because `opkg` calls `wget`, the shell might use the system's `wget` instead of Entware's `wget` (`wget` returned 1, not a http or ftp URI).
+
+If it is not possible to permanently change the default PATH variable (read-only filesystem), one has to adjust the current shell PATH every time. You can store the modified PATH variable somewhere and then import it whenever you want, for example:
+
+Take a look at your current shell paths
+
+```
+# $PATH
+-sh: /bin:/usr/bin:/sbin:/usr/sbin:/jffs/sbin:/jffs/bin:/jffs/usr/sbin:/jffs/usr/bin:/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin
+```
+
+Reorder them and form the "export PATH=" line, and use echo to write that to a file, like /opt/PATH
+
+```
+# echo export PATH=/opt/sbin:/opt/bin:/opt/usr/sbin:/opt/usr/bin:/bin:/usr/bin:/sbin:/usr/sbin:/jffs/sbin:/jffs/bin:/jffs/usr/sbin:/jffs/usr/bin: > /opt/PATH
+```
+
+Whenever you need the shell to prioritize Entware, you can quickly change it
+
+`# source /opt/PATH`
+
+To bring it back to normal, start a new shell or restart the current one
+
 Now `opkg` should secure connection to repo:
 
 ```
