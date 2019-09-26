@@ -13,6 +13,7 @@
 * Install these packages:
 ```
 opkg install \
+coreutils-stat \
 bzip2 \
 php7-cgi \
 php7-cli \
@@ -258,6 +259,10 @@ redis-cli keys "*"
 
 ### Issues
 If this tutorial doesn't work for you, make a [ticket](https://github.com/Entware/Entware/issues) and refer to me (`@stefaang`). I'll have look when I'm in a good mood. For ownCloud/NextCloud specific issues, go to the corresponding issue trackers.
+
+#### Large file issues (2GB+)
+Nextcloud uses a LargeFileHelper to get around the [2GB limit](https://www.php.net/manual/en/function.filesize.php#121406).
+Make sure you have coreutils-stat as busybox stat doesn't support the `-c` flag.
 
 ## Links
 
