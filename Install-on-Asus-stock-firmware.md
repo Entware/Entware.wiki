@@ -2,6 +2,8 @@
 
 It's related to any modern ASUS router with USB port: RT-N10U, RT-N13U, RT-N15U, RT-N16, RT-N56U, RT-N65U, RT-N66U, RT-AC66U and so on. Asus stock firmware partially based on TomatoUSB code, so we may use a custom start/stop scripts to ignite external services from USB drive.
 
+Newer versions of routers (like RT-AX88U) with recent stock firmware don't seem to support installing because the /opt directory exists and is read-only. You will have to install Merlin and follow the respective guide.
+
 Prepare USB disk with clean ext2/ext3/ext4 partition with some label (MYPART label is used in script below). USB partitions will be mounted by it's label.
 
 ## Start scripts
