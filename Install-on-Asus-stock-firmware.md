@@ -14,7 +14,11 @@ mount /dev/sdX# /tmp/opt
 cd /root
 chmod 644 .wget-hsts
 ```
-Without doing that last command, you will get 'HSTS will be disabled' errors when running the entware install script below. This workaround was done using firmware 3.0.0.4.385_10000 on ASUS RT-AC1900 aka RT-AC68U.
+Without doing that last command, you will get 'HSTS will be disabled' errors when running the entware install script below. To have 'opt' auto-mount after reboot you may need to edit '/etc/fstab'. So in SSH/Telnet, type 'blkid' again and copy the UUID of the 'opt' partition. Next type 'vi /etc/fstab' to edit the fstab file. Once the file is open to be edited, push the 'i' key on your keyboard so that you can begin typing. Now, type in the following (paste in the UUID inside the double quotes):
+```
+UUID="yourUUIDgoesHere" /tmp/opt auto nofail 0 0
+```
+Once you're done filling that in, hit the 'Esc' key and then type ':x' and hit 'Enter' to save the file and close Vi editor. To verify fstab, type 'mount -a' and you should see no output, this means everything mounted OK and 'opt' should auto-mount when you reboot your router. This workaround was done using firmware 3.0.0.4.385_10000 released 2019/11/26 for the ASUS RT-AC1900 aka RT-AC68U.
 
 Prepare USB disk with clean ext2/ext3/ext4 partition with some label (MYPART label is used in script below). USB partitions will be mounted by it's label.
 
