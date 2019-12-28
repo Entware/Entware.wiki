@@ -2,7 +2,19 @@
 
 It's related to any modern ASUS router with USB port: RT-N10U, RT-N13U, RT-N15U, RT-N16, RT-N56U, RT-N65U, RT-N66U, RT-AC66U and so on. Asus stock firmware partially based on TomatoUSB code, so we may use a custom start/stop scripts to ignite external services from USB drive.
 
-Newer versions of routers (like RT-AX88U) with recent stock firmware don't seem to support installing because the /opt directory exists and is read-only. You will have to install Merlin and follow the respective guide.
+Newer versions of routers (like RT-AX88U) with recent stock firmware will show '/opt' directory exists and is read-only. So if this is the case for you then please continue reading for workaround. Because this is only a symbolic link that points to '/tmp/opt' (which doesn't exist by default), all we need to do is create/mount it and then '/opt' will work. So for the USB disk that you use, create an NTFS partition with the label 'opt' (I could not mount it manually as EXT2/3/4 so it must be NTFS.) After creating the NTFS partition and plugging the USB disk into your router. SSH/Telnet into your router and type the following:
+```
+cd /tmp
+mkdir opt
+blkid
+```
+That last command will show you the partitions of any storage on the router. Look for the 'opt' label(for the NTFS partition you created) and take note of the '/dev/sdX#' (where X is the partition letter and # the number) of the 'opt' partition. 
+```
+mount /dev/sdX# /tmp/opt
+cd /root
+chmod 644 .wget-hsts
+```
+Without doing that last command, you will get 'HSTS will be disabled' errors when running the entware install script below. This workaround was done using firmware 3.0.0.4.385_10000 on ASUS RT-AC1900 aka RT-AC68U.
 
 Prepare USB disk with clean ext2/ext3/ext4 partition with some label (MYPART label is used in script below). USB partitions will be mounted by it's label.
 
