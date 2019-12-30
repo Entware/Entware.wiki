@@ -87,7 +87,7 @@ After reboot, Open telnet/ssh console and type following command.
 ```
 wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh
 ```
-* MIPS devices: not supported by Entware, mips kernel (2.6.22) is to old
+* MIPS devices: not supported by Entware, mips kernel (2.6.22) is too old. You can install deprecated Entware-ng as described [here](https://github.com/Entware/Entware/wiki/Install-on-Asus-stock-firmware).
 ```
 ``` 
 
