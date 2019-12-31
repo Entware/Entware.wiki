@@ -8,17 +8,28 @@ cd /tmp
 mkdir opt
 blkid
 ```
-That last command will show you the partitions of any storage on the router. Look for the 'opt' label(for the NTFS partition you created) and take note of the '/dev/sdX#' (where X is the partition letter and # the number) of the 'opt' partition. 
+That last command will show you the partitions of your USB-drive storage. Look for the 'opt' label(for the NTFS partition you created) and take note of the '/dev/sdX#' (where X is the partition letter and # the number) of the 'opt' partition:
 ```
 mount /dev/sdX# /tmp/opt
 cd /root
 chmod 644 .wget-hsts
 ```
-Without doing that last command, you will get 'HSTS will be disabled' errors when running the entware install script below. To have 'opt' auto-mount after reboot you may need to edit '/etc/fstab'. So in SSH/Telnet, type 'blkid' again and copy the UUID of the 'opt' partition. Next type 'vi /etc/fstab' to edit the fstab file. Once the file is open to be edited, push the 'i' key on your keyboard so that you can begin typing. Now, type in the following (paste in the UUID inside the double quotes):
+Without doing that last command, you will get 'HSTS will be disabled' errors when running the entware install script below. To have 'opt' auto-mount after reboot you will need to create a startup script and add it to nvram so it survives reboots.
+
+So what we want to do first is create the startup script, to do that we will use vi since it is the only text editor installed by default. In SSH, type 'vi /jffs/scripts/mountOpt' to create and start editing the script. Once it's open hit the 'i' key on your keyboard, this allows us to begin editing. Copy/Paste the following and make sure to edit '/dev/sdX#' to what you used before to mount your 'opt' partition.
+```sh
+#!/bin/sh
+# recreate the opt dir after every reboot
+mkdir /tmp/opt
+# where /dev/sdX# is your usb opt partition
+mount /dev/sdX# /tmp/opt
 ```
-UUID="yourUUIDgoesHere" /tmp/opt auto nofail 0 0
+Once you have finished editing then hit the 'Esc' key and then type ':x' and 'Enter' to save the file and close the text editor. Finally these are the commands that will run the startup script each time your USB-drive is connected which includes each time your router boots up with your USB-drive attached.
 ```
-Once you're done filling that in, hit the 'Esc' key and then type ':x' and hit 'Enter' to save the file and close Vi editor. To verify fstab, type 'mount -a' and you should see no output, this means everything mounted OK and 'opt' should auto-mount when you reboot your router. This workaround was done using firmware 3.0.0.4.385_10000 released 2019/11/26 for the ASUS RT-AC1900 aka RT-AC68U.
+nvram set script_usbmount="/jffs/scripts/mountOpt"
+nvram commit
+```
+You're all set! Each time your router is rebooted, it will mount 'opt' so that entware and the apps you install can be used. If you had to do this workaround then you can skip the next section and go directly to deploying entware. Good luck!
 
 Prepare USB disk with clean ext2/ext3/ext4 partition with some label (MYPART label is used in script below). USB partitions will be mounted by it's label.
 
