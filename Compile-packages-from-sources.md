@@ -7,7 +7,7 @@ Entware uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), plea
 | Package | Dependencies |
 |---------|--------------|
 | nethack | flex         |
-
+| juajit  | g++-multilib |
 
 
 ### Clone repo
