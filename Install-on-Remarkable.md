@@ -68,7 +68,7 @@ fi
 **4**. Add the new binary path to `~/.bashrc` & check to see if 
 
 ```
-cat <<EOF>>~/.bashrcxx
+cat <<EOF>>~/.bashrc
 export PATH=${PATH}:~/.entware/lib
 
 if [ ! -h /opt ]
