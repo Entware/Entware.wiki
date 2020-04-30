@@ -9,6 +9,8 @@ $ uname -a
 Linux remarkable 4.9.84-zero-gravitas #1 Thu Dec 5 18:14:12 UTC 2019 armv7l GNU/Linux
 ```
 
+To comply with the GNU Public License v3 (GPLv3) and Lesser GNU Public License v3 (LGPLv3), the developers present the device as an ethernet device over USB using the USB-Gadget interface.  Owners of these devices can go to the "About" screen (under "Settings") and at the very end of the GPLv3 statement they will find the current network addresses of the device as well as the root password.  From there users may SSH into the device.
+
 ## Deploying Entware
 
 As this is not a multi-user device it does not need all of the normal steps implemented in the "generic" installation.  As such, the "alternative" install script should be used for inspiration if diverging from this guide. 
