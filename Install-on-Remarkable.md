@@ -51,7 +51,6 @@ ln -s libpthread-2.27.so libpthread.so.0
 
 echo "Info: Basic packages installation..."
 /opt/bin/opkg update
-/opt/bin/opkg install busybox
 /opt/bin/opkg install entware-opt
 
 # now copy default files - it is an alternative installation
