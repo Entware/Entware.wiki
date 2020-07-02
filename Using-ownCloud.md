@@ -73,7 +73,7 @@ server.modules += ("mod_setenv")
 $HTTP["url"] =~ "^/(own|next)cloud($|/)" {
   # Hardening
   # - Directories    
-  $HTTP["url"] =~ "^/(own|next)cloud/(build|tests|config|lib|3rdparty|templates|data)($|/)"
+  $HTTP["url"] =~ "^/(own|next)cloud/(build|tests|config|lib|3rdparty|templates|data)($|/)" {
     url.access-deny = ("")
   }                                                       
   # - Files
