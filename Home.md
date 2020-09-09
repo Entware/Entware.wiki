@@ -1,6 +1,6 @@
 ## Welcome!
 
-This is software repository for embedded devices like routers or network attached storages. [2000+ packages](http://bin.entware.net/armv7sf-k3.2/Packages.html) are available at moment of writing this article. 
+This is software repository for embedded devices like routers or network attached storages. [2500+ packages](http://bin.entware.net/armv7sf-k3.2/Packages.html) are available at moment of writing this article. 
 
 Feel free to ask new packages [here](https://github.com/Entware/Entware/issues), if your request will be supported by one or more users, it will be added to repo. Be ready to provide a feedback about package you asked before.
 
