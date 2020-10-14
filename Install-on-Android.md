@@ -1,3 +1,6 @@
+***NOTE:** If your device is rooted using [Magisk](https://magiskmanager.com/), instead of following this guide you may find that it is more convenient to use the unofficial ["Entware Installer for Magisk" module](https://github.com/arbv/entware-installer-for-magisk). Please consult the [module's documentation](https://github.com/arbv/entware-installer-for-magisk/blob/master/README.md) at first.*
+
+
 ## Introduction
 
 Entware-arm installation was checked on Tronsmart CX-919 TV stick with Finless ROM 1.6b (Android 4.2.2). The other Cortex-A9 based devices fits too. 
