@@ -61,5 +61,3 @@ echo '/opt/etc/init.d/rc.unslung stop' >> /i-data/.system/zy-pkgs/sdentware
 chmod +x /i-data/.system/zy-pkgs/sdentware
 ```
 7. That's it. Now you can use `opkg` to install packages. The repo of the packages with description is at [Entware Packages](https://bin.entware.net/armv7sf-k3.2/Packages.html)
-
-TO DO: One last thing will be to create a file `USRPKG_DEPS_SHUTDOWN` under `/i-data/.system/zy-pkgs` and put another script in it with command `/opt/etc/init.d/rc.unslung stop`. In this way Entware will be shut down when the device shuts down.
