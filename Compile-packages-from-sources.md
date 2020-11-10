@@ -1,4 +1,4 @@
-Make sure that there are at least 7 GB of free disk space. You need approx. 32 GB of free space to compile the whole repository.
+Make sure that there are at least 7 GB of free disk space. You need approx. 60 GB of free space to compile the whole repository.
 
 ### Install Dependencies
 
