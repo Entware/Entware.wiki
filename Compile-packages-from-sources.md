@@ -8,7 +8,7 @@ Entware uses [OpenWrt Buildroot](https://wiki.openwrt.org/about/toolchain), plea
 |---------|--------------|
 | nethack | flex         |
 | juajit  | g++-multilib |
-| suricata, zstd | python3-distutils |
+| suricata | python3-distutils |
 
 ### Clone repo
 
