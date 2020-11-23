@@ -1,7 +1,7 @@
 These installation instructions are copied from a thread created by MaitreKuc on the TerraMaster forum.  Here's a link to the thread:
 [original thread on TerraMaster forum](https://forum.terra-master.com/en/viewtopic.php?f=37&t=829)
 
-This has been tested and works as of November 21st, 2020 on the then current TNAS linux environment running on a TerraMaster F2-221 NAS (x86-66 bit running on an Intel Core-i3)
+This has been tested and works as of November 21st, 2020 on the then current TNAS linux environment running on a TerraMaster F2-221 NAS (x86-64 bit running on an Intel Core-i3)
 
 1 - Connect in ssh to your NAS, as root :
 (Under Windows 10)
