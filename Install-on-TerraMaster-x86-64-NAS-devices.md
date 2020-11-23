@@ -7,7 +7,8 @@ This has been tested and works as of November 21st, 2020 on the then current TNA
 (Under Windows 10)
 
 `ssh root@YOUR_NAS_IP -p 9222`
-Note, if you use PuTTY, open an SSH session using the internal network IP address of your NAS, and specify port 9222 (the TerraMaster default), then use the username "root", and your TNAS administrator password when prompted.  
+
+Note, if you use PuTTY, open an SSH session using the internal network IP address of your NAS, and specify port 9222 (the TerraMaster default), then enter the username "root" when prompted, and your TNAS administrator password when prompted.  
 You must enable SSH in the TNAS settings or this won't work.
 
 (9222 is the default port)
