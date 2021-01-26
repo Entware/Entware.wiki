@@ -4,6 +4,9 @@ The described procedure is known to work on the Zyxel NAS540 and NAS542 running 
 
 ## Installing Entware
 
+0. Update your firmware
+It is necessary to update firmware to V5.21(BHAG.6)C0 or above. On firmware V5.21(ABAG.0) scrypts listed in USRPKG_DEPS_START won't start automatically on boot. You can update firmware from web-interface.
+
 1. First create a file named `USRPKG_DEPS_START` under `/i-data/.system/zy-pkgs` and make it executable. Put a line in that file called `entware`. This is the name of the script that the system will run when it boots.
 ```bash
 touch /i-data/.system/zy-pkgs/USRPKG_DEPS_START
