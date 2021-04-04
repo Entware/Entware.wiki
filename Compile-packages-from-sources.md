@@ -9,7 +9,6 @@ Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org
 | Package | Dependencies |
 |---------|--------------|
 | juajit  | g++-multilib |
-| suricata | python3-distutils |
 
 ### Clone the Entware git repository
 
