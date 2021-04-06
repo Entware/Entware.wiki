@@ -9,6 +9,7 @@ Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org
 | Package | Dependencies |
 |---------|--------------|
 | juajit  | g++-multilib |
+| 7-zip   | p7zip-full   |
 
 ### Clone the Entware git repository
 
