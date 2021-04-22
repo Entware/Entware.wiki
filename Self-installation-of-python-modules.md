@@ -4,9 +4,9 @@ To install python modules that have C extensions install gcc as described in [[U
 
 ## Using pip
 
-Install python-pip package `opkg install python-pip` and run `pip install --upgrade pip setuptools`. Install python3-pip for python3 `opkg install python3-pip` and run `pip3 install --upgrade pip setuptools`.
+Install python3-pip package `opkg install python3-pip` and run `pip install --upgrade pip setuptools`.
 
-If your home directory point to ram (tmpfs), create a directory on your storage. pip creates big caches and will fill you ram quickly. To install a python module simply run `HOME=<storage directory> python pip install <module-name>`:
+If your home directory point to ram (tmpfs), create a directory on your storage. pip creates big caches and will fill you ram quickly. To install a python module simply run `HOME=<storage directory> pip install <module-name>`:
 
 
 ```
@@ -50,6 +50,8 @@ Files:
 ```
 
 _regex.so file here was compiled automatically by pip.
+
+_Note:_ In some cases (armv5 architecture is an example) pip will reinstall already installed modules. In this case you can run ` PIP_IGNORE_INSTALLED=0 pip install <module_name>` to skip modules reinstallation.
 
 ## Using Python
 
