@@ -7,7 +7,7 @@ This feature can be useful for users, who concern downloading binaries via HTTP 
 
 `opkg` package manager uses `wget` to fetch packages from repo, so you need full-blown `wget` with HTTPS support:
 ```
-opkg install wget ca-certificates
+opkg install wget-ssl ca-certificates
 ```
 Open `/opt/etc/opkg.conf` with your favorite text editor and replace `http://bin.entware.net/…` address by  `https://bin.entware.net/…`.
 
