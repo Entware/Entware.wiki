@@ -55,7 +55,7 @@ _Note:_ In some cases (armv5 architecture is an example) pip will reinstall alre
 
 ## Using Python
 
-Sometimes you may encounter some errors during compilation. For example when you use pip to install cffi the libffi library will not be found.  Entware (Openwrt in fact) does not install libffi.so symlink in /opt/lib. There is only symlink libffi.so.6 there. You can create missing link manually or fix the installation files. This can be done as follows. First download cffi archive and unpack to some directory. Short investigation shows that setup.py has a line `libraries = ['ffi']` with the missing library. Edit it, and change to `libraries = [':libffi.so.6']`. Now run `python setyp.py build`:
+Sometimes you may encounter some errors during compilation. For example when you use pip to install cffi the libffi library will not be found.  Entware (Openwrt in fact) does not install libffi.so symlink in /opt/lib. There is only symlink libffi.so.6 there. You can create missing link manually or fix the installation files. This can be done as follows. First download cffi archive and unpack to some directory. Short investigation shows that setup.py has a line `libraries = ['ffi']` with the missing library. Edit it, and change to `libraries = [':libffi.so.6']`. Now run `python setup.py build`:
 
 ```
 # python setup.py build
