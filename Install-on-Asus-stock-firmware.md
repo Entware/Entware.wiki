@@ -24,7 +24,7 @@ mkdir /tmp/opt
 # where /dev/sdX# is your usb opt partition
 mount /dev/sdX# /tmp/opt
 ```
-_If the command_ `mount /dev/sdX# /tmp/opt` _raises an error - read-only, use_ `mount/dev/sdX# /opt` (working with EXT2/3/4)
+_If the command_ `mount /dev/sdX# /tmp/opt` _raises an error - read-only, use_ `mount /dev/sdX# /opt` (working with EXT2/3/4)
 
 Once you have finished editing then hit the 'Esc' key and then type ':x' and 'Enter' to save the file and close the text editor. Finally these are the commands that will run the startup script each time your USB-drive is connected which includes each time your router boots up with your USB-drive attached.
 ```
