@@ -1,6 +1,6 @@
 ## Introduction
 
-This how to describes installing Entware for the Tomato open-source router firmware. Originally posted [here](https://gist.github.com/dferg/833aade513965d78b43d).
+This pages explains how to install Entware on Tomato open-source router firmware. Originally posted [here](https://gist.github.com/dferg/833aade513965d78b43d).
 
 ## Requirements
 
