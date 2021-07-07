@@ -5,7 +5,7 @@ This how to describes installing Entware for the Tomato open-source router firmw
 ## Requirements
 
 * USB stick - 8MB or more in size (keep in mind this becomes your main hard drive, choose size appropriately)
-* USB-capable router running TomatoUSB.
+* USB-capable router running TomatoUSB or FreshTomato.
 
 
 ## Install Entware
