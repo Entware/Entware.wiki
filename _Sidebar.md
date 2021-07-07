@@ -11,7 +11,7 @@
 - [ASUS (stock firmware)](./Install-on-Asus-stock-firmware)
 - [Asuswrt-Merlin](./Install-on-Asuswrt-Merlin-firmware)
 - [DD-WRT](./Install-on-DD-WRT-firmware)
-- [FreshTomato (TomatoUSB)](./Install-on-the-TomatoUSB)
+- [FreshTomato (TomatoUSB)](./Install-on-TomatoUSB-and-FreshTomato)
 - [Oleg's firmware](./Install-on-Oleg's-firmware)
 - [Padavan firmware](./Install-on-Padavan-firmware)
 - [QNAP NAS](./Install-on-QNAP-NAS)
