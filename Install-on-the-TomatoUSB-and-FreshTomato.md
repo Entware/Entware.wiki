@@ -42,7 +42,6 @@ Go to the "Administration->Scripts->Init" page. Paste the following into the "In
 
 Click the "Save" button.
 
-For reference, most of the above is taking from the [entware USB setup](https://github.com/Entware/entware/wiki/USB-Storage-setup#tomatousb-firmware) instructions.
 
 ## Prepare the USB stick
 
