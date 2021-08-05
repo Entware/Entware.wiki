@@ -141,7 +141,7 @@ Binaries compiled in Entware _must_ use `rpath=/opt/lib` and a non-standard dyna
 export LDFLAGS="-Wl,-rpath=/opt/lib -Wl,--dynamic-linker=/opt/lib/ld-linux.so.3 -L/opt/lib"
 export CFLAGS="-O2 -pipe -march=armv7-a -mtune=cortex-a9 -fno-caller-saves -mfloat-abi=soft"
 export CPPFLAGS="${CFLAGS} -I/opt/include"
-export CXXFLAGS="${CFLAGS} ${​LDFLAGS}"
+export CXXFLAGS="${CFLAGS} ${LDFLAGS}"
 ```
 
 To setup environment variables for GCC execute
