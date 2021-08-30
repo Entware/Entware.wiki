@@ -1,1 +1,2 @@
 [![Join Telegram group](https://img.shields.io/badge/Telegram_group-Join-blue.svg?longCache=true)](https://t.me/entware)
+Fresh Tomato includes it's own entware installation script -- entware-install.sh  (/usr/sbin/entware-install.sh)
