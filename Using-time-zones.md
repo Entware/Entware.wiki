@@ -1,6 +1,6 @@
 ## Introduction
 
-If some Entware daemons uses GMT time instead of local time, you can fix it by following these instructions:
+If some Entware daemons use GMT instead of local time, you can fix it by following these instructions:
 
 ## Using time zones in Entware
 
