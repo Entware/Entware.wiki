@@ -32,7 +32,6 @@
 - [cron](./Using-Cron)
 - [deluge](./Using-Deluge)
 - [dnscrypt-proxy](./Using-Dnscrypt-proxy)
-- [freeradius](./Using-Freeradius)
 - [Let's Encrypt](./Using-Let's-Encrypt)
 - [ownCloud](./Using-ownCloud)
 - [pyload](./Using-Pyload)
