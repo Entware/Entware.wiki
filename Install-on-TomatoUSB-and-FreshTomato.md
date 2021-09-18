@@ -38,13 +38,14 @@ In the web admin panel (found by default at <http://192.168.1.1/>), navigate to
 "USB and NAS | USB Support" and make sure that the following options are set:
 
 - [x] Core USB Support
-- [x] USB 3.0 Support (only if using a USB 3.0 port)
-- [x] USB 2.0 Support (only if using a USB 2.0 port)
-- [x] USB 1.1 Support (only if using a USB 1.1 port)
+  - [x] USB 3.0 Support (only if using a USB 3.0 port)
+  - [x] USB 2.0 Support (only if using a USB 2.0 port)
+  - [x] USB 1.1 Support (only if using a USB 1.1 port)
+<br />
 
 - [x] USB Storage Support
 
-File Systems Support: _(select at least one of the following)_
+  File Systems Support: _(select at least one of the following)_
   - [x] Ext2 / Ext3 / Ext4
   - [x] NTFS
   - [x] FAT
@@ -212,9 +213,10 @@ echo 'UUID="01234567-89ab-cdef-0123-456789abcdef" /opt ext4 rw,noatime 0 2' >>/e
 Click the "Save" button at the bottom of the page, and then click "Reboot..." at
 the top to test that your device will be mounted automatically by the router at
 `/opt`. When the reboot is complete, return to the "USB and NAS | USB Support"
-page of the admin console and that your device is listed under attached devices
-and that something like "Partition 'ENTWARE' ext4 (115.69 GB / 115.69 GB free)
-is mounted on /opt" appears in the description column.
+page of the admin console and confirm that your device is listed under Attached
+Devices and that something like what's below appears in the Description column.
+
+> "Partition 'ENTWARE' ext4 (115.69 GB / 115.69 GB free) is mounted on /opt"
 
 ### Install Entware
 
@@ -237,5 +239,71 @@ Reboot the router once again by clicking the "Reboot..." button at the top of
 the admin console. Once it restarts, reconnect your Telnet/SSH session with the
 router or return to the web shell at "Tools | System Commands" and run
 `opkg list`. You should see a list of the possible packages that you can
-install. If you don't, something went wrong. Make sure that /opt is mounted (use
-the `/bin/mount` command).
+install. If you don't, something went wrong; start by making sure that your
+device is mounted to `/opt` (use the `/bin/mount` command).
+
+## Starting and stopping Entware services automatically
+
+Some of the most useful packages in the Entware repository are services which
+should be started automatically by the system whenever it turns on and
+gracefully shut down before it reboots or turns off. Luckily, all TomatoUSB
+forks, including FreshTomato, will execute a shell script named `mount.autorun`,
+if it is present, after mounting a device and likewise with an
+`unmount.autostop` file before it reboots or shuts down. We can use this to hook
+Entware's service management system into the Tomato firmware.
+
+First, install a simple console text editor from the Entware repository. If you
+don't already have a preference, two good options are Nano and Midnight
+Commander's mcedit, which you can install with `opkg install nano` and `opkg
+install mc`, respectively. Once the installation is complete, use them to create
+a file named `mount.autorun` in the root of your Entware partition
+(`nano /opt/mount.autorun` or `mcedit /opt/mount.autorun`) with the following
+contents:
+
+```sh
+#!/bin/sh
+
+/usr/bin/logger -t Entware "Starting Entware services..."
+
+if [ -x /opt/etc/init.d/rc.unslung ]; then
+  if /opt/etc/init.d/rc.unslung start; then
+    /usr/bin/logger -t Entware "Successfully finished starting Entware services."
+  else
+    /usr/bin/logger -t Entware "ERROR: Unable to start Entware services."
+  fi
+fi
+
+exit 0
+```
+
+Save the file and exit the editor (<kbd>Ctrl</kbd>+<kbd>O</kbd> then
+<kbd>Ctrl</kbd>+<kbd>X</kbd> in nano, <kbd>F2</kbd> then <kbd>F10</kbd> in
+mcedit) then issue the following command to make the script executable:
+
+```sh
+# /bin/chmod 0755 /opt/mount.autorun
+```
+
+The `logger` commands in the script will allow you to conveniently see from the
+web admin console's "Status | Logs" page whether or not your Entware services
+were successfully started any time the router turns on.
+
+Now repeat the same process, but for a file named `unmount.autostop` with these
+contents, and then make it executable as well with the `/bin/chmod` command:
+
+```sh
+#!/bin/sh
+
+if [ -x /opt/etc/init.d/rc.unslung ]; then
+  /opt/etc/init.d/rc.unslung stop
+fi
+
+/bin/umount -l /opt
+
+exit 0
+```
+
+## Well done
+
+Congratulations, you've successfully completed the Entware setup process for
+your Tomato-based router. We hope you find it useful and rewarding.
