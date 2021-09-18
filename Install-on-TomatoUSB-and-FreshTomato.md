@@ -37,17 +37,18 @@ should use the USB 2.0 port.
 In the web admin panel (found by default at <http://192.168.1.1/>), navigate to
 "USB and NAS | USB Support" and make sure that the following options are set:
 
-[x] Core USB Support
-[x] USB 3.0 Support (only if using a USB 3.0 port)
-[x] USB 2.0 Support (only if using a USB 2.0 port)
-[x] USB 1.1 Support (only if using a USB 1.1 port)
+- [x] Core USB Support
+- [x] USB 3.0 Support (only if using a USB 3.0 port)
+- [x] USB 2.0 Support (only if using a USB 2.0 port)
+- [x] USB 1.1 Support (only if using a USB 1.1 port)
 
-[x] USB Storage Support
+- [x] USB Storage Support
+
 File Systems Support: _(select at least one of the following)_
-[x] Ext2 / Ext3 / Ext4
-[x] NTFS
-[x] FAT
-[x] HFS / HFS+
+  - [x] Ext2 / Ext3 / Ext4
+  - [x] NTFS
+  - [x] FAT
+  - [x] HFS / HFS+
 
 > The choice of filesystem largely comes down to personal preference, but since
 > the Tomato firmware uses the Linux kernel, most users find that using the
