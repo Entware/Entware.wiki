@@ -6,9 +6,9 @@
 
 #### Platform-specific installation guides
 
-- [ASUSTOR NAS](./Install-on-ASUSTOR-NAS)
 - [Android](./Install-on-Android)
 - [ASUS (stock firmware)](./Install-on-Asus-stock-firmware)
+- [ASUSTOR NAS](./Install-on-ASUSTOR-NAS)
 - [Asuswrt-Merlin](./Install-on-Asuswrt-Merlin-firmware)
 - [DD-WRT](./Install-on-DD-WRT-firmware)
 - [FreshTomato (TomatoUSB)](./Install-on-TomatoUSB-and-FreshTomato)
