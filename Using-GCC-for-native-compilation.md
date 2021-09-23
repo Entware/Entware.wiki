@@ -193,10 +193,9 @@ tools present in every Entware setup.
 > packages are added to Entware and the existing ones become more complex.
 
 ```sh
-/opt/bin/busybox sed -Ene \
-  's|^src/gz[[:space:]]entware[[:space:]]([[:graph:]]+)|\1/include/include.tar.gz|p' \
-  /opt/etc/opkg.conf | /opt/bin/busybox wget -qO- -i - | /opt/bin/busybox tar \
-  xvzC /opt/include
+/opt/bin/busybox wget -qO- "$(/opt/bin/busybox sed -Ene \
+  's|^src/gz[[:space:]]entware[[:space:]]https([[:graph:]]+)|http\1/include/include.tar.gz|p' \
+  /opt/etc/opkg.conf)" | /opt/bin/busybox tar x -vzC /opt/include
 ```
 
 ## Environment variables
