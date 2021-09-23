@@ -194,7 +194,7 @@ tools present in every Entware setup.
 
 ```sh
 /opt/bin/busybox wget -qO- "$(/opt/bin/busybox sed -Ene \
-  's|^src/gz[[:space:]]entware[[:space:]]https([[:graph:]]+)|http\1/include/include.tar.gz|p' \
+  's|^src/gz[[:space:]]entware[[:space:]]https?([[:graph:]]+)|http\1/include/include.tar.gz|p' \
   /opt/etc/opkg.conf)" | /opt/bin/busybox tar x -vzC /opt/include
 ```
 
