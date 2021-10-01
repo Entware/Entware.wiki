@@ -33,6 +33,11 @@ Do you wish to start torrent client? [y]: ENTER
 Starting lighttpd... done.
 Starting rtorrent... done.
 ``` 
+Open ports (optional):
+```
+iptables -I INPUT -p tcp --destination-port 51411 -j ACCEPT
+iptables -I INPUT -p udp --destination-port 51412 -j ACCEPT
+```
 
 ## Using rTorrent
 
