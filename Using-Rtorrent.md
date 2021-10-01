@@ -14,7 +14,7 @@
 
 We prepared a packages, which simplifies installation and configuration rtorrent and it's WebUI:
 ```
-opkg install rtorrent-easy-install
+opkg install lighttpd-mod-authn_file rtorrent-easy-install
 ```
 Script will ask you some basic questions about desired configuration:
 ```
