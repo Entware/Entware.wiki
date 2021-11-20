@@ -31,19 +31,19 @@ ln -s /volume1/@Entware/opt/ /opt
 
 * for armv8 (aarch64) - Realtek RTD129x
 ```
-wget -O - http://bin.entware.net/aarch64-k3.10/installer/generic.sh | /bin/sh
+wget -O - https://bin.entware.net/aarch64-k3.10/installer/generic.sh | /bin/sh
 ```
 * for armv5 
 ```
-wget -O - http://bin.entware.net/armv5sf-k3.2/installer/generic.sh | /bin/sh
+wget -O - https://bin.entware.net/armv5sf-k3.2/installer/generic.sh | /bin/sh
 ```
 * for armv7
 ```
-wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | /bin/sh
+wget -O - https://bin.entware.net/armv7sf-k3.2/installer/generic.sh | /bin/sh
 ```
 * for x64
 ```
-wget -O - http://bin.entware.net/x64-k3.2/installer/generic.sh | /bin/sh
+wget -O - https://bin.entware.net/x64-k3.2/installer/generic.sh | /bin/sh
 ```
 
 **4**. Create Autostart Task
