@@ -5,7 +5,8 @@
 - [New package requests](#new-package-requests)
 - [Installation](#installation)
 - [Usage](#usage)
-  - [Note about package upgrades](#note-about-package-upgrades)
+  - [Example](#example)
+  - [⚠️ Package upgrade notes](#-package-upgrade-notes)
 - [Internals](#internals)
 - [Contacts](#contacts)
 
@@ -53,11 +54,20 @@ See the <u>**Platform-specific installation guides**</u> section in the sidebar 
 - [x] The output of running `uname -m` on your device's default shell is one of: `armv5`, `armv7l`, `aarch64`, `mips`, `mipsel`, `x86` or `x86_64`.
 - [x] The output of `stat -c '%a' /opt` is greater than or equal to 600 (either as a part of the rootfs or an external drive).
 - [x] A mechanism exists for the device to automatically execute `/opt/etc/init.d/rc.unslung start` each time it boots and `/opt/etc/init.d/rc.unslung stop` before any shutdowns.
-- [x] (recommended, but not required) The ability to source `/opt/etc/profile` when connecting to interactive ssh/telnet sessions.
+- [x] The ability to source `/opt/etc/profile` when connecting to interactive ssh/telnet sessions. (recommended, but not required)
 
 ## Usage
 
-Entware uses OPKG package manager, detailed help can be found [here](https://wiki.openwrt.org/doc/techref/opkg). Lets find transmission packages and install it's Web UI with dependencies, just for example:
+Entware uses the **`opkg`** package manager (a fork of Optware's `ipkg`), developed and utilized by the [OpenWrt](https://openwrt.org/about) open-source router firmware, and who also offer some [in-depth documentation](https://openwrt.org/docs/guide-user/additional-software/opkg) for it.
+
+### Example
+
+Here's a step-by-step walkthrough of finding and installing the packages for the [Transmission](https://transmissionbt.com/) BitTorrent client's web interface (along with its dependencies) from the Entware repositories, to give you an idea of how to use it. The steps below are indicative of the following thought process on the part of the user:
+
+1. Start by fetching the current package list from the repository to make sure that the information we're about to base our decisions on is accurate and complete.
+1. Display a list of all packages in the repository that begin with the word `transmission`.
+1. Present the details of the `transmission-web` package, notably its size, status and list of dependencies so we can be relatively sure of the result of choosing to install it.
+1. Install the package and any of its dependencies which aren't already installed (in this case, the `transmission-daemon` package).
 
 ```console
 # opkg update
@@ -65,25 +75,44 @@ Entware uses OPKG package manager, detailed help can be found [here](https://wik
   Updated list of available packages in /opt/var/opkg-lists/entware.
 
 # opkg list transmission*
-  transmission-cli - 2.84-4 - CLI utilities for transmission.
-  transmission-daemon - 2.84-4 - Transmission is a simple BitTorrent client.
+  transmission-cfp-cli - 2.77plus-20210309-1 - CLI utilities for transmission.
+  transmission-cfp-daemon - 2.77plus-20210309-1 - Transmission is a simple BitTorrent client.
    It features a very simple, intuitive interface
    on top on an efficient, cross-platform back-end.
    This package contains the daemon itself.
-  transmission-remote - 2.84-4 - CLI remote interface for transmission.
-  transmission-web - 2.84-4 - Webinterface resources for transmission.
+  transmission-cfp-remote - 2.77plus-20210309-1 - CLI remote interface for transmission.
+  transmission-cfp-web - 2.77plus-20210309-1 - Webinterface resources for transmission.
+  transmission-cli - 3.00-17 - CLI utilities for transmission.
+  transmission-daemon - 3.00-17 - Transmission is a simple BitTorrent client.
+   It features a very simple, intuitive interface
+   on top on an efficient, cross-platform back-end.
+   This package contains the daemon itself.
+  transmission-remote - 3.00-17 - CLI remote interface for transmission.
+  transmission-web - 3.00-17 - Webinterface resources for transmission.
+  transmission-web-control - 2021-09-25-4b2e1858-2 - Transmission Web Control is a custom Web UI for Transmission.
+
+# opkg info transmission-web
+  Package: transmission-web
+  Version: 3.00-17
+  Depends: libc, libssp, librt, libpthread, transmission-daemon
+  Status: unknown ok not-installed
+  Section: net
+  Architecture: all
+  Size: 223710
+  Filename: transmission-web_3.00-17_all.ipk
+  Description: Webinterface resources for transmission.
 
 # opkg install transmission-web
-  Installing transmission-web (2.84-4) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-web_2.84-4_mipselsf.ipk.
-  Installing transmission-daemon (2.84-4) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-daemon_2.84-4_mipselsf.ipk.
+  Installing transmission-web (3.00-17) to root...
+  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-web_3.00-17_all.ipk.
+  Installing transmission-daemon (3.00-17) to root...
+  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-daemon_3.00-17_mipselsf.ipk.
   …
 ```
 
-See `Using...` articles from right column to find out some use cases.
+See the <u>**Application-specific tips**</u> pages from the sidebar at right to explore other popular use cases.
 
-### Note about package upgrades
+### ⚠️ Package upgrade notes
 
 In some rare cases you can fall into issue when new package wont start:
 
@@ -104,7 +133,7 @@ opkg install minidlna
 Also, some new packages can provide the same content as installed one:
 
 ```console
-~ # opkg upgrade
+# opkg upgrade
   Installing libiconv-full2 (1.11.1-4) to root...
   Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
   Collected errors:
@@ -117,9 +146,9 @@ Also, some new packages can provide the same content as installed one:
 Remove it manually and run `opkg upgrade` again:
 
 ```console
-~ # opkg --force-depends remove libiconv-full
+# opkg --force-depends remove libiconv-full
   Removing package libiconv-full from root...
-~ # opkg upgrade
+# opkg upgrade
   Installing libiconv-full2 (1.11.1-4) to root...
   Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
   Configuring libiconv-full2.
