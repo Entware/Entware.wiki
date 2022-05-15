@@ -22,7 +22,7 @@
 
 #### General Tips
 
-- [Download packages over HTTPS](./Using-HTTPS-for-opkg)
+- [Download packages over HTTPS](./Using-HTTPS-with-opkg)
 - [Setting a Time Zone](./Using-time-zones)
 
 #### Application-specific tips
