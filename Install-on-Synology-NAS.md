@@ -75,7 +75,7 @@ else
 cat >> /etc/profile <<"EOF"
 
 # Load Entware Profile
-. /opt/etc/profile
+[ -r "/opt/etc/profile" ] && . /opt/etc/profile
 EOF
 fi
 
