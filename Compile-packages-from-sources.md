@@ -4,11 +4,11 @@
 
 ### Install Dependencies
 
-Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org/docs/guide-developer/build-system/start), please [install its dependencies](https://openwrt.org/docs/guide-developer/build-system/install-buildsystem) first. Also, there a some package-specific dependencies:
+Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk), please [install its dependencies](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem) first. Also, there a some package-specific dependencies:
 
 | Package | Dependencies |
 |---------|--------------|
-| juajit  | g++-multilib |
+| luajit  | g++-multilib |
 | 7-zip   | p7zip-full   |
 
 ### Clone the Entware git repository
