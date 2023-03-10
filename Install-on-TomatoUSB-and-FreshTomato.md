@@ -62,6 +62,8 @@ all environments. In addition, at least one of the USB version support must be
 active to match your storage drive, as well as one of the filesystem options to
 match the filesystem you format it with below.
 
+Make sure the "Automount" is also checked if you want the usb partition be be mounted automatically later.
+
 Click the "Save" button at the bottom of the page and then check the USB Status
 section directly above. Your USB stick should be listed there, and if "Yes" is
 shown under the Mounted column, click it to unmount the drive. The subsequent
