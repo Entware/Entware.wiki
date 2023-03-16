@@ -6,7 +6,7 @@
 - [Installation](#installation)
 - [Usage](#usage)
   - [Example](#example)
-  - [⚠️ Package upgrade notes](#-package-upgrade-notes)
+  - [⚠️ Package upgrade notes](#%EF%B8%8F-package-upgrade-notes)
 - [Internals](#internals)
 - [Contacts](#contacts)
 
