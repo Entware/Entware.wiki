@@ -1,4 +1,4 @@
-[![Entware logo](https://i.imgur.com/QYj3D2i.png)](https://github.com/Entware/Entware)
+[![Entware logo](https://github.com/Entware/Entware/assets/15098724/0e178874-7da9-44f9-aa94-bf920af6c21f)](https://github.com/Entware/Entware "Return to Entware repository")
 
 ### [Home](./Home)
 
