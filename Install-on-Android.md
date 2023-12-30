@@ -103,7 +103,7 @@ below for more information about explicit device selection in ADB.)_
 
 <details>
 <summary>
-Explicit device selection in Android Debug Bridge
+Explicit device selection in Android Debug Bridge (click to expand)
 </summary><br />
 
 In the event there is more than one Android device connected to your PC when
@@ -128,8 +128,8 @@ variable in the most common shells found on modern computers:
 |                  Fish                     | set -Ux ANDROID_SERIAL "<serial_number>"                                                |
 |             C Shell (`csh`)               | setenv ANDROID_SERIAL <serial_number>                                                   |
 
-- _Replace `<serial_number` with the serial number in the left column of_
-  `adb devices -l`'s _output_
+> 💡 Note: _Replace_ `<serial_number>` _with the serial number in the left
+column of_ `adb devices -l`_'s output_
 
 The alternative is to identify your target device by passing the relevant
 identifier as an argument to the `adb shell` command in the form of
@@ -184,15 +184,15 @@ mount -o bind /mnt/external_sd/entware.arm /opt
 
 Next, run the installation script that corresponds to your device architecture.
 - For armv7 (32-bit ARM) devices running Linux kernel v3.2 or newer:
-  ```shell
+  ```sh
   wget -O- https://bin.entware.net/armv7sf-k3.2/installer/alternative.sh | sh
   ```
 - For aarch64 (64-bit ARM) devices running Linux kernel v3.10 or newer:
-  ```shell
+  ```sh
   wget -O- https://bin.entware.net/aarch64-k3.10/installer/alternative.sh | sh
   ```
 - For armv7 (32-bit ARM) devices running a Linux kernel older than v3.2:
-  ```shell
+  ```sh
   wget -O- https://bin.entware.net/armv7sf-k2.6/installer/alternative.sh | sh
   ```
 
@@ -254,7 +254,7 @@ does not use this common Linux mechanism. Known possible workarounds are:
    remount the `/system` volume in read/write mode and create a symlink at
    `/system/etc/resolv.conf` that resolves to `/opt/etc/resolv.conf`, where the
    file can be managed much easier. There can be defined your DNS service of
-   choice following the syntax (shown in the example are the Google Public DNS
+   choice following the format (shown in the example are the Google Public DNS
    server IPv4 addresses):
    ```text
    nameserver 8.8.8.8
