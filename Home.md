@@ -10,7 +10,7 @@
 - [Internals](#internals)
 - [Contacts](#contacts)
 
-**[Entware](https://entware.net/)** is a software repository for embedded devices which use the [Linux kernel](https://www.kernel.org/linux.html), such as, most commonly, routers and network attached storage (NAS) devices. It has long been the practice of manufacturers for these devices to "overpower" them relative to the functions they are designed to perform. (It's generally more profitable to provide the extra computational margin than bear the cost of increased support for those who more heavily tax them.) Installing Entware can allow users to take advantage of this extra computing power by adding software to the device which permits it to perform new tasks, or provide different features, besides those they were marketed for, or simply to perform those functions better.
+**[Entware](https://entware.net/)** is a software repository for embedded devices which use the [Linux kernel](https://www.kernel.org/linux.html) such as routers and network-attached storage (NAS) devices. It has long been the practice of manufacturers for these devices to "overpower" them relative to the functions they are designed to perform. (It's generally more profitable to provide the extra computational margin than bear the cost of increased support for those who more heavily tax them.) Installing Entware can allow users to take advantage of this extra computing power by adding software to the device which permits it to perform new tasks, or provide different features, besides those they were marketed for, or simply to perform those functions better.
 
 ***
 
