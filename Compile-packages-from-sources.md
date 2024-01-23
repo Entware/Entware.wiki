@@ -23,7 +23,7 @@ Additional steps if you are working with deprecated [armv7sf-k2.6](https://bin.e
 git fetch
 git switch k2.6
 ```
-Additional steps if you are working with deprecated [armv5sf-k3.2/](https://bin.entware.net/armv5sf-k3.2/) feed:
+Additional steps if you are working with deprecated [armv5sf-k3.2](https://bin.entware.net/armv5sf-k3.2/) feed:
 
 ```bash
 git fetch
