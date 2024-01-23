@@ -17,12 +17,17 @@ Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org
 git clone https://github.com/Entware/Entware.git && cd Entware
 ```
 
-Additional step if you are working with deprecated [armv7sf-k2.6](https://bin.entware.net/armv7sf-k2.6/) or [x86-k2.6](https://bin.entware.net/x86-k2.6/) feed:
-
+Additional steps if you are working with deprecated [armv7sf-k2.6](https://bin.entware.net/armv7sf-k2.6/) or [x86-k2.6](https://bin.entware.net/x86-k2.6/) feed:
 
 ```bash
 git fetch
 git switch k2.6
+```
+Additional steps if you are working with deprecated [armv7sf-k2.6](https://bin.entware.net/armv7sf-k2.6/) or [x86-k2.6](https://bin.entware.net/x86-k2.6/) feed:
+
+```bash
+git fetch
+git switch armv5-3.2
 ```
 
 ### Update the package feeds
