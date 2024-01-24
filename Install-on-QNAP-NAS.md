@@ -2,7 +2,7 @@
 
 Entware can be installed using QPKG system. Please remove Optware, Qnapware if it is currently installed. Entware cannot be used simultaneously with Optware or Qnapware.
 
-Download [this package for standard installation](http://bin.entware.net/other/Entware_1.03a_std.qpkg) or [this package for alternative installation](http://bin.entware.net/other/Entware_1.03a_alt.qpkg) and install qpkg manually in App Center.
+Download [this package for standard installation](https://bin.entware.net/other/Entware_1.03a_std.qpkg) or [this package for alternative installation](https://bin.entware.net/other/Entware_1.03a_alt.qpkg) and install qpkg manually in App Center.
 
 This package will autodetect NAS platform and deploy appropriate Entware binaries. Following platforms are supported:
 
