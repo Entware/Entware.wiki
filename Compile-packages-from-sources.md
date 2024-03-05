@@ -1,6 +1,6 @@
 | **:warning: IMPORTANT: :warning:** |
 | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Make sure that the filesystem containing your working directory for compilation has at least 7 GiB of free disk space. You will need ~60 GiB of free space to compile the whole repository. |
+| Make sure that the filesystem containing your working directory for compilation has at least 7 GiB of free disk space. You will need ~150 GiB of free space to compile the whole repository. |
 
 ### Install Dependencies
 
