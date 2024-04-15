@@ -8,6 +8,7 @@
 
 - [Android](./Install-on-Android)
 - [ASUS (stock firmware)](./Install-on-Asus-stock-firmware)
+- [AsusWRT (stock firmware)](./AsusWRT-install-Entware)
 - [ASUSTOR NAS](./Install-on-ASUSTOR-NAS)
 - [Asuswrt-Merlin](./Install-on-Asuswrt-Merlin-firmware)
 - [DD-WRT](./Install-on-DD-WRT-firmware)
