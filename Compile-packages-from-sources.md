@@ -4,7 +4,7 @@
 
 ### Install Dependencies
 
-Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk), please [install its dependencies](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem) first. Also, there a some package-specific dependencies:
+Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk), please [install its dependencies](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem) first. If you choose to [build the packages from Docker](https://github.com/Entware/docker/blob/main/README.md), the dependencies are automatically provided so you can move to the next step. Also, there a some package-specific dependencies:
 
 | Package | Dependencies |
 |---------|--------------|
