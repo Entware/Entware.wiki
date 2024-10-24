@@ -27,7 +27,7 @@ mkdir /opt/Torrent/Completed
 Make sure Transmission isn't already running, then edit its configuration:
 ```
 /opt/etc/init.d/S88transmission stop
-nano -w /opt/etc/transmission/settings.json
+nano -t /opt/etc/transmission/settings.json
 ```
 You will want to adjust the following paths:
 ```
