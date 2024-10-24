@@ -34,6 +34,8 @@ You will want to adjust the following paths:
 "download-dir": "/opt/Torrent/Completed",
 "watch-dir": "/opt/Torrent/Watch",
 "incomplete-dir": "/opt/Torrent/Incomplete",
+"incomplete-dir-enabled": ture,
+
 ```
 It's also recommended to password-protect the Web UI.  Set the following parameters:
 ```
