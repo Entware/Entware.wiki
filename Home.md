@@ -10,38 +10,42 @@
 - [Internals](#internals)
 - [Contacts](#contacts)
 
-**[Entware](https://entware.net/)** is a software repository for embedded devices which use the [Linux kernel](https://www.kernel.org/linux.html) such as routers and network-attached storage (NAS) devices. It has long been the practice of manufacturers for these devices to "overpower" them relative to the functions they are designed to perform. (It's generally more profitable to provide the extra computational margin than bear the cost of increased support for those who more heavily tax them.) Installing Entware can allow users to take advantage of this extra computing power by adding software to the device which permits it to perform new tasks, or provide different features, besides those they were marketed for, or simply to perform those functions better.
+**[Entware](https://entware.net/)** is a software repository for embedded devices which use the [Linux kernel](https://www.kernel.org/linux.html), such as routers and network-attached storage (NAS) devices. Manufacturers of these devices have a long and well-documented history of intentionally "overpowering" them relative to the functions they are designed to perform. (What information they've made public does support the conclusion that providing extra computational margin to all customers costs less than the increased support for those who operate them under higher-than-average loads.) Installing Entware allows users to take advantage of this extra computing power by adding software to the device which permits it to perform new tasks, provide different features besides those they were marketed for, or simply to perform their standard functions better.
 
 ***
 
-Over 2,500 packages are currently available, ranging from language interpreters like [Python v3](https://www.python.org) and [Perl v5](https://www.perl.org) to the most fundamental Unix-like tools such as [grep](https://www.gnu.org/software/grep/), [awk](https://www.gnu.org/software/gawk/) and [sed](https://www.gnu.org/software/sed/). All packages are compiled for use on eight of the most commonly used architecture toolchains to the extent which they are compatible; expand the collapsed section below to see a table which lists all of the architecture and toolchain combinations with links to a searchable package index for each.
+Over 2,500 packages are currently available, ranging from language interpreters like [Python v3](https://www.python.org) and [Perl v5](https://www.perl.org) to the most fundamental Unix-like tools such as [grep](https://www.gnu.org/software/grep/), [awk](https://www.gnu.org/software/gawk/) and [sed](https://www.gnu.org/software/sed/). All packages are compiled for use on eight of the most commonly used architecture toolchains to the extent which they are compatible; expand the collapsed section below to see a table which lists all of the architecture and toolchain combinations with links to searchable package indexes for each.
 
 <details>
 <summary>
-Table of Entware-supported architectures with package index links
+Table of supported hardware architectures with package index links ⮛ <b><i>(click to expand)</i></b> ⮛
 </summary><br />
 
-| Architecture | Kernel Version | GNU C Library Version |                     Package Index                     |
-|:------------:|:--------------:|:---------------------:|:-----------------------------------------------------:|
-|   armv7sf    |       2.6      |          2.23         | <https://bin.entware.net/armv7sf-k2.6/Packages.html>  |
-|     x86      |       2.6      |          2.23         |   <https://bin.entware.net/x86-k2.6/Packages.html>    |
-|   x86_64     |       3.2      |          2.27         |   <https://bin.entware.net/x64-k3.2/Packages.html>    |
-|   armv5sf    |       3.2      |          2.27         | <https://bin.entware.net/armv5sf-k3.2/Packages.html>  |
-|   armv7sf    |       3.2      |          2.27         | <https://bin.entware.net/armv7sf-k3.2/Packages.html>  |
-|   mipssf     |       3.4      |          2.27         |  <https://bin.entware.net/mipssf-k3.4/Packages.html>  |
-|  mipselsf    |       3.4      |          2.27         | <https://bin.entware.net/mipselsf-k3.4/Packages.html> |
-|   aarch64    |       3.10     |          2.27         | <https://bin.entware.net/aarch64-k3.10/Packages.html> |
+| ❑  |  Architecture  | Kernel<br />Version | GNU C Library<br />("glibc") Version |                        Package Index                        |
+|:--:|:--------------:|:-------------------:|:------------------------------------:|:-----------------------------------------------------------:|
+| ✅ |    aarch64     |        3.10         |                2.27                  |    <https://bin.entware.net/aarch64-k3.10/Packages.html>    |
+| ✅ |    mipssf      |        3.4          |                2.27                  |     <https://bin.entware.net/mipssf-k3.4/Packages.html>     |
+| ✅ |   mipselsf     |        3.4          |                2.27                  |    <https://bin.entware.net/mipselsf-k3.4/Packages.html>    |
+| ✅ |    x86_64      |        3.2          |                2.27                  |      <https://bin.entware.net/x64-k3.2/Packages.html>       |
+| ✅ |    armv7sf     |        3.2          |                2.27                  |    <https://bin.entware.net/armv7sf-k3.2/Packages.html>     |
+| ❌ | <s>armv5sf</s> |     <s>3.2</s>      |             <s>2.27</s>              | <s><https://bin.entware.net/armv5sf-k3.2/Packages.html></s> |
+| ❌ | <s>armv7sf</s> |     <s>2.6</s>      |             <s>2.23</s>              | <s><https://bin.entware.net/armv7sf-k2.6/Packages.html></s> |
+| ❌ |   <s>x86</s>   |     <s>2.6</s>      |             <s>2.23</s>              |   <s><https://bin.entware.net/x86-k2.6/Packages.html></s>   |
 
+<u>Legend</u>:
+- ✅ ‒ Currently supported
+- ❌ ‒ Support withdrawn
 </details>
 
 ## History
 
-Entware began from a desire to produce an alternative to what, even then, was already a very outdated project named [Optware](https://en.wikipedia.org/wiki/Optware). Not even five years later, thanks to steady development on the tooling that built the packages and the natural progression of device hardware, several additional forks were born to run on NASes, PCs and newer ARM routers. In time, the x86, x86_64, MIPS, ARMv5 and ARMv7 forks merged back together into Entware-ng, while the repositories serving devices with kernels newer than 2.6 remained separate as Entware-ng-3x. Once it was feasible to build all the packages using the same tools, the project finally came full circle with the merger of Entware-ng and Entware-ng-3x back into a single, unified Entware. Despite the various name changes, the projects have always been maintained by the same team of developers.
+Entware began from a desire to produce an alternative to what, even then, was already a very outdated project named [Optware](https://en.wikipedia.org/wiki/Optware). The next five years saw improvements to the tooling that built the packages along with the release of a new generation of hardware, and in response several additional Entware forks emerged to add support for NASes, PCs and newer ARM processor-based routers. In time, the x86, x86_64, MIPS, ARMv5 and ARMv7 forks merged back together into a combined project titled [Entware-ng](https://github.com/Entware/Entware-ng), while those serving devices with Linux kernels newer than v2.6 remained separate as [Entware-ng-3x](https://github.com/Entware-for-kernel-3x/Entware-ng-3x). Once it was feasible to build all the packages using the same tools, the project finally came full circle with the merger of Entware-ng and Entware-ng-3x back into the single, unified Entware that continues today. It's worth nothing that despite the various changes to names and structure over the years, all of the various Entware projects have been the work of the same team of dedicated developers.
 
 ## New package requests
 
-Feel free to open a [new package request](https://github.com/Entware/Entware/issues/new?template=package_request.md&title=%5BPackage%20Request%5D) if you think there is an open-source project that isn't included in the repository that would make a worthwhile addition. We do ask that you [search first](https://github.com/Entware/Entware/issues?q=label%3A%22new+package%22) to see if it's been requested before, and if so and a reason was given for it not being possible or within the scope of the project, not to duplicate it. Provided your request can successfully meet the project requirements shown below without requiring extensively customizing the upstream build system, it likely will be added at the next package refresh. Please watch for updates on your request and be ready to answer questions and provide feedback about it as needed.
+Feel free to open a [new package request](https://github.com/Entware/Entware/issues/new?template=package_request.md&title=%5BPackage%20Request%5D) if you think there is an open-source project not available in the repository that would make a worthwhile addition. We do ask that you [search first](https://github.com/Entware/Entware/issues?q=label%3A%22new+package%22) to see if it's been requested before. If so, please note the reason given for declining the request and only open a new one if you have verifiable new information which addresses the original concerns. If the request can successfully meet the project requirements shown below without requiring significant changes to the upstream build system, it will likely be added to the next release of new packages. Please watch for responses to your request and be ready to answer questions and provide additional context, if requested.
 
+<u>Package request requirements</u>:
 - [x] No similar package is current in the repository, and/or this one has some noteworthy new features.
 - [x] The project is actively developed (or at the very least had commits added in the last five years).
 - [x] There are obvious use cases for it by the userbase at-large besides my own.
@@ -71,7 +75,7 @@ Here's a step-by-step walkthrough of finding and installing the packages for the
 
 ```console
 # opkg update
-  Downloading http://bin.entware.net/mipselsf-k3.4/Packages.gz.
+  Downloading https://bin.entware.net/mipselsf-k3.4/Packages.gz.
   Updated list of available packages in /opt/var/opkg-lists/entware.
 
 # opkg list transmission*
@@ -82,31 +86,31 @@ Here's a step-by-step walkthrough of finding and installing the packages for the
    This package contains the daemon itself.
   transmission-cfp-remote - 2.77plus-20210309-1 - CLI remote interface for transmission.
   transmission-cfp-web - 2.77plus-20210309-1 - Webinterface resources for transmission.
-  transmission-cli - 3.00-17 - CLI utilities for transmission.
-  transmission-daemon - 3.00-17 - Transmission is a simple BitTorrent client.
+  transmission-cli - 4.0.6-1 - CLI utilities for transmission.
+  transmission-daemon - 4.0.6-1 - Transmission is a simple BitTorrent client.
    It features a very simple, intuitive interface
    on top on an efficient, cross-platform back-end.
    This package contains the daemon itself.
-  transmission-remote - 3.00-17 - CLI remote interface for transmission.
-  transmission-web - 3.00-17 - Webinterface resources for transmission.
+  transmission-remote - 4.0.6-1 - CLI remote interface for transmission.
+  transmission-web - 4.0.6-1 - Webinterface resources for transmission.
   transmission-web-control - 2021-09-25-4b2e1858-2 - Transmission Web Control is a custom Web UI for Transmission.
 
 # opkg info transmission-web
   Package: transmission-web
-  Version: 3.00-17
+  Version: 4.0.6-1
   Depends: libc, libssp, librt, libpthread, transmission-daemon
   Status: unknown ok not-installed
   Section: net
   Architecture: all
-  Size: 223710
-  Filename: transmission-web_3.00-17_all.ipk
+  Size: 317440
+  Filename: transmission-web_4.0.6-1_all.ipk
   Description: Webinterface resources for transmission.
 
 # opkg install transmission-web
-  Installing transmission-web (3.00-17) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-web_3.00-17_all.ipk.
-  Installing transmission-daemon (3.00-17) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/transmission-daemon_3.00-17_mipselsf.ipk.
+  Installing transmission-web (4.0.6-1) to root...
+  Downloading https://bin.entware.net/mipselsf-k3.4/transmission-web_4.0.6-1_all.ipk.
+  Installing transmission-daemon (4.0.6-1) to root...
+  Downloading https://bin.entware.net/mipselsf-k3.4/transmission-daemon_4.0.6-1_mipsel-3.4.ipk.
   …
 ```
 
@@ -114,43 +118,64 @@ See the <u>**Application-specific tips**</u> pages from the sidebar at right to 
 
 ### ⚠️ Package upgrade notes
 
-In some rare cases you can fall into issue when new package wont start:
+Experience has shown that from time-to-time, users may be faced with a situation involving a package that cannot be executed following installation or upgrade. Neither the user or the Entware developers are likely to be at fault, though, as the issue is most often the result of a long-acknowledged shortcoming in the `opkg` package manager inherits from OpenWrt. Though the "characters" (in this case, packages) in the story vary every time, the plot always remains the same. Here's an example of it affecting a user who's just performed a routine upgrade of their installed Entware packages, with `libffmpeg-full` being among the upgrades, but afterwards finds the init script for the `minidlna` package (`S90minidlna`) now fails with a consistent error message.
 
 ```console
 # opkg update
+  Downloading https://bin.entware.net/mipselsf-k3.4/Packages.gz.
+  Updated list of available packages in /opt/var/opkg-lists/entware.
+
 # opkg upgrade
-# minidlna
-  minidlna: error while loading shared libraries: libpng12.so.0: cannot open shared object file: No such file or directory
+  …
+  Upgrading libffmpeg-full on root from 4.3.2-1 to 5.1.4-2…
+  Downloading https://bin.entware.net/mipselsf-k3.4/libffmpeg-full_5.1.4-2_mipselsf-3.4.ipk
+  Configuring libffmpeg-full.
+  …
+
+# /opt/etc/init.d/S90minidlna start
+  minidlnad: error while loading shared libraries: libavformat.so.58: cannot open shared object file: No such file or directory
 ```
 
-Unfortunately, `opkg` isn't sophisticated enough to react to the fact that the `minidlna` dependencies have changed and that `minidlna` should be re-installed too. Instead, you have to do that manually:
+The reason this happens is that `opkg` lacks the sophistication to react to the fact that the `minidlna` package's dependencies were updated, requiring it to reinstall `minidlna` even though its version number had not increased. The new `libffmpeg-full` package contains the file _`libavformat.so.59`_, but the `minidlna` executable expects to find that library with the old filename of `libavformat.so.58`. To resolve the error, you simply have to do re-install the `minidlna` package manually. If you've modified the configuration file(s) of the package being re-installed pristine copies of those will be added to your system, but since they contain nothing new the example below deletes them as well. With those tasks complete, we'll attempt to start `minidlna` using its init script again.
 
 ```sh
-opkg --autoremove remove minidlna
-opkg install minidlna
+# opkg --force-overwrite --force-reinstall install minidlna
+  Removing package minidlna from root…
+  Not deleting modified conffile /opt/etc/minidlna.conf.
+  Installing minidlna (1.3.3-1) to root…
+  Downloading https://maurerr.github.io/entware-armv7-k26/minidlna_1.3.3-1_armv7-2.6.ipk
+  Configuring minidlna.
+  Collected errors:
+   * resolve_conffiles: Existing conffile /opt/etc/minidlna.conf is different from the conffile in the new package. The new conffile will be placed at /opt/etc/minidlna.conf-opkg.
+
+# rm -vf /opt/etc/minidlna.conf-opkg
+  removed '/opt/etc/minidlna.conf-opkg'
+
+# /opt/etc/init.d/S90minidlna start
+   Starting minidlnad…             done.
 ```
 
-Also, some new packages can provide the same content as installed one:
+Another situation that can lead to confusion is when package names change. `opkg` has no mechanism for understanding that it should uninstall the older package before attempting to install the new one, instead reporting that the two conflict because they both contain files with identical names.
 
 ```console
 # opkg upgrade
-  Installing libiconv-full2 (1.11.1-4) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
+  Installing libiconv-full2 (1.17-1) to root...
+  Downloading https://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.17-1_mipsel-3.4.ipk
   Collected errors:
    * check_data_file_clashes: Package libiconv-full2 wants to install file /opt/lib/libiconv.so.2
           But that file is already provided by package  * libiconv-full
-   * check_data_file_clashes: Package libiconv-full2 wants to install file /opt/lib/libiconv.so.2.4.0
+   * check_data_file_clashes: Package libiconv-full2 wants to install file /opt/lib/libiconv.so.2.6.1
           But that file is already provided by package  * libiconv-full
 ```
 
-Remove it manually and run `opkg upgrade` again:
+The solution here is similar to the one above: remove the old package manually and then run `opkg upgrade` again:
 
 ```console
 # opkg --force-depends remove libiconv-full
-  Removing package libiconv-full from root...
+  Removing package libiconv-full from root…
 # opkg upgrade
-  Installing libiconv-full2 (1.11.1-4) to root...
-  Downloading http://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.11.1-4_mipsel-3.4.ipk
+  Installing libiconv-full2 (1.17-1) to root…
+  Downloading https://bin.entware.net/mipselsf-k3.4/libiconv-full2_1.17-1_mipsel-3.4.ipk
   Configuring libiconv-full2.
 ```
 
@@ -160,17 +185,16 @@ Entware uses OpenWrt buildroot to compile packages. Some of packages came from O
 
 See how to [[Compile packages from sources|Compile packages from sources]] if you wish to edit or add packages.
 
-Every binary from the repo uses no library from outside the `/opt` folder. No kernel modules are provided as long as they may be (and will be!) incompatible with current firmware. 
+Every binary from the repo uses no libraries from outside the `/opt` folder. No kernel modules are provided as long as they may be (and will be!) incompatible with current firmware.
 
 ## Contacts
 
-There is no any central forum for Entware users, different devices are discussed in separate threads:
+There is no any central forum for Entware users, different devices are discussed in different venues:
 
-* asuswrt-merlin and asuswrt - http://www.snbforums.com/forums/asus-wireless.37
-* TomatoUSB - http://www.linksysinfo.org/index.php?forums/tomato-firmware.33
-* wl500g - http://wl500g.info/forum.php
-* QNAP - http://forum.qnap.com/viewforum.php?f=351 (registration needed)
-* Synology - http://forum.synology.com/enu/viewtopic.php?f=40&t=95346
-* WD MyCloud - [forum](https://community.wd.com/t/package-entware-the-ultimate-repo-with-about-2000-packages/213711) and [repo](https://github.com/WDCommunity/wdpksrc/tree/master/wdpk/entware)
-* Russian discussion - http://forums.zyxmon.org/viewforum.php?f=5
-* Telegram channel - https://t.me/entware
+- Asuswrt-Merlin and ASUSWRT - <https://www.snbforums.com/forums/asus-wi-fi.37/>
+- TomatoUSB - <https://www.linksysinfo.org/index.php?forums/tomato-firmware.33/>
+- wl500g - <https://wl500g.info/forum.php>
+- QNAP - <https://forum.qnap.com/viewforum.php?f=351> (registration required)
+- Synology - <https://community.synology.com/enu/tags/10>
+- WD MyCloud - [Forum](https://community.wd.com/t/package-entware-the-ultimate-repo-with-about-2000-packages/213711) and [Repository](https://github.com/WDCommunity/wdpksrc/tree/master/wdpk/entware)
+- Zyxel Keenetic - <https://keenetic.zyxmon.org/wiki/doku.php>
