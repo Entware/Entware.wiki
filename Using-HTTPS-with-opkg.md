@@ -45,11 +45,8 @@ Updated list of available packages in /opt/var/opkg-lists/entware
 
 If `wget` still gives error, check if `wget-nossl` package is installed and remove it
 ```
-# opkg list | grep wget-nossl
-wget-nossl - 1.24.5-1 - Wget is a network utility to retrieve files from the Web using http and ftp, the two most widely used Internet
-protocols. It works non-interactively, so it will work in the background, after having logged off. The program supports recursive retrieval
-of web-authoring pages as well as ftp sites -- you can use wget to make mirrors of archives and home pages or to travel the Web like a WWW
-robot. This package is built without SSL support.
+# opkg list-installed | grep wget-nossl
+wget-nossl - 1.24.5-1
 # opkg remove wget-nossl
 Removing package wget-nossl from root...
 ```
