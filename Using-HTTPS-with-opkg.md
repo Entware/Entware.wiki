@@ -43,7 +43,19 @@ Downloading https://bin.entware.net/mipselsf-k3.4/Packages.gz
 Updated list of available packages in /opt/var/opkg-lists/entware
 ```
 
+If `wget` still gives error, check if `wget-nossl` package is installed and remove it
+```
+# opkg list | grep wget-nossl
+wget-nossl - 1.24.5-1 - Wget is a network utility to retrieve files from the Web using http and ftp, the two most widely used Internet
+protocols. It works non-interactively, so it will work in the background, after having logged off. The program supports recursive retrieval
+of web-authoring pages as well as ftp sites -- you can use wget to make mirrors of archives and home pages or to travel the Web like a WWW
+robot. This package is built without SSL support.
+# opkg remove wget-nossl
+Removing package wget-nossl from root...
+```
+
 ## Links
 
 * HTTPS wiki page - https://en.wikipedia.org/wiki/HTTPS
 * Basic opkg usage - https://github.com/Entware/Entware/wiki#using-repo
+* wget doesn't have https support - https://www.snbforums.com/threads/solved-entware-packages-not-updating-wget-doesnt-have-https-support.83180/
