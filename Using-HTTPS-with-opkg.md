@@ -45,7 +45,7 @@ Updated list of available packages in /opt/var/opkg-lists/entware
 
 If `wget` still gives error, check if `wget-nossl` package is installed and remove it
 ```
-# opkg list-installed | grep wget-nossl
+# opkg list-installed wget-nossl
 wget-nossl - 1.24.5-1
 # opkg remove wget-nossl
 Removing package wget-nossl from root...
