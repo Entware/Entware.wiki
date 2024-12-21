@@ -18,7 +18,7 @@
 - [QNAP NAS](./Install-on-QNAP-NAS)
 - [Remarkable](./Install-on-Remarkable)
 - [Synology NAS](./Install-on-Synology-NAS)
-- [TerraMaster NAS (x86_64)](./Install-on-TerraMaster-x86-64-NAS-devices)
+- [TerraMaster NAS](./Install-on-TerraMaster-NAS-devices)
 - [Zyxel NAS542](./Install-on-Zyxel-NAS542)
 
 #### General Tips
