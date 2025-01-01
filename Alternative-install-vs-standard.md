@@ -12,14 +12,14 @@ The ability to add users and groups that survive a power loss or reboot is usefu
 
 | Architecture | Receiving updates | Kernel Version | GNU C Library Version |                         Standard Install Script                         |                            Alternative Install Script                             |
 |:------------:|:-----------------:|:--------------:|:---------------------:|:-----------------------------------------------------------------------:|:---------------------------------------------------------------------------------:|
-|   armv7sf    |❌ (EoS)|       2.6      |          2.23         | [generic.sh](https://bin.entware.net/armv7sf-k2.6/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv7sf-k2.6/installer/alternative.sh)  |
-|     x86      |❌ (EoS)|       2.6      |          2.23         |   [generic.sh](https://bin.entware.net/x86-k2.6/installer/generic.sh)    |   [alternative.sh](https://bin.entware.net/x86-k2.6/installer/alternative.sh)    |
-|    x86_64    |   ✅   |       3.2      |          2.27         |   [generic.sh](https://bin.entware.net/x64-k3.2/installer/generic.sh)    |   [alternative.sh](https://bin.entware.net/x64-k3.2/installer/alternative.sh)    |
-|   arm**v5**sf|❌ (EoS)|       3.2      |          2.27         | [generic.sh](https://bin.entware.net/armv5sf-k3.2/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv5sf-k3.2/installer/alternative.sh)  |
-|   arm**v7**sf|   ✅   |       3.2      |          2.27         | [generic.sh](https://bin.entware.net/armv7sf-k3.2/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv7sf-k3.2/installer/alternative.sh)  |
-|    mipssf    |   ✅   |       3.4      |          2.27         | [generic.sh](https://bin.entware.net/mipssf-k3.4/installer/generic.sh)   | [alternative.sh](https://bin.entware.net/mipssf-k3.4/installer/alternative.sh)   |
-|   mipselsf   |   ✅   |       3.4      |          2.27         | [generic.sh](https://bin.entware.net/mipselsf-k3.4/installer/generic.sh) | [alternative.sh](https://bin.entware.net/mipselsf-k3.4/installer/alternative.sh) |
-|   aarch64    |   ✅   |       3.10     |          2.27         | [generic.sh](https://bin.entware.net/aarch64-k3.10/installer/generic.sh) | [alternative.sh](https://bin.entware.net/aarch64-k3.10/installer/alternative.sh) |
+|[armv7sf](https://bin.entware.net/armv7sf-k2.6/Packages.html)|❌ (EoS)|       2.6      |          2.23         | [generic.sh](https://bin.entware.net/armv7sf-k2.6/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv7sf-k2.6/installer/alternative.sh)  |
+|[x86](https://bin.entware.net/x86-k2.6/Packages.html)|❌ (EoS)|       2.6      |          2.23         |   [generic.sh](https://bin.entware.net/x86-k2.6/installer/generic.sh)    |   [alternative.sh](https://bin.entware.net/x86-k2.6/installer/alternative.sh)    |
+|[x86_64](https://bin.entware.net/x64-k3.2/Packages.html)|   ✅   |       3.2      |          2.27         |   [generic.sh](https://bin.entware.net/x64-k3.2/installer/generic.sh)    |   [alternative.sh](https://bin.entware.net/x64-k3.2/installer/alternative.sh)    |
+|[arm**v5**sf](https://bin.entware.net/armv5sf-k3.2/Packages.html)|❌ (EoS)|       3.2      |          2.27         | [generic.sh](https://bin.entware.net/armv5sf-k3.2/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv5sf-k3.2/installer/alternative.sh)  |
+|[arm**v7**sf](https://bin.entware.net/armv7sf-k3.2/Packages.html)|   ✅   |       3.2      |          2.27         | [generic.sh](https://bin.entware.net/armv7sf-k3.2/installer/generic.sh)  | [alternative.sh](https://bin.entware.net/armv7sf-k3.2/installer/alternative.sh)  |
+|[mipssf](https://bin.entware.net/mipssf-k3.4/Packages.html)|   ✅   |       3.4      |          2.27         | [generic.sh](https://bin.entware.net/mipssf-k3.4/installer/generic.sh)   | [alternative.sh](https://bin.entware.net/mipssf-k3.4/installer/alternative.sh)   |
+|[mipselsf](https://bin.entware.net/mipselsf-k3.4/Packages.html)|   ✅   |       3.4      |          2.27         | [generic.sh](https://bin.entware.net/mipselsf-k3.4/installer/generic.sh) | [alternative.sh](https://bin.entware.net/mipselsf-k3.4/installer/alternative.sh) |
+|[aarch64](https://bin.entware.net/aarch64-k3.10/Packages.html)|   ✅   |       3.10     |          2.27         | [generic.sh](https://bin.entware.net/aarch64-k3.10/installer/generic.sh) | [alternative.sh](https://bin.entware.net/aarch64-k3.10/installer/alternative.sh) |
 
 ## Notes
 
