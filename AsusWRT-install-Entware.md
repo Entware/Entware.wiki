@@ -97,13 +97,13 @@ aarch64 4.1:<br>
      `wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | sh`<br>
 <br>
     RT-AC66U B1, RT-AC68U, RT-AC56U, RT-AC87U, RT-AC3200, RT-AC88U, RT-AC3100, RT-AC5300:<br>
-     wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh<br>
+     `wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh<br>`
 <br>
     RT-AC58U:<br>
-     wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | sh<br>
+     `wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | sh<br>`
 <br>
     RT-N66U, RT-AC66U, RT-N16:<br>
-     wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | sh<br>
+     `wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | sh<br>`
 <br>
 
 30. `opkg update`
