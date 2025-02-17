@@ -18,7 +18,7 @@ Over 2,500 packages are currently available, ranging from language interpreters 
 
 <details>
 <summary>
-Table of supported hardware architectures with package index links ⮛ <b><i>(click to expand)</i></b> ⮛
+**Table of supported hardware architectures** with package index links ⮛ <b><i>(click to expand)</i></b> ⮛
 </summary><br />
 
 | ❑  |  Architecture  | Kernel<br />Version | GNU C Library<br />("glibc") Version |                        Package Index                        |
