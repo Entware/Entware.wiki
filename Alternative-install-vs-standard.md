@@ -21,6 +21,15 @@ The ability to add users and groups that survive a power loss or reboot is usefu
 |[mipselsf](https://bin.entware.net/mipselsf-k3.4/Packages.html)|   ✅   |       3.4      |          2.27         | [generic.sh](https://bin.entware.net/mipselsf-k3.4/installer/generic.sh) | [alternative.sh](https://bin.entware.net/mipselsf-k3.4/installer/alternative.sh) |
 |[aarch64](https://bin.entware.net/aarch64-k3.10/Packages.html)|   ✅   |       3.10     |          2.27         | [generic.sh](https://bin.entware.net/aarch64-k3.10/installer/generic.sh) | [alternative.sh](https://bin.entware.net/aarch64-k3.10/installer/alternative.sh) |
 
+<details><summary>📋 Older mips/mipsel kernel 2.6 repositories ⮛ <b><i>(click to expand)</i></b> ⮛</summary>
+<br />
+
+In addition, there's:
+* Year 2017 [entware-ng repository](http://pkg.entware.net/binaries/) archive available at `pkg.entware.net`, useful for old mipsel routers (kernel 2.6.22, uClibc-ng 1.0.17)
+* Year 2015 [entware mipsel and mips](http://old.entware.net/binaries/) repository archive at `old.entware.net`, for older mipsel routers (uClibc 0.9.32 from 2011).
+
+</details>
+
 ## Notes
 
 - To gain the majority of advantages offered by alternative installation, it is recommended to install an Entware package which provide a standalone SSH server, e.g. `dropbear` or `openssh-server`, and configure it to run at boot on a non-standard port. Doing this combined with an alternative installation fixes console screen blinking on ARM-based QNAP NASes, for example.
