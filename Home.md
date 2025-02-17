@@ -35,6 +35,10 @@ Over 2,500 packages are currently available, ranging from language interpreters 
 <u>Legend</u>:
 - ✅ ‒ Currently supported
 - ❌ ‒ Support withdrawn
+
+In addition, there's:
+* Year 2017 [entware-ng repository](http://pkg.entware.net/binaries/) archive available at `pkg.entware.net`, useful for old mipsel routers (kernel 2.6.22, uClibc-ng 1.0.17)
+* Year 2015 [entware mipsel and mips](http://old.entware.net/binaries/) repository archive at `old.entware.net`, for older mipsel routers (uClibc 0.9.32 from 2011).
 </details>
 
 ## History
