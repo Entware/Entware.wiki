@@ -1,114 +1,87 @@
-# AsusWRT install Entware
+1. Format a USB storage drive using the Linux ext3 or ext4 filesystem. (On
+   Windows, use a utility like [Rufus](https://rufus.ie/en/) or [EASEUS
+   Partition Master Free](https://www.easeus.com/partition-manager/epm-free.html).
+   Assign the label `ENTWARE` to your new partition once formatting is complete.
+1. Insert the USB storage drive into the ASUS router.
+1. Install **[Download Master](https://www.asus.com/us/support/faq/114001/)**
+   via the **[web interface](http://www.asusrouter.com/)** (USB Application
+   menu) of your ASUS router.
+1. Enable **SSH access** via the [web interface](http://www.asusrouter.com/) of
+   your ASUS router (Administration menu → System tab). While there, also enable
+   the "Allow password login" option, and use the same username/password as for
+   the web portal.
+1. Use a suitable SSH client (e.g.
+   [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html) to
+   login to your ASUS router's root shell.
+1. Run the following sequence of commands:
 
-1.  format a usb drive as ext3 or ext4<br>
-use e.g. [rufus](https://rufus.ie/en/) or [easeus partition manager](https://www.easeus.com/partition-manager/epm-free.html)<br>
+   ```sh
+   ipkg update && ipkg install nano
+   chmod 0775 /tmp
+   mkdir -pv /tmp/opt
+   ```
 
-2.  insert the usb drive **into the Asus router**
+1. Use the `blkid` command to determine the `/dev` address of your USB drive.
 
-3.  install the **Download Manager** via the **web-interface** (USB Application) of your Asus router
+   ```console
+   # blkid
+     /dev/sda1: LABEL="ENTWARE" UUID="01234567-89ab-cdef-0123-456789abcdef"
+     …
+   ```
 
-4.  under administration>system, enable **SSH access** via the web-interface of your Asus router. Remember to tick "allow password login", and use the same username and password for web portal to login SSH.
+1. Mount your ext3/4 partition at `/tmp/opt`. The command to do so will follow
+   the pattern: `mount -t <filesystem> <dev_address> /tmp/opt`, where
+    _&lt;filesystem&gt;_ is either `ext3` or `ext4` to match the partition created in
+   step 1 and _<dev_address>_ is the first element from the `blkid` output line
+   that included `LABEL="ENTWARE"` (`/dev/sda1` in the sample output above).
+1. Run the following sequence of commands:
 
-5.  login to SSH using a suitable client e.g. [Putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
+   ```sh
+   touch /root/.wget-hsts && chmod 0644 /root/.wget-hsts
+   chmod 0775 /jffs && mkdir -pv /jffs/scripts
+   chmod 0775 /jffs/scripts
+   jsmO="/jffs/scripts/mountOpt"
+   echo -e '#!/bin/sh\n# Recreate /tmp/opt on boot\nmkdir /tmp/opt\n' >"${jsmO}"
+   echo -e 'OPT_PART="$(blkid -t LABEL="ENTWARE" | cut -d: -f1)"' >>"${jsmO}"
+   echo -e 'mount "${OPT_PART}" /tmp/opt' >>"${jsmO}"
+   chmod 0775 "${jsmO}"
+   nvram set script_usbmount="${jsmO}" && nvram commit
+   ```
 
-6.  `ipkg update`
+1. Paste the script below:
 
-7.  `ipkg install nano`
+   ```sh
+   cat << EOF >/tmp/script_usbmount.tmp
+   if [ \ = "/tmp/mnt/MYPART" ]; then
+     ln -sf \ /tmp/opt
+     /opt/etc/init.d/rc.unslung start
+   fi
+   EOF
+   nvram set script_usbmount="cat /tmp/script_usbmount.tmp"
 
-8.  `cd /tmp`
+   cat << EOF >/tmp/script_usbumount.tmp
+   if [ \ = "/tmp/mnt/MYPART" ]; then
+     /opt/etc/init.d/rc.unslung stop
+   fi
+   EOF
+   nvram set script_usbumount="cat /tmp/script_usbumount.tmp" && nvram commit
+   reboot
+   ```
 
-9.  `mkdir opt`
+1. Wait until the reboot is finished (the SSH will disconnect).
+1. Reconnect to the router using SSH.
+1. Select a suitable installation command below for your system:
+   - aarch64 4.1:
 
-10. `blkid`
+     `wget -O - http://bin.entware.net/aarch64-k3.10/installer/generic.sh | sh`
+   - armv7 3.2 (RT-AC58U):
 
-11. `mount /dev/sda /tmp/opt`<br>
-    run "df" to check if "sda" is your USB drive, if not, change it<br>
-
-12. `cd /root`
-
-13. `touch ~/.wget-hsts`
-
-14. `chmod 644 .wget-hsts`
-
-15. `cd /jffs` (if you "cannot cd" into it, you may need to run `chmod o+x /jffs` first to give permission)
-
-16. `mkdir scripts`
-
-17. `chmod 0775 ./scripts`
-
-18. `vi ./mountOp`
-
-**19. paste this script:**
-```
-#!/bin/sh
-# recreate the opt dir after every reboot
-mkdir /tmp/opt
-# where /dev/sdX# is your usb opt partition
-mount /dev/sdX# /tmp/opt
-```
-
-20. press "esc"
-
-21. type ":x"
-
-22. press "enter"
-
-23. `chmod 0775 ./mountOp`
-
-24. `nvram set script_usbmount="/jffs/scripts/mountOpt"`
-
-25. `nvram commit`
-
-**26. paste the script below:**
-
-```
-cat << EOF > /tmp/script_usbmount.tmp
-if [ \ = "/tmp/mnt/MYPART" ]
-then
-ln -sf \ /tmp/opt
-/opt/etc/init.d/rc.unslung start
-fi
-EOF
-nvram set script_usbmount="cat /tmp/script_usbmount.tmp"
-
-cat << EOF > /tmp/script_usbumount.tmp
-if [ \ = "/tmp/mnt/MYPART" ]
-then
-/opt/etc/init.d/rc.unslung stop
-fi
-EOF
-nvram set script_usbumount="cat /tmp/script_usbumount.tmp"
-
-nvram commit
-
-reboot
-```
-
-
-27. wait until the reboot is finished (the SSH will disconnect)
-
-28. reconnect to the router using SSH
-
-29. select a suitable installation command below for your system
-
-aarch64 4.1:<br>
-     `wget -O - http://bin.entware.net/aarch64-k3.10/installer/generic.sh | sh`<br>
-      or<br>
-     `wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | sh`<br>
-<br>
-    RT-AC66U B1, RT-AC68U, RT-AC56U, RT-AC87U, RT-AC3200, RT-AC88U, RT-AC3100, RT-AC5300:<br>
-     `wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh`
-<br>
-    RT-AC58U:<br>
      `wget -O - http://bin.entware.net/armv7sf-k3.2/installer/generic.sh | sh`
-<br>
-    RT-N66U, RT-AC66U, RT-N16:<br>
+   - armv7 2.6 (RT-AC66U B1, RT-AC68U, RT-AC56U, RT-AC87U, RT-AC3200, RT-AC88U, RT-AC3100, RT-AC5300):
+
+     `wget -O - http://bin.entware.net/armv7sf-k2.6/installer/generic.sh | sh`
+   - mipsel (RT-N66U, RT-AC66U, RT-N16):
+
      `wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | sh`
-<br>
-
-30. `opkg update`
-
-31. `opkg install nano`
-
-32. Entware opkg is ready to use
-
+1. `opkg update && opkg install nano`
+1. Entware is ready to use.
