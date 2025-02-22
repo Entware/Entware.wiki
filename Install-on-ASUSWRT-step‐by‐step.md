@@ -1,3 +1,9 @@
+# Step-by-step Entware installation on [ASUSWRT] (ASUS stock firmware)
+
+> 🗒️ A more
+> [explanatory version of these instructions](./Install-on-ASUS-stock-firmware) is
+> also available.
+
 1. Format a USB storage drive using the Linux ext3 or ext4 filesystem. (On
    Windows, use a utility like [Rufus](https://rufus.ie/en/) or [EASEUS
    Partition Master Free](https://www.easeus.com/partition-manager/epm-free.html).
@@ -85,3 +91,5 @@
      `wget -O - http://pkg.entware.net/binaries/mipsel/installer/installer.sh | sh`
 1. `opkg update && opkg install nano`
 1. Entware is ready to use.
+
+[ASUSWRT]: https://www.asus.com/us/content/asuswrt/
