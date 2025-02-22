@@ -56,8 +56,8 @@
 
 #### Other Resources
 
-   [![Entware.net](https://img.shields.io/badge/Official_website-entware.net-darkslateblue.svg?style=for-the-badge&logo=homepage&logoColor=firebrick)](https://entware.net/)
+[![Entware.net](https://img.shields.io/badge/Official_website-entware.net-darkslateblue.svg?style=for-the-badge&logo=homepage&logoColor=firebrick)](https://entware.net/)
 
-     [![Telegram support group](https://img.shields.io/badge/Telegram_@entware-📣_Join_us-blue.svg?style=plastic&labelColor=ivory&logo=telegram)](https://t.me/entware)
+  [![Telegram support group](https://img.shields.io/badge/Telegram_@entware-📣_Join_us-blue.svg?style=plastic&labelColor=ivory&logo=telegram)](https://t.me/entware)
 
-     [![RSS feed](https://img.shields.io/badge/RSS_feed-📦_Package_Updates-darkgreen.svg?logo=rss)](https://entware.net/feed.xml)
+  [![RSS feed](https://img.shields.io/badge/RSS_feed-📦_Package_Updates-darkgreen.svg?logo=rss)](https://entware.net/feed.xml)
