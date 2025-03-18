@@ -1,102 +1,160 @@
-| **:warning: IMPORTANT: :warning:** |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Make sure that the filesystem containing your working directory for compilation has at least 7 GiB of free disk space. You will need ~150 GiB of free space to compile the whole repository. |
+# Compiling Entware packages from source code
 
-### Install Dependencies
+> [!IMPORTANT]
+> Make sure that the filesystem containing your working directory for
+> compilation has at least 7 GiB of free disk space. You will need ~150 GiB of
+> free space to compile the whole repository.
 
-Entware builds packages using the [OpenWrt SDK Build system](https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk), please [install its dependencies](https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem) first. If you choose to [build the packages from Docker](https://github.com/Entware/docker/blob/main/README.md), the dependencies are automatically provided so you can move to the next step. Also, there a some package-specific dependencies:
+## Install Dependencies
+
+Entware builds packages using the [OpenWrt SDK Build system][OSDK-buildsystem],
+please [install its dependencies][OSDK-install] first. If you choose to
+[build the packages from Docker][Docker-build], the dependencies are
+automatically provided so you can move to the next step. Also, there are some
+package-specific dependencies:
 
 | Package | Dependencies |
-|---------|--------------|
+|:-------:|:-------------|
 | luajit  | g++-multilib |
 | 7-zip   | p7zip-full   |
 
-### Clone the Entware git repository
+## Clone the Entware Git repository
 
-```bash
+```sh
 git clone https://github.com/Entware/Entware.git && cd Entware
 ```
 
-Additional steps if you are working with deprecated [armv7sf-k2.6](https://bin.entware.net/armv7sf-k2.6/) or [x86-k2.6](https://bin.entware.net/x86-k2.6/) feed:
+### Building for deprecated architectures
 
-```bash
-git fetch
-git switch k2.6
+There are some additional steps required if you are building packages for any of
+the deprecated architectures.
+
+For [armv7sf-k2.6] or [x86-k2.6]:
+
+
+```sh
+git fetch && git switch k2.6
 ```
-Additional steps if you are working with deprecated [armv5sf-k3.2](https://bin.entware.net/armv5sf-k3.2/) feed:
 
-```bash
-git fetch
-git switch armv5-3.2
+For [armv5sf-k3.2]:
+
+```sh
+git fetch && git switch armv5-3.2
 ```
 
 ### Update the package feeds
 
-```bash
+```sh
 make package/symlinks
 ```
 
 ### Activate a supported platform configuration
 
-The OpenWRT SDK manages its configuration in a file named `.config`, located in its root directory. Premade configurations for most of the major target architectures are stored in the `configs` directory also located in the SDK's root directory. To make use of them, you need only to copy the configuration file you require to the root directory and rename it as `.config`. The example below demonstrates how this would be accomplished for the MIPSEL platform:
+The OpenWRT SDK manages its configuration in a file named `.config`, located in
+its root directory. Pre-made configurations for most of the major target
+architectures are stored in the `configs` directory that is also located in the
+SDK's root directory. To make use of them, you need only to copy the desired
+configuration file into the root directory and rename it to `.config`. The
+example below demonstrates doing this for the MIPSEL platform:
 
-```bash
-cp -v configs/mipsel-3.4.config .config
+```sh
+cp -iv configs/mipsel-3.4.config .config
 ```
 
-### Rebuild the repository
+## Rebuild the repository
 
-```bash
+```sh
 make -j$(nproc)
 ```
 
-Please refer to the OpenWrt Build system [documentation](https://openwrt.org/docs/guide-developer/build-system/use-buildsystem) for more details and ask any questions you may have about its use in their [forum](https://forum.openwrt.org/c/devel/8).
+Please refer to the [OpenWrt Build system documentation][OBuild-docs] for more
+details, and ask any questions you may have about its use on their
+[forum][OpenWrt-devforum].
 
-### Tips
+## Tips
 
-You can build one package (squid, for example) with all its dependencies with the command:
+> [!TIP]
+> You can build one package (`squid`, for example) with all its dependencies
+> using only a single command. Example:
+> 
+> ```sh
+> make package/squid/compile
+> ```
 
-```bash
-make package/squid/compile
-```
+> [!TIP]
+> If something goes wrong during compilation, turn on verbose mode by appending
+> `V=s` to your make invocation for more detailed progress and error messages.
+> 
+> ```sh
+> make package/tmux/compile V=s
+> ```
 
-If something goes wrong, turn on verbose mode to view more detailed progress and error messages by appending `V=s` to the make command you're using:
-
-```bash
-make package/tmux/compile V=s
-```
-
-You can speed up compilation on multiprocessor systems by running several build threads simultaneously by adding `-j$(nproc)` after the `make` command:
-
-```bash
-make -j$(nproc) package/compile
-```
+> [!TIP]
+> You can speed up compilation on multi-processor systems by running several
+> build threads simultaneously. Just add `-j$(nproc)` to the `make` invocation,
+> like this:
+>
+> ```sh
+> make -j$(nproc) package/compile
+> ```
 
 ### Select only the targets you need to reduce build times
 
-```bash
+```sh
 make -j$(nproc) tools/install
 make -j$(nproc) toolchain/install
 make -j$(nproc) target/compile
 make -j$(nproc) package/compile
 ```
 
-This can also be used in case you don't need to build all of the packages. Replace the last command with the command to build the package you need. You may have to modify it a little. For instance, if you're getting a error during the compilation of a package:
+This can also be used in case you don't need to build all of the packages.
+Replace the final command in the sequence above
+(`make -j$(nproc) package/compile`) with the command required to build the
+package you need, though it may require a little modification. For instance, if
+you're getting an error during the compilation of a package…
 
-```bash
-...
-make[3] -C feeds/rtndev/telegram-cli host-compile
-make[3] -C feeds/rtndev/totd compile
-make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
+```console
+…
+root@host~$ make -C feeds/rtndev/telegram-cli host-compile
+  …
+  make[3] -C feeds/rtndev/telegram-cli host-compile
+  make[3] -C feeds/rtndev/totd compile
+  make -r world: build failed. Please re-run make with -j1 V=s or V=sc for a higher verbosity level to see what's going on
 ```
-You can follow the advice and run 'make -j1 V=s' to see what happened. But you'll have to wait a lot until the build system gets through all the already built packages. It's much more convenient to proceed directly to the package that failed:
 
-```bash
+…follow the advice given and run 'make -j1 V=s' to better see what happened. Be
+aware, though, that you'll have a longer wait until the build system gets
+through all of the already-built packages. It's much more convenient to proceed
+directly to the package that failed, like this:
+
+```sh
 make -j1 package/feeds/rtndev/totd/compile V=s
 ```
 
-Sometimes you have to omit the package section, e.g. 'make[3] -C feeds/packages/utils/ttyd compile' -> 'make package/feeds/packages/ttyd/compile'. You can run 'make printdb >log.txt' and then search the exact target name of the package you're interested in.
+Sometimes you have to omit the package section, for instance with the error
+message `make[3] -C feeds/packages/utils/ttyd compile` you would target it for
+compilation by invoking `make` this way:
 
-### Error in tools or toolchain
+```sh
+make -j1 package/feeds/packages/ttyd/compile V=s
+```
 
-In case there is an error in the tools/install or toolchain/install phase, and you change your configuration, remember to run a `make dirclean` instead of `make clean`. To clean only one specific part you can run `make toolchain/uClibc/headers/clean` instead.
+You can also run `make printdb >log.txt` and then search the `log.txt` file for
+the exact target name of the package you're interested in.
+
+### Errors in the `tools` or `toolchain` phases
+
+In the event of an error during the `tools/install` or `toolchain/install`
+sections of the compilation that results in changes to your configuration in the
+`.config` file, remember that you'll need to use `make dirclean` rather than the
+usual `make clean` command. If you only want to clean one specific part of the
+tree, you can run `make toolchain/uClibc/headers/clean` instead.
+
+[OSDK-buildsystem]: https://openwrt.org/docs/guide-developer/toolchain/using_the_sdk
+[OSDK-install]: https://openwrt.org/docs/guide-developer/toolchain/install-buildsystem
+[Docker-build]: https://github.com/Entware/docker/blob/main/README.md
+[armv7sf-k2.6]: https://bin.entware.net/armv7sf-k2.6/
+[x86-k2.6]: https://bin.entware.net/x86-k2.6/
+[armv5sf-k3.2]: https://bin.entware.net/armv5sf-k3.2/
+[OBuild-docs]: https://openwrt.org/docs/guide-developer/build-system/use-buildsystem
+[OpenWrt-devforum]: https://forum.openwrt.org/c/devel/8
