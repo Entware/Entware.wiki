@@ -1,0 +1,1 @@
+how to Installing on Synology NAS in dsm7.2.2 x86
