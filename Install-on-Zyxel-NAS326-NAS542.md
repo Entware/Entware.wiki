@@ -1,6 +1,6 @@
 ## Introduction
 
-The described procedure is known to work on the Zyxel NAS540 and NAS542 running firmware 5.21
+The described procedure is known to work on the Zyxel NAS326, NAS540 and NAS542 running firmware 5.21
 
 ## Installing Entware
 
