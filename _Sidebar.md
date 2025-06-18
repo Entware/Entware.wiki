@@ -19,7 +19,7 @@
 - [Remarkable tablet](./Install-on-Remarkable)
 - [Synology NAS](./Install-on-Synology-NAS)
 - [TerraMaster NAS](./Install-on-TerraMaster-NAS-devices)
-- [Zyxel NAS542](./Install-on-Zyxel-NAS542)
+- [Zyxel NAS326 / NAS542](./Install-on-Zyxel-NAS326-NAS542)
 
 #### General Tips
 
