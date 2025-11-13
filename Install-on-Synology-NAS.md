@@ -83,7 +83,7 @@ fi
 /opt/bin/opkg update
 ```
 
-**5**. Reboot your NAS.
+**5**. Reboot your NAS / Manually run the task
 
 ---------
 
