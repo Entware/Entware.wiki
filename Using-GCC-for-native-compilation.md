@@ -39,16 +39,17 @@ sections.
 
 ### Minimal
 
-> 💡 **Note:** As always, before attempting to install packages in Entware using
-> opkg, first use the `opkg update` command to ensure that they will be the
-> latest versions available.
+> [!TIP]
+> As always, before attempting to install packages in Entware using opkg, first
+> use the `opkg update` command to ensure that you're getting the latest
+> versions available.
 
 A barebones install of the GCC compiler can be performed using these commands.
 It will install the `gcc` package as well as well as any of its dependencies
 (`binutils`, `libc`, `libpthread`, `librt`, `libssp`, and `libstdcpp`) that
 aren't already present on the system.
 
-```sh
+```shell
 opkg install gcc
 ```
 
@@ -59,7 +60,7 @@ above), users are strongly encouraged to also install the `binutils`, `busybox`,
 `gawk`, `ldd`, `make`, `sed` and `tar` packages before a successful compilation
 can be reasonably expected for even the simplest software.
 
-```sh
+```shell
 opkg install binutils busybox gawk ldd make sed tar
 ```
 
@@ -73,7 +74,7 @@ basic utilities that are often integral to the build process include the
 `coreutils-install`, `diffutils`, `ldconfig`, `patch` and `pkg-config` packages,
 which can be installed with the command below.
 
-```sh
+```shell
 opkg install coreutils-install diffutils ldconfig patch pkg-config --force-overwrite
 ```
 
@@ -86,19 +87,19 @@ snippets can help you install the required packages for each.
 
 ### GNU Autotools
 
-```sh
+```shell
 opkg install automake libintl-full libtool-bin
 ```
 
 ### CMake
 
-```sh
+```shell
 opkg install cmake icu libopenssl
 ```
 
 ### Meson + Ninja
 
-```sh
+```shell
 opkg install bash git python3-pip python3-setuptools
 python3 -m pip install -U wheel
 cd /opt/tmp && git clone https://github.com/ninja-build/ninja.git && cd ./ninja
@@ -111,49 +112,64 @@ python3 -m pip install -U meson
 
 ## Installing development headers
 
-> 🎗️ **Reminder:** While nearly all packages in the Entware repositories are
-> distributed without header files, certain packages that use
-> architecture-dependent headers _are_ installed by the package they were built
-> with. Currently, those packages are: `gcc`, `libncurses-dev`, `libxml2-dev`,
-> `python3-dev`, `ruby-dev` and `zlib-dev`. If you had to delete your
-> `/opt/include` folder for any reason after installing these packages and then
-> encounter errors trying to compile something, use the following shell
-> one-liner to reinstall all the packages in the list above that are present on
-> your system:<br />`for pkg in gcc libncurses-dev libxml2-dev python3-dev
-> ruby-dev zlib-dev; do if opkg list-installed "${pkg}"; then opkg install
-> "${pkg}" --force-overwrite --force-reinstall; fi; done`
+> [!IMPORTANT]
+> While nearly all packages in the Entware repositories are distributed without
+> development files, a select few whose build process automatically generates
+> architecture-dependent headers _**do**_ get packaged with those headers
+> included. Currently, those packages are:
+>
+> &emsp;&emsp;`gcc`&ensp;&bull;&ensp;`libncurses-dev`&ensp;&bull;&ensp;
+> `libxml2-dev`&ensp;&bull;&ensp;`python3-dev`&ensp;&bull;&ensp;`ruby-dev`&ensp;
+> &bull;&ensp;`zlib-dev`
+>
+> If you have any of those packages installed and `/opt/include` is deleted or
+> its contents are corrupted, errors when compiling software natively (i.e. on
+> the device your Entware environment runs on), the issue is likely to be that
+> files belonging to one of the above are no longer accessible. If this happens
+> to you, copy/paste the following command into your Entware terminal and
+> execute it to forcibly reinstall every package on the list that's found in the
+> output of `opkg list-installed` to a pristine state.
+>
+> ```shell
+> for pkg in gcc libncurses-dev libxml2-dev python3-dev ruby-dev zlib-dev; do
+>   opkg list-installed | grep -qsw "^${pkg}" && opkg --force-overwrite --force-reinstall install "${pkg}"
+> done
+> ```
 
 There are no `*-dev` or `*-devel` packages in Entware (as it comes from
 OpenWrt), unlike the majority of Linux distributions in use today. Those
 packages typically install the headers, static libraries and other development
-files that are produced along with the target ELF files when software is
-compiled and that are needed again to build software with dependencies on those
-packages. However, those files are not provided in the ipk packages used by
-Entware. Instead, there is a tar.gz archive of _all_ the headers and development
-files from the entirety of packages produced for Entware.
+files that are required to successfully build and link other software that
+depends on those packages. In order to keep the number of packages in each of
+the Entware repositories manageable, each time new versions of packages are
+built, rather than those files being packaged into individual `-dev` packages, a
+single compressed tarball of _all_ the headers and development files from the
+entirety of packages is produced and uploaded to the repository.
 
-> 💡 **Note:** If you use these include files, configure scripts generated by
-> Autotools that you run to prepare to compile something may report to you that
-> you have software projects installed that you in fact do not. The reason for
-> this is that the include archive has the development header files for almost
-> all of the packages in Entware, and no way to selectively install only those
-> files for the packages currently on your system. Thus, a project relying on
-> libxml2 may tell you that it found libxml2 and complete its build
-> configuration successfully, only to fail during compilation with a "File not
-> found:..." error. What happened is that the configuration script found the
-> libxml2 headers in the include directory and simply assumed you also had the
-> library they belong to, which you didn't. The customary solution to that is to
-> determine which Entware package(s) the missing files are associated with, and
-> install them, then run the configure script again.
+> [!NOTE]
+> If you use these include files, configure scripts generated by Autotools that
+> you run to prepare to compile something may report to you that you have
+> software projects installed that you in fact do not. The reason for this is
+> that the include archive has the development header files for almost all of
+> the packages in Entware, and no way to selectively install only those files
+> for the packages currently on your system. Thus, a project relying on libxml2
+> may tell you that it found libxml2 and complete its build configuration
+> successfully, only to fail during compilation with a "File not found:…" error.
+> What happened is that the configuration script found the libxml2 headers in
+> the include directory and simply assumed you also had the library they belong
+> to, which you didn't. The customary solution to that is to determine which
+> Entware package(s) the missing files are associated with, and install them,
+> then run the configure script again.
 
-> 💭 **Also:** If the reverse is true and you find that the build system is
-> unable to locate a library or other package that you are certain is present on
-> your system along with its headers, the issue may be the lack of a .pc file
-> for it in `/opt/lib/pkgconfig`. You can often overcome this by visiting the
-> source code repository for that library/package and finding out what the
-> expected name and contents are of the .pc files it installs, then downloading
-> them with the correct name into `/opt/lib/pkgconfig` or using a text editor to
-> create them in that directory by hand.
+> [!TIP]
+> If the reverse is true and you find that the build system is unable to locate
+> a library or other package that you are certain is present on your system
+> along with its headers, the issue may be the lack of a .pc file for it in
+> `/opt/lib/pkgconfig`. You can often overcome this by visiting the source code
+> repository for that library/package and finding out what the expected name and
+> contents are of the .pc files it installs, then download them with the correct
+> name into `/opt/lib/pkgconfig` or using a text editor to create them in that
+> directory by hand.
 
 There is a different tar.gz archive for each of the architectures in the
 [Entware repository](https://bin.entware.net/). You can expand the section below
@@ -169,16 +185,16 @@ Entware filesystem with the full contents of the archive.
 Links to header archives for all Entware-supported architectures
 </summary><br />
 
-| Architecture | Kernel Ver. |                          Archive Link                          |
-|:------------:|:-----------:|:--------------------------------------------------------------:|
-|   armv7sf    |     2.6     | <https://bin.entware.net/armv7sf-k2.6/include/include.tar.gz>  |
-|     x86      |     2.6     |   <https://bin.entware.net/x86-k2.6/include/include.tar.gz>    |
-|   armv5sf    |     3.2     | <https://bin.entware.net/armv5sf-k3.2/include/include.tar.gz>  |
-|   armv7sf    |     3.2     | <https://bin.entware.net/armv7sf-k3.2/include/include.tar.gz>  |
-|     x64      |     3.2     |   <https://bin.entware.net/x64-k3.2/include/include.tar.gz>    |
-|  mipselsf    |     3.4     | <https://bin.entware.net/mipselsf-k3.4/include/include.tar.gz> |
-|   mipssf     |     3.4     |  <https://bin.entware.net/mipssf-k3.4/include/include.tar.gz>  |
-|   aarch64    |     3.10    | <https://bin.entware.net/aarch64-k3.10/include/include.tar.gz> |
+| Architecture | Kernel Ver. |                          Archive Link                             |
+|:------------:|:-----------:|:-----------------------------------------------------------------:|
+|   aarch64    |     3.10    |   <https://bin.entware.net/aarch64-k3.10/include/include.tar.gz>  |
+|   mipssf     |     3.4     |    <https://bin.entware.net/mipssf-k3.4/include/include.tar.gz>   |
+|  mipselsf    |     3.4     |   <https://bin.entware.net/mipselsf-k3.4/include/include.tar.gz>  |
+|   armv7sf    |     3.2     |   <https://bin.entware.net/armv7sf-k3.2/include/include.tar.gz>   |
+|     x64      |     3.2     |     <https://bin.entware.net/x64-k3.2/include/include.tar.gz>     |
+| ~~armv5sf~~  |   ~~3.2~~   | ~~<https://bin.entware.net/armv5sf-k3.2/include/include.tar.gz>~~ |
+| ~~armv7sf~~  |   ~~2.6~~   | ~~<https://bin.entware.net/armv7sf-k2.6/include/include.tar.gz>~~ |
+|   ~~x86~~    |   ~~2.6~~   |   ~~<https://bin.entware.net/x86-k2.6/include/include.tar.gz>~~   |
 
 </details>
 
@@ -188,13 +204,14 @@ can determine the correct architecture link from the table above, download the
 archive and expand its contents in the proper location, using just the busybox
 tools present in every Entware setup.
 
-> ⚠️ **Attention:** This currently requires over 400 MiB of available storage on
-> your Entware filesystem and is prone to increasing in size over time, as new
-> packages are added to Entware and the existing ones become more complex.
+> [!IMPORTANT]
+> This currently requires over 300 MiB of available storage on your Entware
+> filesystem and is prone to increasing in size over time, as new packages are
+> added to Entware and the existing ones become more complex.
 
-```sh
+```shell
 /opt/bin/busybox wget -qO- "$(/opt/bin/busybox sed -Ene \
-  's|^src/gz[[:space:]]entware[[:space:]]https?([[:graph:]]+)|http\1/include/include.tar.gz|p' \
+  's%^src/gz[[:space:]]entware[[:space:]]https?([[:graph:]]+)%http\1/include/include.tar.gz%p' \
   /opt/etc/opkg.conf)" | /opt/bin/busybox tar x -vzC /opt/include
 ```
 
@@ -216,18 +233,18 @@ Entware-supported architectures
 
 | Architecture | Kernel Ver. |          Dynamic Linker          | GNU C Library Version |
 |:------------:|:-----------:|:--------------------------------:|:---------------------:|
-|   armv7sf    |     2.6     |     `/opt/lib/ld-linux.so.3`     |          2.23         |
-|     x86      |     2.6     |     `/opt/lib/ld-linux.so.2`     |          2.23         |
-|   armv5sf    |     3.2     |     `/opt/lib/ld-linux.so.3`     |          2.27         |
+|   aarch64    |     3.10    | `/opt/lib/ld-linux-aarch64.so.1` |          2.27         |
+|   mipssf     |     3.4     |       `/opt/lib/ld.so.1`         |          2.27         |
+|  mipselsf    |     3.4     |       `/opt/lib/ld.so.1`         |          2.27         |
 |   armv7sf    |     3.2     |     `/opt/lib/ld-linux.so.3`     |          2.27         |
 |     x64      |     3.2     | `/opt/lib/ld-linux-x86-64.so.2`  |          2.27         |
-|  mipselsf    |     3.4     |       `/opt/lib/ld.so.1`         |          2.27         |
-|   mipssf     |     3.4     |       `/opt/lib/ld.so.1`         |          2.27         |
-|  aarch64     |     3.10    | `/opt/lib/ld-linux-aarch64.so.1` |          2.27         |
+| ~~armv5sf~~  |   ~~3.2~~   |   ~~`/opt/lib/ld-linux.so.3`~~   |        ~~2.27~~       |
+| ~~armv7sf~~  |   ~~2.6~~   |   ~~`/opt/lib/ld-linux.so.3`~~   |        ~~2.23~~       |
+|   ~~x86~~    |   ~~2.6~~   |   ~~`/opt/lib/ld-linux.so.2`~~   |        ~~2.23~~       |
 
 </details>
 
-```sh
+```shell
 export LDFLAGS="-Wl,-rpath=/opt/lib -Wl,--dynamic-linker=/opt/lib/ld-linux.so.3 -L/opt/lib"
 export CFLAGS="-O2 -pipe -march=armv7-a -mtune=cortex-a9 -fno-caller-saves -mfloat-abi=soft"
 export CPPFLAGS="${CFLAGS} -I/opt/include"
@@ -236,37 +253,39 @@ export CXXFLAGS="${CFLAGS} ${LDFLAGS}"
 
 To setup environment variables for GCC execute
 
-```sh
+```shell
 source /opt/bin/gcc_env.sh
 ```
 
 Alternatively, use the flags from `/opt/bin/gcc_env.sh` manually when building
 binaries, such as the following invocation for the GNU C Compiler:
 
-```sh
+```shell
 source /opt/bin/gcc_env.sh && gcc "${CFLAGS}" "${LDFLAGS}" helloworld.c -o helloworld
 ```
 
 Or this one for the GNU C++ Compiler:
 
-```sh
+```shell
 source /opt/bin/gcc_env.sh && g++ "${CFLAGS}" -I/opt/include "${LDFLAGS}" \
   helloworld.c -o helloworld
 ```
 
-> 💡 **Note:** Environment variables are applied automatically in the latest gcc
-> package. Always attempt to build with the environment you have upon starting
-> the shell first before making changes.
+> [!NOTE]
+> Environment variables are applied automatically in the latest gcc package.
+> Always attempt to build with the environment you have upon starting the shell
+> first before making changes.
 
 If you find yourself forced to attempt to "finesse" the compilation flags to
 achieve a working build of something, a good place to start is always the
 compiler's default target for your particular architecture. You can print them
 to the console in their entirety with this single command:
 
-```sh
+```shell
 gcc -march=native -v -Q --help=target
 ```
 
+> [!TIP]
 > On rare occasions, there can be some utility in comparing the
 > compiler/precompiler defines with the project's header files. You can print
 > the defines to the terminal using `echo | gcc -dM -E - -march=native`.
@@ -291,9 +310,14 @@ the code. It's almost never this easy.
 
 ### Using GNU Autotools
 
-| ⚠️❗ **Attention:** ❗⚠️ |
-|:--------------------------|
-| You should always pass the prefix flag to an Autotools configure script, as in `sh ./configure --prefix=/opt`, and it is not at all uncommon to need to do likewise to any other options the project exposes that involve file paths (e.g. --sysconfdir, --sharedstatedir, --runstatedir, etc. You can see a list containing them all using the command `sh ./configure --help`.) and pointing them to a location analogous to their default but inside the /opt directory, where you have full permissions to read, write and execute files. |
+> [!IMPORTANT]
+> You should always pass the prefix flag to an Autotools configure script, as in
+> `sh ./configure --prefix=/opt`, and it is not at all uncommon to need to do
+> likewise to any other options the project exposes that involve file paths (e.g.
+> --sysconfdir, --sharedstatedir, --runstatedir, etc. You can see a list
+> containing them all using the command `sh ./configure --help`.) and pointing
+> them to a location analogous to their default but inside the /opt directory,
+> where you have full permissions to read, write and execute files.
 
 #### Configuration checklist
 
@@ -303,31 +327,81 @@ not a set of hard and fast rules that need to take place for a successful
 result.
 
 1. Confirm that you have all the packages you need installed, for the build
-   system and any dependencies the project needs<br />
-   `opkg install gcc libc libgcc autoconf automake m4 make libtool-bin pkg-config libncursesw libncurses-dev terminfo gnupg2 ldconfig ldd`
+   system and any dependencies the project needs
+
+   ```shell
+   opkg install gcc libc libgcc autoconf automake m4 make libtool-bin pkg-config libncursesw libncurses-dev terminfo gnupg2 ldconfig ldd
+   ```
+
 1. Create a new empty directory to contain everything and make it the working
-   directory<br />
-   `mkdir /opt/tmp/source && cd /opt/tmp/source`
-1. Download the source code archive file (tarball) you're interested in<br />
-   `wget http://ftp.gnu.org/gnu/screen/screen-4.8.0.tar.gz`
-   1. If it's signed for authenticity, download the signature too<br />
-      `wget http://ftp.gnu.org/gnu/screen/screen-4.8.0.tar.gz.sig`
+   directory
+
+   ```shell
+   mkdir /opt/tmp/source && cd /opt/tmp/source
+   ```
+
+1. Download the source code archive file (tarball) you're interested in
+
+   ```shell
+   wget http://ftp.gnu.org/gnu/screen/screen-4.8.0.tar.gz
+   ```
+
+   1. If it's signed for authenticity, download the signature too
+
+      ```shell
+      wget http://ftp.gnu.org/gnu/screen/screen-4.8.0.tar.gz.sig
+      ```
+
    1. Download the public key of the signer, either by downloading a keyring
-      file like below or with the key ID published on the download page<br />
-      `wget https://ftp.gnu.org/gnu/gnu-keyring.gpg` or `gpg --keyserver hkps://keys.openpgp.org/ --recv-keys [KEY_ID]`
+      file like below or with the key ID published on the download page
+
+      ```shell
+      wget https://ftp.gnu.org/gnu/gnu-keyring.gpg
+      ```
+
+      or
+
+      ```shell
+      gpg --keyserver hkps://keys.openpgp.org/ --recv-keys [KEY_ID]
+      ```
+
    1. Use GnuPG to verify the signature against the public key/keyring
-      file<br />
-      `gpg --verify --keyring ./gnu-keyring.gpg ./screen-4.8.0.tar.gz.sig` or `gpg --verify ./screen-4.8.0.tar.gz.sig`
-1. Uncompress the archive file<br />
-   `/opt/bin/busybox tar xvzf ./screen-4.8.0.tar.gz`
-1. Make the newly-expanded source code folder the working directory<br />
-   `cd ./screen-4.8.0`
-1. Verify that all the Autotools files are present and up-to-date<br />
-   `autoreconf -vfi`
+      file
+
+      ```shell
+      gpg --verify --keyring ./gnu-keyring.gpg ./screen-4.8.0.tar.gz.sig
+      ```
+
+      or
+
+      ```shell
+      gpg --verify ./screen-4.8.0.tar.gz.sig
+      ```
+
+1. Uncompress the archive file
+
+   ```shell
+   /opt/bin/busybox tar xvzf ./screen-4.8.0.tar.gz
+   ```
+
+1. Make the newly-expanded source code folder the working directory
+
+   ```shell
+   cd ./screen-4.8.0
+   ```
+
+1. Verify that all the Autotools files are present and up-to-date
+
+   ```shell
+   autoreconf -vfi
+   ```
+
 1. Run the `configure` script, making sure you at least set the --prefix flag (a
-   list of all available options can be printed with
-   `sh ./configure --help`)<br />
-   `sh ./configure --prefix=/opt --sharedstatedir=/opt/var/lib --with-socket-dir=/opt/tmp/screens --with-sys-screenrc=/opt/etc/screenrc`
+   list of all available options can be printed with `sh ./configure --help`)
+
+   ```shell
+   sh ./configure --prefix=/opt --sharedstatedir=/opt/var/lib --with-socket-dir=/opt/tmp/screens --with-sys-screenrc=/opt/etc/screenrc
+   ```
 
 It is critically important to use `--prefix=/opt` if the package creates
 executables or shared libraries, or for any project you intend to install using
@@ -349,7 +423,7 @@ Now invoke GNU make to execute the configured build, using as many cores as your
 device's CPU has, and (optionally) turn on verbose output by adding `V=1` to
 help troubleshoot any errors that arise:
 
-```sh
+```shell
 make -j$(nproc) V=1
 ```
 
@@ -370,6 +444,7 @@ $ ldd ./screen
 
 This binary appears to be exactly as we'd hoped. Specifically, what you want to
 see is:
+
 - It only uses shared objects from `/opt/lib` or (rarely) elsewhere under
   `/opt`, and
 - The correct dynamic linker, `/opt/lib/ld-linux.so.3` was used (you can confirm
@@ -378,7 +453,7 @@ see is:
 You can run the newly-compiled binary in the build tree to ensure it functions
 as expected prior to installing it:
 
-```sh
+```shell
 LD_LIBRARY_PATH="$(pwd)${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH:-/opt/lib}}" ./screen
 ```
 
@@ -391,7 +466,7 @@ look well-formed. If so, you can install the fruits of your labors and retreat
 out of the build directory and delete it (assuming you have no further use for
 the contents).
 
-```sh
+```shell
 # Actually execute the install commands printed in the dry run
 make install
 
