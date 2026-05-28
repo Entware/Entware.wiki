@@ -98,6 +98,6 @@ fi
 			- Event: Boot-up
 			- Pretask: **Entware** (name of the other entware task)
 	   - Task Settings
-		   - Run Command: (see bellow)
+		   - Run Command: (see below)
 			   - `# Run ( /opt/bin/iperf3 -s -D -p 5201 ) as GUEST user.`
 			   - `sudo -H -u guest bash -c 'echo "I am $USER, with uid $UID"; /opt/bin/iperf3 -s -D -p 5201'`
