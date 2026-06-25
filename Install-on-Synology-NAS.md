@@ -85,8 +85,6 @@ fi
 
 **5**. Reboot your NAS / Manually run the task
 
----------
-
 ## Tips
 
 - Firmware update erases `/opt` folder. You should deploy Entware outside of rootfs and create symlink to `/opt` or use `mount -o bind`. After firmware update you may need to edit `/etc/rc.local` and `/root/.profile` files once more.
