@@ -57,7 +57,7 @@ Create a triggered user-defined task in Task Scheduler.
 		- Event: Boot-up
 		- Pretask: none
    - Task Settings
-	   - Run Command: (see bellow)
+	   - Run Command: (see below)
 
 ```
 #!/bin/sh
