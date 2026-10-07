@@ -4,6 +4,16 @@
 > [concise version of these instructions](./Install-on-ASUSWRT-step-by-step) is
 > also available.
 
+> ⚠️ On recent stock firmware the `script_usbmount` / `script_usbumount` NVRAM
+> variables used below no longer work: the values are discarded a few seconds
+> after `nvram set` / `nvram commit`, and the firmware no longer references
+> them. This was
+> [reported](https://www.snbforums.com/threads/asus-rt-ax3000-firmware-version-3-0-0-4-388-23403-2023-05-31.85267/#post-846078)
+> from around 388_23403 (2023) and confirmed on an RT-AX95Q (ZenWiFi XT8) with
+> 3.0.0.4.388_24814. On such firmware use the
+> [asusware.arm init script](#alternative-asuswarearm-init-script-recent-firmware)
+> method instead. The original instructions are kept for older firmware.
+
 ## Introduction
 
 It's related to any modern ASUS router with USB port: RT-N10U, RT-N13U, RT-N15U,
@@ -16,10 +26,11 @@ Newer versions of routers (like RT-AX88U) with recent stock firmware will show
 please continue reading for workaround. Because this is only a symbolic link
 that points to `/tmp/opt` (which doesn't exist by default), all we need to do is
 create/mount it and then `/opt` will work. So for the USB disk that you use,
-create an NTFS partition with the label 'opt' (I could not mount it manually as
-EXT2/3/4, so it must be NTFS.) After creating the NTFS partition and plugging
-the USB disk into your router. SSH/Telnet into your router and type the
-following:
+create a partition with the label 'opt'. NTFS works with the `/tmp/opt` mount
+below. An EXT2/3/4 partition also works if you mount it directly with
+`mount /dev/sdX# /opt` (tested with ext3 on an RT-AX95Q, 388_24814). After
+creating the partition and plugging the USB disk into your router. SSH/Telnet
+into your router and type the following:
 
 ```console
 # mkdir -pv /tmp/opt
@@ -106,6 +117,87 @@ nvram commit
 reboot
 ```
 
+## Alternative: asusware.arm init script (recent firmware)
+
+Where `script_usbmount` is ignored, the app folder mechanism used by Download
+Master/Optware still works. Put a directory named `asusware.arm` at the root of
+a USB partition. The suffix follows the architecture: `asusware.mipsbig` for
+big-endian MIPS, plain `asusware` for mipsel. The firmware detects it and,
+while exposing it as `/opt`, runs its `/opt/etc/init.d/S*` scripts through
+`/usr/sbin/app_init_run.sh`: with `start` at boot/mount and `stop` at unmount.
+Each script is copied to `/opt/<Sname>.1` and run as e.g.
+`sh /opt/S50usb-mount-script.1 start`. For `start`, a script is skipped unless
+`/opt/lib/ipkg/info/<name>.control` contains `Enabled: yes`, where `<name>` is
+the script name without the `S<nn>` prefix (`S50usb-mount-script` →
+`usb-mount-script`).
+
+Minimal layout:
+
+```
+asusware.arm/
+├── .asusrouter                              (empty file, must exist)
+├── etc/init.d/S50usb-mount-script           (handles start/stop)
+└── lib/ipkg/info/usb-mount-script.control   (must contain "Enabled: yes")
+```
+
+Create it on the auto-mounted partition (`/tmp/mnt/<LABEL>`, here a partition
+labelled `opt`; adjust to yours):
+
+```sh
+cd /tmp/mnt/opt
+mkdir -p asusware.arm/etc/init.d asusware.arm/lib/ipkg/info
+touch asusware.arm/.asusrouter
+echo "Enabled: yes" > asusware.arm/lib/ipkg/info/usb-mount-script.control
+vi asusware.arm/etc/init.d/S50usb-mount-script
+chmod +x asusware.arm/etc/init.d/S50usb-mount-script
+```
+
+Example `S50usb-mount-script` (set `/dev/sdX#` to your Entware partition, see
+`blkid`):
+
+```sh
+#!/bin/sh
+TAG=S50usb-mount-script
+
+case "$1" in
+  start)
+    logger -t "$TAG" "Starting..."
+    mount /dev/sdX# /opt
+    # Optional: activate a swap partition
+    # swapon /dev/sdY#
+    /opt/etc/init.d/rc.unslung start
+    ;;
+  stop)
+    logger -t "$TAG" "Stopping..."
+    /opt/etc/init.d/rc.unslung stop
+    ;;
+esac
+```
+
+Reboot and check the system log. During detection the firmware unmounts and
+remounts the partition holding `asusware.arm`, then runs the script:
+
+```
+asusware: umount partition /dev/sda1...
+asusware: Automatically scan partition /dev/sda1...
+asusware: re-mount partition /dev/sda1...
+asusware: done.
+S50usb-mount-script: Starting...
+```
+
+Anything mounted from that partition before this point gets unmounted, so do
+the mounting inside the init script.
+
+Tested on an RT-AX95Q (ZenWiFi XT8), 3.0.0.4.388_24814, Entware armv7sf-k3.2.
+The tested folder also contained `etc/ipkg.conf`, `lib/ipkg/status` and
+`lib/ipkg/lists/optware.asus`; whether they are needed was not checked.
+Not tested here, but reported by jacklul: sometimes it doesn't work straight
+away, and installing Download Master once on another USB stick, then swapping
+back, has helped. `nvram set stop_fsck=1` skips the fsck delay at mount.
+
+Credits: [jacklul](https://github.com/jacklul/asuswrt-scripts/tree/master/asusware-usbmount)
+and [irq5](https://irq5.io/2018/12/28/extending-asuswrt-functionality-part-2/).
+
 ## Deploying Entware
 
 First check your kernel version with `uname -rm`.
@@ -153,5 +245,20 @@ After reboot, open telnet/ssh console and type following command.
 
 Other arm installers can be found on the [Two types of Entware
 installations](./Alternative-install-vs-standard) page.
+
+## Cron jobs and LD_LIBRARY_PATH
+
+Stock `/etc/profile` exports `LD_LIBRARY_PATH=/lib:/usr/lib:/lib/aarch64`, and
+`crond` passes it to every `cru` job. Entware's `/opt/etc/profile` unsets it,
+but only for login shells, so cron jobs running Entware binaries load the
+firmware's older glibc. For example, with Python 3.13:
+
+```
+/opt/bin/python3: /lib/libc.so.6: version `GLIBC_2.27' not found (required by /opt/lib/libpython3.13.so.1.0)
+```
+
+Put `unset LD_LIBRARY_PATH` at the top of cron scripts that call Entware
+binaries. Don't export `LD_LIBRARY_PATH=/opt/lib` script-wide instead: the
+firmware's busybox then segfaults.
 
 [ASUSWRT]: https://www.asus.com/us/content/asuswrt/
