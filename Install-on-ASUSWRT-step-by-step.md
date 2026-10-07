@@ -4,6 +4,13 @@
 > [explanatory version of these instructions](./Install-on-ASUS-stock-firmware) is
 > also available.
 
+> ⚠️ On recent stock firmware (reported from around 388_23403, 2023; confirmed
+> on an RT-AX95Q (ZenWiFi XT8) with 3.0.0.4.388_24814) the `script_usbmount` /
+> `script_usbumount` values are discarded after `nvram set` / `nvram commit`,
+> so the startup steps below won't run. Use the
+> [asusware.arm init script](./Install-on-ASUS-stock-firmware#alternative-asuswarearm-init-script-recent-firmware)
+> method instead. These steps are kept for older firmware.
+
 1. Format a USB storage drive using the Linux ext3 or ext4 filesystem. (On
    Windows, use a utility like [Rufus](https://rufus.ie/en/) or [EASEUS
    Partition Master Free](https://www.easeus.com/partition-manager/epm-free.html).
@@ -58,19 +65,19 @@
 
    ```sh
    cat << EOF >/tmp/script_usbmount.tmp
-   if [ \ = "/tmp/mnt/MYPART" ]; then
-     ln -sf \ /tmp/opt
+   if [ \$1 = "/tmp/mnt/ENTWARE" ]; then
+     ln -sf \$1 /tmp/opt
      /opt/etc/init.d/rc.unslung start
    fi
    EOF
-   nvram set script_usbmount="cat /tmp/script_usbmount.tmp"
+   nvram set script_usbmount="$(cat /tmp/script_usbmount.tmp)"
 
    cat << EOF >/tmp/script_usbumount.tmp
-   if [ \ = "/tmp/mnt/MYPART" ]; then
+   if [ \$1 = "/tmp/mnt/ENTWARE" ]; then
      /opt/etc/init.d/rc.unslung stop
    fi
    EOF
-   nvram set script_usbumount="cat /tmp/script_usbumount.tmp" && nvram commit
+   nvram set script_usbumount="$(cat /tmp/script_usbumount.tmp)" && nvram commit
    reboot
    ```
 
