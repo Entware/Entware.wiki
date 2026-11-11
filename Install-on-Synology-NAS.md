@@ -4,6 +4,7 @@
 
 Guide tested on Synology DS1618+ w/ DSM 6.2-23739 Update 1 \
 Guide tested on Synology DS920+ w/ DSM 7.0-41890
+tested also with DS220+ DSM 7.4.*
 
 ## Deploying Entware
 
