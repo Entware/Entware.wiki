@@ -19,6 +19,7 @@ By copying a ready-made file name `.config` from folder `configs`. In this examp
 ### Prepare build environement
 The full execution op OpenWRT Buildroot environment a.k.a. rebuild repo a.k.a. `make` in folder ./Entware is not necessary. You only need:
 
+    $ make package/symlinks
     $ make tools/install
     $ make toolchain/install
     $ make target/compile
